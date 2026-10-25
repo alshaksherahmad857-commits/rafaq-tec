@@ -43,7 +43,7 @@ window.RAFAQ_I18N = {
     "hero.l1": "نصمّم ونبني",
     "hero.l2": "مواقع وتطبيقات وذكاء اصطناعي.",
     "hero.l3": "من الفكرة إلى الإطلاق.",
-    "about.copy": "رفاق تك تصمّم وتبني المنتجات الرقمية من الفكرة إلى الإطلاق: واجهات، مواقع وتطبيقات جوال، والذكاء الاصطناعي وعلم البيانات خلفها. فريق واحد بلا تسليم بين أقسام، من أول رسمة إلى ما يستخدمه الناس فعلًا.",
+    "about.copy": "رفق تك تصمّم وتبني المنتجات الرقمية من الفكرة إلى الإطلاق: واجهات، مواقع وتطبيقات جوال، والذكاء الاصطناعي وعلم البيانات خلفها. فريق واحد بلا تسليم بين أقسام، من أول رسمة إلى ما يستخدمه الناس فعلًا.",
     "cx.core": "فريقنا",
     "cx.web": "مطوّر متكامل",
     "cx.web.s": "مواقع وتطبيقات متكاملة",
@@ -146,6 +146,6 @@ window.RAFAQ_I18N = {
     "quiz.result.desc.mobile": "We'll craft a native-feeling iOS/Android app with the polish users notice.",
     "quiz.result.desc.ai": "We'll build and train the AI for you: machine learning models, chatbots on your own data, or data science that answers your key questions.",
     "quiz.summary": "Quiz result — interested in: {service}. Timeline: {timeline}. Budget: {budget}.",
-    "work.interest": "Hi, I'm interested in a project like {name}. "
+    "work.interest": "Hi, I'm interested in a project like {name}. ",
   }
 };
