@@ -146,6 +146,6 @@ window.RAFAQ_I18N = {
     "quiz.result.desc.mobile": "We'll craft a native-feeling iOS/Android app with the polish users notice.",
     "quiz.result.desc.ai": "We'll build and train the AI for you: machine learning models, chatbots on your own data, or data science that answers your key questions.",
     "quiz.summary": "Quiz result — interested in: {service}. Timeline: {timeline}. Budget: {budget}.",
-    "work.interest": "Hi, I'm interested in a project like {name}. "
+    "work.interest": "Hi, I'm interested in a project like {name}. ",
   }
 };
