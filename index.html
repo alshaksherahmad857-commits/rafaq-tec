@@ -71,8 +71,9 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=41b">
-  <link rel="stylesheet" href="css/chatbot.css?v=8b">
+  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/chatbot.css?v=9">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a project cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on what you need. After a short call we send you a written quote with a fixed price and a clear list of what's included, so there are no surprises later."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "A company website usually takes 2 to 4 weeks. A web app or mobile app usually takes 6 to 12 weeks. We agree on dates before we start and keep you updated every week."}}, {"@type": "Question", "name": "Who owns the code and the design?", "acceptedAnswer": {"@type": "Answer", "text": "You do. When the project is paid in full, the code, the designs and every account we set up are handed over to you."}}, {"@type": "Question", "name": "Do you work in Arabic and English?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We build sites and apps in both languages, including right-to-left layouts, and we're happy to talk in whichever language you prefer."}}, {"@type": "Question", "name": "What happens after launch?", "acceptedAnswer": {"@type": "Answer", "text": "We stay with you. Every project includes a support period to fix anything that comes up, and we offer monthly plans for updates and new features."}}, {"@type": "Question", "name": "What happens on the first call?", "acceptedAnswer": {"@type": "Answer", "text": "You tell us about your business and your idea. We ask a few questions, suggest the right approach, and tell you the next steps. It's free, and there's no commitment."}}]}</script>
 </head>
 <body>
 
@@ -103,6 +104,7 @@
       <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#process" data-i18n="nav.process">Workflow</a>
       <a href="#work" data-i18n="nav.work">Projects</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="nav-actions">
@@ -120,6 +122,7 @@
     <a href="#services" data-i18n="nav.services">Services</a>
     <a href="#process" data-i18n="nav.process">Workflow</a>
     <a href="#work" data-i18n="nav.work">Projects</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
     <a href="#contact" class="btn btn-primary mobile-cta magnetic" data-i18n="bk.open" data-off-i18n="nav.cta" data-off-en="Start a project">Book a call</a>
     <div class="menu-settings">
@@ -334,6 +337,43 @@
     <section class="section feedback" id="feedback" hidden><div class="container"><h2 class="section-title" data-i18n="feedback.title">Our clients feedbacks</h2></div></section>
 
 
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq">
+      <div class="container faq-wrap">
+        <div class="faq-head">
+          <h2 class="section-title reveal" data-i18n="faq.title">Questions we get asked</h2>
+          <p class="faq-sub reveal" data-i18n="faq.sub">Can't find your answer? Ask us on a free call.</p>
+          <a href="#contact" class="btn btn-primary magnetic reveal" data-i18n="bk.open" data-off-i18n="ct.open" data-off-en="Contact us">Book a call</a>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary><span data-i18n="faq.1.q">How much does a project cost?</span><i class="faq-icon" aria-hidden="true"></i></summary>
+            <p data-i18n="faq.1.a">It depends on what you need. After a short call we send you a written quote with a fixed price and a clear list of what's included, so there are no surprises later.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span data-i18n="faq.2.q">How long does it take?</span><i class="faq-icon" aria-hidden="true"></i></summary>
+            <p data-i18n="faq.2.a">A company website usually takes 2 to 4 weeks. A web app or mobile app usually takes 6 to 12 weeks. We agree on dates before we start and keep you updated every week.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span data-i18n="faq.3.q">Who owns the code and the design?</span><i class="faq-icon" aria-hidden="true"></i></summary>
+            <p data-i18n="faq.3.a">You do. When the project is paid in full, the code, the designs and every account we set up are handed over to you.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span data-i18n="faq.4.q">Do you work in Arabic and English?</span><i class="faq-icon" aria-hidden="true"></i></summary>
+            <p data-i18n="faq.4.a">Yes. We build sites and apps in both languages, including right-to-left layouts, and we're happy to talk in whichever language you prefer.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span data-i18n="faq.5.q">What happens after launch?</span><i class="faq-icon" aria-hidden="true"></i></summary>
+            <p data-i18n="faq.5.a">We stay with you. Every project includes a support period to fix anything that comes up, and we offer monthly plans for updates and new features.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary><span data-i18n="faq.6.q">What happens on the first call?</span><i class="faq-icon" aria-hidden="true"></i></summary>
+            <p data-i18n="faq.6.a">You tell us about your business and your idea. We ask a few questions, suggest the right approach, and tell you the next steps. It's free, and there's no commitment.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact">
       <div class="container contact-copy">
@@ -374,6 +414,11 @@
     </div>
   </dialog>
 
+  <div class="mbar book-only" id="mbar" aria-hidden="true">
+    <a href="#contact" class="btn btn-primary mbar-book" data-i18n="bk.hero">Book a free call</a>
+    <a href="tel:+962796217414" class="mbar-call" aria-label="Call RafaqTech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></a>
+  </div>
+
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container footer-top">
@@ -405,9 +450,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/i18n.js?v=28"></script>
+  <script src="js/i18n.js?v=29"></script>
   <script src="js/fluid.js?v=13"></script>
-  <script src="js/main.js?v=33"></script>
+  <script src="js/main.js?v=34"></script>
   <script src="js/chatbot.js?v=14"></script>
 </body>
 </html>

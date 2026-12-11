@@ -595,6 +595,17 @@
     if (!msgView.hidden) $("#f-name").focus();
   }
   window.RafaqOpenContact = openContact;
+
+  /* ---------------- Booking bar on phones: shows once the hero is scrolled past ---------------- */
+  const mbar = $("#mbar");
+  if (mbar && BOOKING_URL && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      const on = !entry.isIntersecting;
+      mbar.classList.toggle("is-on", on);
+      mbar.setAttribute("aria-hidden", String(!on));
+      body.classList.toggle("mbar-on", on);
+    }, { threshold: 0 }).observe($(".hero-actions"));
+  }
   $$("[data-contact-open], a[href='#contact']").forEach((el) => el.addEventListener("click", (e) => {
     e.preventDefault();
     openContact();
