@@ -161,3 +161,6 @@
 :root[data-theme="light"] .rb-faq-intro, :root[data-theme="light"] .rb-faq-list p { color: #536680; }
 :root[data-theme="light"] .rb-faq-list details, :root[data-theme="light"] .rb-faq-back { border-color: rgba(1, 43, 98, .14); }
 :root[data-theme="light"] .rb-faq-list summary::after { color: #015fb3; }
+
+/* Phones: the greeting bubble covered the hero buttons, so it stays hidden there */
+@media (max-width: 760px) { .rb-teaser { display: none !important; } }
