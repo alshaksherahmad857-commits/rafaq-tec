@@ -25,6 +25,7 @@
     "alternateName": "رفق تك",
     "slogan": "Stronger Together",
     "email": "rafaqtec@gmail.com",
+    "telephone": "+962796217414",
     "sameAs": ["https://www.facebook.com/share/19hFidNuvE/?mibextid=wwXIfr", "https://www.instagram.com/rafaq_tech?xtok=cnd1Y2RoenpnOGU1"],
     "url": "https://rafaqtech.com/",
     "logo": "https://rafaqtech.com/assets/favicon-192.png",
@@ -70,7 +71,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=38">
+  <link rel="stylesheet" href="css/style.css?v=40">
   <link rel="stylesheet" href="css/chatbot.css?v=7">
 </head>
 <body>
@@ -110,7 +111,7 @@
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
       </button>
       <button class="lang-toggle" id="lang-toggle" aria-label="Switch language"><span class="lang-en">EN</span><span class="lang-ar">AR</span></button>
-      <a href="#contact" class="btn btn-sm btn-primary magnetic" data-i18n="nav.cta">Start a project</a>
+      <a href="#contact" class="btn btn-sm btn-primary magnetic nav-book" data-i18n="bk.open" data-off-i18n="nav.cta" data-off-en="Start a project">Book a call</a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
   </header>
@@ -120,7 +121,7 @@
     <a href="#process" data-i18n="nav.process">Workflow</a>
     <a href="#work" data-i18n="nav.work">Projects</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
-    <a href="#contact" class="btn btn-primary mobile-cta magnetic" data-i18n="nav.cta">Start a project</a>
+    <a href="#contact" class="btn btn-primary mobile-cta magnetic" data-i18n="bk.open" data-off-i18n="nav.cta" data-off-en="Start a project">Book a call</a>
     <div class="menu-settings">
       <div class="menu-setting"><span data-i18n="nav.theme">Appearance</span><div id="menu-theme-slot"></div></div>
       <div class="menu-setting"><span data-i18n="nav.language">Language</span><div id="menu-lang-slot"></div></div>
@@ -140,9 +141,10 @@
             <span class="line"><span data-i18n="hero.l3">From idea to launch.</span></span>
           </h1>
           <div class="hero-actions intro-fade">
-            <a href="#contact" class="btn btn-primary magnetic"><span data-i18n="hero.cta1">Start your project</span></a>
+            <a href="#contact" class="btn btn-primary magnetic"><span data-i18n="bk.hero" data-off-i18n="hero.cta1" data-off-en="Start your project">Book a free call</span></a>
             <a href="#services" class="btn btn-ghost magnetic" data-i18n="hero.cta2">Our services</a>
           </div>
+          <p class="hero-note intro-fade book-only" data-i18n="bk.note">30 minutes on a video call. Free, and no commitment.</p>
         </div>
 
         <div class="hero-visual cx" id="hero-visual">
@@ -237,6 +239,14 @@
             <p data-i18n="svc.4.d">We build the AI itself: machine learning models, chatbots trained on your data, and data science that turns numbers into decisions.</p>
           </article>
         </div>
+
+        <div class="book-band reveal book-only">
+          <div>
+            <h3 data-i18n="bk.band.t">Not sure which one you need?</h3>
+            <p data-i18n="bk.band.d">Tell us about your idea on a short call. We'll help you pick the right path and give you a clear plan and price.</p>
+          </div>
+          <a href="#contact" class="btn btn-primary magnetic" data-i18n="bk.open">Book a call</a>
+        </div>
       </div>
     </section>
 
@@ -328,7 +338,7 @@
     <section class="section contact" id="contact">
       <div class="container contact-copy">
         <h2 class="contact-title reveal" data-i18n="ct.title">Have a little chat with us, no commitment unless you say so.</h2>
-        <button type="button" class="btn btn-primary reveal contact-open" data-contact-open data-i18n="bk.open">Book a call</button>
+        <button type="button" class="btn btn-primary reveal contact-open" data-contact-open data-i18n="bk.open" data-off-i18n="ct.open" data-off-en="Contact us">Book a call</button>
       </div>
     </section>
   </main>
@@ -337,11 +347,11 @@
     <button type="button" class="dialog-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="dialog-view book-view" id="book-view">
       <h2 id="contact-dialog-title" data-i18n="bk.title">Book a call</h2>
-      <p class="dialog-sub" data-i18n="bk.sub">Pick a day and time that suits you. We'll talk through your idea, and you leave with a clear next step.</p>
+      <p class="dialog-sub" data-i18n="bk.sub">Pick a day and time that suits you. The confirmation and call link go straight to your email.</p>
       <div class="book-frame" id="book-frame">
         <div class="book-loading" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
-      <p class="dialog-switch"><span data-i18n="bk.rather">Rather write to us?</span> <button type="button" class="link-btn" data-view="msg" data-i18n="bk.toMsg">Send a message</button></p>
+      <p class="dialog-switch"><span data-i18n="bk.rather">Rather write to us?</span> <button type="button" class="link-btn" data-view="msg" data-i18n="bk.toMsg">Send a message</button> <span class="dialog-or" data-i18n="bk.orCall">or call</span> <a class="link-btn" href="tel:+962796217414" dir="ltr">+962 79 621 7414</a></p>
     </div>
     <div class="dialog-view msg-view" id="msg-view" hidden>
       <h2 id="contact-dialog-msg-title" data-i18n="ct.open">Contact us</h2>
@@ -377,10 +387,12 @@
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="socials footer-socials">
-          <a class="social social-mail" href="mailto:rafaqtec@gmail.com" aria-label="Email RafaqTech"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
-          <a class="footer-email" href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a>
-          <a class="social social-fb" href="https://www.facebook.com/share/19hFidNuvE/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="RafaqTech on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
-          <a class="social social-ig" href="https://www.instagram.com/rafaq_tech?xtok=cnd1Y2RoenpnOGU1" target="_blank" rel="noopener" aria-label="RafaqTech on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+          <span class="footer-pair"><a class="social social-mail" href="mailto:rafaqtec@gmail.com" aria-label="Email RafaqTech"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a class="footer-email" href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a></span>
+          <span class="footer-pair"><a class="social social-phone" href="tel:+962796217414" aria-label="Call RafaqTech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></a>
+          <a class="footer-email footer-phone" href="tel:+962796217414" dir="ltr">+962 79 621 7414</a></span>
+          <span class="footer-pair"><a class="social social-fb" href="https://www.facebook.com/share/19hFidNuvE/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="RafaqTech on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+          <a class="social social-ig" href="https://www.instagram.com/rafaq_tech?xtok=cnd1Y2RoenpnOGU1" target="_blank" rel="noopener" aria-label="RafaqTech on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></span>
         </div>
     </div>
     <div class="footer-giant" aria-hidden="true"><span>RAFAQ</span></div>
@@ -393,9 +405,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/i18n.js?v=27"></script>
+  <script src="js/i18n.js?v=28"></script>
   <script src="js/fluid.js?v=13"></script>
-  <script src="js/main.js?v=31"></script>
-  <script src="js/chatbot.js?v=13"></script>
+  <script src="js/main.js?v=32"></script>
+  <script src="js/chatbot.js?v=14"></script>
 </body>
 </html>

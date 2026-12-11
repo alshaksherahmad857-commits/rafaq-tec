@@ -41,8 +41,10 @@
   // The public booking page (Cal.com or Calendly), e.g. "https://cal.com/rafaqtech/30min".
   // While it is empty, the popup falls back to the message form, exactly as before.
   const BOOKING_URL = "";
+  window.RafaqBookingOn = !!BOOKING_URL;
   if (!BOOKING_URL) {
-    $$(".contact-open").forEach((b) => { b.dataset.i18n = "ct.open"; b.textContent = "Contact us"; });
+    // Booking buttons go back to their old labels, and booking-only blocks stay hidden
+    $$("[data-off-i18n]").forEach((b) => { b.dataset.i18n = b.dataset.offI18n; b.textContent = b.dataset.offEn; });
     $("#book-view").hidden = true;
     $("#msg-view").hidden = false;
     $$(".book-only").forEach((el) => (el.hidden = true));

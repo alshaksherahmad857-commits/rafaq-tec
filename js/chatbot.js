@@ -183,6 +183,7 @@
       open: "Open chat assistant",
       close: "Close chat",
       cta: "Go to the form",
+      book: "Book a call",
       fallback: "I'm not sure I got that one. Here are things I can answer, or you can send your question to the team through the form and a person will reply.",
       prefill: "Hi, I have a question: "
     },
@@ -200,6 +201,7 @@
       open: "افتح المساعد",
       close: "إغلاق المحادثة",
       cta: "انتقل إلى النموذج",
+      book: "احجز مكالمة",
       fallback: "لم أفهم سؤالك تماماً. هذه أشياء أقدر أجاوب عنها، أو أرسل سؤالك للفريق عبر النموذج وسيرد عليك شخص.",
       prefill: "مرحباً، عندي سؤال: "
     }
@@ -384,9 +386,15 @@
     const b = document.createElement("button");
     b.type = "button";
     b.className = "rb-cta";
-    b.innerHTML = `${UI[L].cta} <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
-    b.addEventListener("click", goToForm);
+    const book = !!window.RafaqBookingOn;
+    b.innerHTML = `${book ? UI[L].book : UI[L].cta} <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+    b.addEventListener("click", book ? goToBooking : goToForm);
     return b;
+  }
+
+  function goToBooking() {
+    toggle(false);
+    if (window.RafaqOpenContact) window.RafaqOpenContact("book");
   }
 
   function goToForm() {
