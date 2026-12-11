@@ -40,7 +40,9 @@
   /* ---------------- Booking link ---------------- */
   // The public booking page (Cal.com or Calendly), e.g. "https://cal.com/rafaqtech/30min".
   // While it is empty, the popup falls back to the message form, exactly as before.
-  const BOOKING_URL = "";
+  const BOOKING_LINK = "";
+  // ?preview=booking shows the booking flow with Cal.com's public demo calendar, for checking the design before the real link is set
+  const BOOKING_URL = BOOKING_LINK || (new URLSearchParams(location.search).get("preview") === "booking" ? "https://cal.com/rick/get-rick-rolled" : "");
   window.RafaqBookingOn = !!BOOKING_URL;
   if (!BOOKING_URL) {
     // Booking buttons go back to their old labels, and booking-only blocks stay hidden
