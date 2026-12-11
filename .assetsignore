@@ -1,0 +1,18 @@
+# Files that must never be served as part of the website
+.git
+.github
+.claude
+.gitignore
+.assetsignore
+.DS_Store
+**/.DS_Store
+.wrangler
+node_modules
+worker
+migrations
+marketing
+wrangler.jsonc
+wrangler.toml
+package.json
+package-lock.json
+*.md
