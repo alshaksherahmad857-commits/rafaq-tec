@@ -120,6 +120,14 @@ window.RAFAQ_I18N = {
     "work.interest": "مرحباً، يهمّني مشروع مثل {name}. ",
     "ct.sending": "جارٍ الإرسال...",
     "ct.fail": "تعذّر الإرسال الآن. رسالتك ما زالت في النموذج، اضغط إرسال مرة ثانية.",
+    "bk.open": "احجز مكالمة",
+    "bk.title": "احجز مكالمة",
+    "bk.sub": "اختر اليوم والوقت المناسبين لك. نتحدث عن فكرتك وتخرج بخطوة واضحة تالية.",
+    "bk.rather": "تفضّل الكتابة لنا؟",
+    "bk.toMsg": "أرسل رسالة",
+    "bk.rather2": "تفضّل أن نتحدث؟",
+    "bk.toBook": "احجز مكالمة",
+    "bk.frame": "حجز موعد مع رفق تك",
 
     "ft.rights": "جميع الحقوق محفوظة.",
     "cursor.view": "عرض"
@@ -146,6 +154,7 @@ window.RAFAQ_I18N = {
     "quiz.result.desc.mobile": "We'll craft a native-feeling iOS/Android app with the polish users notice.",
     "quiz.result.desc.ai": "We'll build and train the AI for you: machine learning models, chatbots on your own data, or data science that answers your key questions.",
     "quiz.summary": "Quiz result — interested in: {service}. Timeline: {timeline}. Budget: {budget}.",
-    "work.interest": "Hi, I'm interested in a project like {name}. "
+    "work.interest": "Hi, I'm interested in a project like {name}. ",
+    "bk.frame": "Book a time with RafaqTech"
   }
 };

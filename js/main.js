@@ -37,6 +37,18 @@
 
   $("#year").textContent = new Date().getFullYear();
 
+  /* ---------------- Booking link ---------------- */
+  // The public booking page (Cal.com or Calendly), e.g. "https://cal.com/rafaqtech/30min".
+  // While it is empty, the popup falls back to the message form, exactly as before.
+  const BOOKING_URL = "";
+  if (!BOOKING_URL) {
+    $$(".contact-open").forEach((b) => { b.dataset.i18n = "ct.open"; b.textContent = "Contact us"; });
+    $("#book-view").hidden = true;
+    $("#msg-view").hidden = false;
+    $$(".book-only").forEach((el) => (el.hidden = true));
+    $("#contact-dialog").setAttribute("aria-labelledby", "contact-dialog-msg-title");
+  }
+
   /* ---------------- Language ---------------- */
   const i18nNodes = $$("[data-i18n]");
   i18nNodes.forEach((n) => (n.dataset.en = n.innerHTML));
@@ -64,6 +76,7 @@
     if (window.ScrollTrigger) requestAnimationFrame(() => ScrollTrigger.refresh());
     quiz.refresh();
     resetTyping();
+    refreshBooking();
   }
 
   $("#lang-toggle").addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en", true));
@@ -481,15 +494,101 @@
   aboutObserver.observe($(".about-terminal"));
 
   const contactDialog = $("#contact-dialog");
-  function openContact() {
+  const bookView = $("#book-view");
+  const msgView = $("#msg-view");
+  const bookFrame = $("#book-frame");
+
+  // Cal.com colours, matched to the site so the calendar looks like part of the page
+  const CAL_VARS = {
+    dark: {
+      "cal-bg": "#010714", "cal-bg-muted": "#011940", "cal-bg-subtle": "#012B62", "cal-bg-emphasis": "#014188",
+      "cal-border": "#12305a", "cal-border-subtle": "#0c2447", "cal-border-booker": "#12305a",
+      "cal-text": "#FBFBFB", "cal-text-emphasis": "#FBFBFB", "cal-text-subtle": "#94a3c2", "cal-text-muted": "#6f80a3",
+      "cal-brand": "#09DDEC", "cal-brand-emphasis": "#54EFE4", "cal-brand-text": "#011940",
+    },
+    light: {
+      "cal-bg": "#e8f0fa", "cal-bg-muted": "#dde8f6", "cal-bg-subtle": "#d3e2f5", "cal-bg-emphasis": "#c3d7f1",
+      "cal-border": "#c3d4ea", "cal-border-subtle": "#d3e0f0", "cal-border-booker": "#c3d4ea",
+      "cal-text": "#011940", "cal-text-emphasis": "#011940", "cal-text-subtle": "#4a5b7a", "cal-text-muted": "#6b7a96",
+      "cal-brand": "#016CF0", "cal-brand-emphasis": "#015FB3", "cal-brand-text": "#ffffff",
+    },
+  };
+  const isCal = () => /(^|\.)cal\.com$/.test(new URL(BOOKING_URL).hostname);
+  // Cal.com's own loader: it queues calls until embed.js arrives
+  function calApi() {
+    if (!window.Cal) {
+      (function (C, A, L) { const p = (a, ar) => a.q.push(ar); const d = C.document; C.Cal = C.Cal || function () { const cal = C.Cal; const ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    }
+    return window.Cal;
+  }
+  let calCount = 0;
+  let bookedKey = "";
+  // The calendar loads only when someone opens the popup, so the page itself stays light
+  function loadBooking() {
+    if (!BOOKING_URL) return;
+    const dark = root.getAttribute("data-theme") !== "light";
+    const key = (dark ? "dark" : "light") + lang;
+    if (bookedKey === key && bookFrame.querySelector("iframe")) return;
+    bookedKey = key;
+    bookFrame.classList.remove("is-ready");
+    bookFrame.querySelectorAll("iframe, cal-inline").forEach((n) => n.remove());
+    const u = new URL(BOOKING_URL);
+    if (isCal()) {
+      const Cal = calApi();
+      const ns = "rafaq" + ++calCount;
+      const slot = document.createElement("div");
+      slot.className = "book-slot";
+      bookFrame.querySelectorAll(".book-slot").forEach((n) => n.remove());
+      bookFrame.append(slot);
+      Cal("init", ns, { origin: u.origin });
+      Cal.ns[ns]("inline", { elementOrSelector: slot, calLink: u.pathname.replace(/^\//, ""), config: { layout: "month_view", theme: dark ? "dark" : "light" } });
+      Cal.ns[ns]("ui", { theme: dark ? "dark" : "light", cssVarsPerTheme: CAL_VARS, hideEventTypeDetails: false, layout: "month_view" });
+      Cal.ns[ns]("on", { action: "linkReady", callback: () => bookFrame.classList.add("is-ready") });
+      setTimeout(() => bookFrame.classList.add("is-ready"), 8000);
+    } else {
+      // Calendly or any other booking page, as a plain frame
+      if (/calendly\.com$/.test(u.hostname)) {
+        u.searchParams.set("embed_domain", location.hostname || "rafaqtech.com");
+        u.searchParams.set("embed_type", "Inline");
+        u.searchParams.set("hide_gdpr_banner", "1");
+      }
+      const frame = document.createElement("iframe");
+      frame.title = t("bk.frame");
+      frame.addEventListener("load", () => bookFrame.classList.add("is-ready"));
+      frame.src = u.toString();
+      bookFrame.append(frame);
+    }
+  }
+  function refreshBooking() {
+    if (!BOOKING_URL) return;
+    if (contactDialog.open && !bookView.hidden) loadBooking();
+    else bookedKey = "";
+  }
+  addEventListener("rafaq:theme", refreshBooking);
+
+  function showView(which) {
+    const book = which === "book" && !!BOOKING_URL;
+    bookView.hidden = !book;
+    msgView.hidden = book;
+    contactDialog.classList.toggle("is-booking", book);
+    contactDialog.setAttribute("aria-labelledby", book ? "contact-dialog-title" : "contact-dialog-msg-title");
+    if (book) loadBooking();
+  }
+  $$("[data-view]", contactDialog).forEach((b) => b.addEventListener("click", () => {
+    showView(b.dataset.view);
+    (b.dataset.view === "msg" ? $("#f-name") : $(".dialog-close")).focus();
+  }));
+
+  function openContact(view) {
     closeMenu();
     if (contactDialog.open) return;
+    showView(view || (BOOKING_URL ? "book" : "msg"));
     contactDialog.showModal();
     // A modal sits on its own top layer, so the custom cursor has to move inside it to stay visible
     contactDialog.append(...$$("#cursor, #cursor-dot"));
     if (lenis) lenis.stop();
     body.classList.add("contact-modal-open");
-    $("#f-name").focus();
+    if (!msgView.hidden) $("#f-name").focus();
   }
   window.RafaqOpenContact = openContact;
   $$("[data-contact-open], a[href='#contact']").forEach((el) => el.addEventListener("click", (e) => {

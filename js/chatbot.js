@@ -397,7 +397,7 @@
       if (box) box.checked = true;
     }
     toggle(false);
-    if (window.RafaqOpenContact) window.RafaqOpenContact();
+    if (window.RafaqOpenContact) window.RafaqOpenContact("msg");
   }
 
   function reply(topic, ar) {
