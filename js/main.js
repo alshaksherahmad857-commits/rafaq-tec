@@ -598,7 +598,7 @@
 
   /* ---------------- Booking bar on phones: shows once the hero is scrolled past ---------------- */
   const mbar = $("#mbar");
-  if (mbar && BOOKING_URL && "IntersectionObserver" in window) {
+  if (mbar && "IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       const on = !entry.isIntersecting;
       mbar.classList.toggle("is-on", on);
