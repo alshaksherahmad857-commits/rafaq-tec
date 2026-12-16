@@ -26,10 +26,12 @@
     "slogan": "Stronger Together",
     "email": "rafaqtec@gmail.com",
     "telephone": "+962796217414",
+    "address": { "@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO" },
+    "areaServed": ["Jordan", "Gulf Cooperation Council"],
     "sameAs": ["https://www.facebook.com/share/19hFidNuvE/?mibextid=wwXIfr", "https://www.instagram.com/rafaq_tech?xtok=cnd1Y2RoenpnOGU1"],
     "url": "https://rafaqtech.com/",
     "logo": "https://rafaqtech.com/assets/favicon-192.png",
-    "description": "RafaqTech builds full stack websites, mobile apps, AI and machine learning, data science and UI/UX design, in Arabic and English.",
+    "description": "RafaqTech is a software company in Amman, Jordan. It designs and builds websites, online stores, mobile apps and AI tools for businesses, in Arabic and English. Clients include Elderlymed and JUDE Boutique.",
     "knowsLanguage": ["en", "ar"],
     "makesOffer": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full stack web development" } },
@@ -71,7 +73,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/style.css?v=44">
   <link rel="stylesheet" href="css/chatbot.css?v=9">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a project cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on what you need. Tell us about your idea and we'll give you a price with a clear list of what it covers before any work starts."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size of the project. A company website is typically a matter of weeks, and an app typically takes longer. We talk through the timeline with you before we start."}}, {"@type": "Question", "name": "Who owns the code and the design?", "acceptedAnswer": {"@type": "Answer", "text": "We typically hand the code and designs over to the client at the end of the project. The details are written down and agreed with you before we start."}}, {"@type": "Question", "name": "Do you work in Arabic and English?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We build sites and apps in both languages, including right-to-left layouts, and we're happy to talk in whichever language you prefer."}}, {"@type": "Question", "name": "What happens after launch?", "acceptedAnswer": {"@type": "Answer", "text": "You can still reach us. Support and updates after launch depend on the project, so we agree on them with you at the start."}}, {"@type": "Question", "name": "What happens when we first talk?", "acceptedAnswer": {"@type": "Answer", "text": "You tell us about your business and your idea. We ask a few questions, suggest an approach, and talk about the next steps. There's no commitment."}}]}</script>
 </head>
@@ -102,7 +104,7 @@
     </a>
     <nav class="nav-links">
       <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#process" data-i18n="nav.process">Workflow</a>
+      <a href="#process" data-i18n="nav.process">How we work</a>
       <a href="#work" data-i18n="nav.work">Projects</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -120,7 +122,7 @@
 
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <a href="#services" data-i18n="nav.services">Services</a>
-    <a href="#process" data-i18n="nav.process">Workflow</a>
+    <a href="#process" data-i18n="nav.process">How we work</a>
     <a href="#work" data-i18n="nav.work">Projects</a>
     <a href="#faq" data-i18n="nav.faq">FAQ</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -148,6 +150,7 @@
             <a href="#services" class="btn btn-ghost magnetic" data-i18n="hero.cta2">Our services</a>
           </div>
           <p class="hero-note intro-fade book-only" data-i18n="bk.note">30 minutes on a video call. Free, and no commitment.</p>
+          <p class="hero-trust intro-fade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="hero.trust">A software company in Amman, Jordan. We built the online stores of Elderlymed and JUDE.</span></p>
         </div>
 
         <div class="hero-visual cx" id="hero-visual">
@@ -205,7 +208,7 @@
         <h2 class="section-title reveal" data-i18n="about.title">About us</h2>
         <div class="about-terminal reveal">
           <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>about.rafaqtech</span></div>
-          <p class="about-copy" data-i18n="about.copy">RafaqTech designs and builds digital products from the first idea to launch: interfaces, websites, mobile apps, and the AI and data science behind them. One team, no handoffs, from the first sketch to the product people actually use.</p>
+          <p class="about-copy" data-i18n="about.copy">RafaqTech is a software company in Amman, Jordan. We design and build websites, mobile apps and AI tools for businesses, from the first idea to launch and after it. One team does the design, the build and the support, so you work with the same people from start to finish.</p>
         </div>
       </div>
     </section>
@@ -222,24 +225,28 @@
             <div class="svc-glow"></div>
             <div class="svc-top"><h3 data-i18n="svc.1.t">UX design</h3></div>
             <p data-i18n="svc.1.d">Research-driven interfaces, design systems and prototypes that turn complex flows into effortless experiences.</p>
+            <a href="#contact" class="svc-link"><span data-i18n="svc.ask">Talk to us about it</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
 
           <article class="svc-card reveal" data-tilt>
             <div class="svc-glow"></div>
             <div class="svc-top"><h3 data-i18n="svc.2.t">Websites</h3></div>
             <p data-i18n="svc.2.d">Fast, secure and scalable websites and web apps, built with modern frameworks and obsessive attention to performance.</p>
+            <a href="#contact" class="svc-link"><span data-i18n="svc.ask">Talk to us about it</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
 
           <article class="svc-card reveal" data-tilt>
             <div class="svc-glow"></div>
             <div class="svc-top"><h3 data-i18n="svc.3.t">Applications</h3></div>
             <p data-i18n="svc.3.d">Native-feeling iOS and Android apps with smooth motion, offline support and the polish users notice.</p>
+            <a href="#contact" class="svc-link"><span data-i18n="svc.ask">Talk to us about it</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
 
           <article class="svc-card reveal" data-tilt>
             <div class="svc-glow"></div>
             <div class="svc-top"><h3 data-i18n="svc.4.t">Artificial intelligence</h3></div>
             <p data-i18n="svc.4.d">We build the AI itself: machine learning models, chatbots trained on your data, and data science that turns numbers into decisions.</p>
+            <a href="#contact" class="svc-link"><span data-i18n="svc.ask">Talk to us about it</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
         </div>
 
@@ -253,36 +260,35 @@
       </div>
     </section>
 
-    <!-- ============ AGILE WORKFLOW ============ -->
+    <!-- ============ HOW WE WORK ============ -->
     <section class="section process" id="process">
       <div class="container process-pin">
         <div class="process-head">
-          <h2 class="section-title" data-i18n="proc.title">Our workflow</h2>
-          <p class="section-sub workflow-intro" data-i18n="proc.sub">Built on Agile: short sprints, close collaboration and continuous improvement.</p>
+          <h2 class="section-title reveal" data-i18n="how.title">How we work</h2>
+          <p class="section-sub workflow-intro reveal" data-i18n="how.sub">Four clear steps, so you always know what happens next.</p>
         </div>
-        <figure class="agile-diagram agile-ribbon">
-          <svg viewBox="0 0 1082 560" role="img" aria-labelledby="agile-title agile-desc">
-            <title id="agile-title" data-i18n="agile.title">Agile development cycle</title>
-            <desc id="agile-desc" data-i18n="agile.desc">Plan, design, develop, test, deploy and review in an iterative cycle, then launch.</desc>
-            <path class="agile-band agile-spiral-bridge" d="M278 365 L360 389 L406 316 C423 374 477 414 538 414 C555 414 568 411 581 406 L790 413 V550 H538 C420 550 315 476 278 365 Z"/>
-            <path class="agile-band agile-launch" d="M790 413 H1031 L1082 482 L1031 550 H621 C694 527 754 479 790 413 Z"/>
-            <path class="agile-band agile-plan" d="M0 413 H356 L407 482 L356 550 H0 Z"/>
-            <path class="agile-band agile-review" d="M366 60 C302 111 263 188 263 275 C263 306 268 337 278 365 L360 389 L406 316 C402 303 400 289 400 275 C400 232 419 194 450 168 L367 146 Z"/>
-            <path class="agile-band agile-deploy" d="M378 51 C423 19 478 1 538 1 C583 1 626 12 664 31 L587 68 L600 153 C581 143 560 138 538 138 C510 138 484 146 462 160 L379 136 Z"/>
-            <path class="agile-band agile-test" d="M677 38 C757 85 812 174 813 276 L744 225 L676 276 C676 228 652 186 614 160 L600 76 Z"/>
-            <path class="agile-band agile-develop" d="M813 290 C808 396 743 487 650 526 L669 444 L595 400 C639 380 670 339 675 290 L744 240 Z"/>
-            <path class="agile-band agile-design" d="M370 414 H534 C550 414 566 411 581 406 L655 449 L637 532 C606 544 573 550 538 550 H370 L421 482 Z"/>
-            <text class="agile-ribbon-label" x="185" y="489" data-i18n="agile.1">Plan</text>
-            <text class="agile-ribbon-label" x="902" y="489" data-i18n="agile.7">Launch</text>
-            <text class="agile-ribbon-label" x="522" y="489" data-i18n="agile.2">Design</text>
-            <text class="agile-ribbon-label" x="719" y="368" transform="rotate(-68 719 368)" data-i18n="agile.3">Develop</text>
-            <text class="agile-ribbon-label" x="700" y="151" transform="rotate(51 700 151)" data-i18n="agile.4">Test</text>
-            <text class="agile-ribbon-label" x="483" y="89" transform="rotate(-23 483 89)" data-i18n="agile.5">Deploy</text>
-            <text class="agile-ribbon-label" x="339" y="252" transform="rotate(-82 339 252)" data-i18n="agile.6">Review</text>
-            <text class="agile-method-title" x="538" y="264" data-i18n="agile.core">Agile</text>
-            <text class="agile-method-title" x="538" y="295" data-i18n="agile.method">Methodology</text>
-          </svg>
-        </figure>
+        <ol class="process-track how-steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3 data-i18n="how.1.t">Free call</h3>
+            <p data-i18n="how.1.d">Tell us about your business and your idea. We ask questions and suggest the right approach.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3 data-i18n="how.2.t">Clear quote</h3>
+            <p data-i18n="how.2.d">Before any work starts, you get a price and a clear list of what it covers.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3 data-i18n="how.3.t">Design and build</h3>
+            <p data-i18n="how.3.d">We design first, then build. You see the progress and give feedback along the way.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3 data-i18n="how.4.t">Launch and support</h3>
+            <p data-i18n="how.4.d">We launch, hand everything over to you, and stay in touch for updates and improvements.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -331,10 +337,35 @@
             <div><h3 id="pj-elder-title">Elderlymed Medical</h3><p data-i18n="pj.elder.sub">Online store for medical supplies in Jordan</p></div>
           </div>
         </article>
+
+        <article class="project project-rev reveal" aria-labelledby="pj-jude-title">
+          <div class="project-shot">
+            <div class="project-bar" aria-hidden="true"><i></i><i></i><i></i><span>judee.co</span></div>
+            <picture class="only-en">
+              <source srcset="assets/work/jude-en.webp" type="image/webp">
+              <img src="assets/work/jude-en.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="JUDE Boutique home page: Elegant. Comfy. Modest. with a Shop now button and a rack of modest clothing and hijabs">
+            </picture>
+            <picture class="only-ar">
+              <source srcset="assets/work/jude-ar.webp" type="image/webp">
+              <img src="assets/work/jude-ar.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="الصفحة الرئيسية لمتجر JUDE: أنيقة. مريحة. محتشمة. مع زر تسوّقي الآن">
+            </picture>
+            <span class="project-hint" aria-hidden="true" data-i18n="pj.hint">Hover to see the story</span>
+            <div class="project-story">
+              <p class="project-kicker" data-i18n="pj.elder.kicker">The story</p>
+              <p class="project-desc" data-i18n="pj.jude.desc">JUDE sells modest clothing and hijabs in Jordan and the Gulf. We built their store in Arabic and English, with cash on delivery confirmed by phone and order tracking, so customers can shop in a few taps from their phone.</p>
+              <div class="project-actions">
+                <a class="btn btn-sm btn-primary project-like" href="#contact" data-project="JUDE" data-i18n="pj.like">I want something like this</a>
+                <a class="btn btn-sm btn-ghost" href="https://judee.co" target="_blank" rel="noopener" data-i18n="pj.visit">Visit the live store</a>
+              </div>
+            </div>
+          </div>
+          <div class="work-meta">
+            <div><h3 id="pj-jude-title">JUDE Boutique</h3><p data-i18n="pj.jude.sub">Online store for modest fashion in Jordan and the Gulf</p></div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section feedback" id="feedback" hidden><div class="container"><h2 class="section-title" data-i18n="feedback.title">Our clients feedbacks</h2></div></section>
 
 
     <!-- ============ FAQ ============ -->
@@ -379,6 +410,7 @@
       <div class="container contact-copy">
         <h2 class="contact-title reveal" data-i18n="ct.title">Have a little chat with us, no commitment unless you say so.</h2>
         <button type="button" class="btn btn-primary reveal contact-open" data-contact-open data-i18n="bk.open" data-off-i18n="ct.open" data-off-en="Contact us">Book a call</button>
+        <p class="contact-alt reveal"><span data-i18n="ct.alt">Or call us on</span> <a href="tel:+962796217414" dir="ltr">+962 79 621 7414</a> <span class="dot" aria-hidden="true">·</span> <a href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a></p>
       </div>
     </section>
   </main>
@@ -428,10 +460,14 @@
       </a>
       <nav class="footer-links">
         <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#process" data-i18n="nav.process">How we work</a>
         <a href="#work" data-i18n="nav.work">Projects</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="socials footer-socials">
+          <span class="footer-pair footer-place"><span class="social social-pin" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <span class="footer-email" data-i18n="ft.place">Amman, Jordan</span></span>
           <span class="footer-pair"><a class="social social-mail" href="mailto:rafaqtec@gmail.com" aria-label="Email RafaqTech"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
           <a class="footer-email" href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a></span>
           <span class="footer-pair"><a class="social social-phone" href="tel:+962796217414" aria-label="Call RafaqTech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></a>
@@ -450,7 +486,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/i18n.js?v=30"></script>
+  <script src="js/i18n.js?v=31"></script>
   <script src="js/fluid.js?v=13"></script>
   <script src="js/main.js?v=35"></script>
   <script src="js/chatbot.js?v=14"></script>
