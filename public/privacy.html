@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | RafaqTech</title>
+<meta name="description" content="How RafaqTech handles the personal information you send through the contact form on rafaqtech.com, and your rights over it.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://rafaqtech.com/privacy.html">
+<script>
+  /* Pick the theme before the page paints: saved choice first, then the system setting (same as index.html) */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("rafaq-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f7fb;
+    --text: #0a1b33;
+    --muted: #50627e;
+    --line: rgba(1, 43, 98, .16);
+    --accent: #1747b8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #010714;
+      --text: #fbfbfb;
+      --muted: #b5c3d9;
+      --line: rgba(255, 255, 255, .16);
+      --accent: #7dd3fc;
+    }
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f4f7fb;
+    --text: #0a1b33;
+    --muted: #50627e;
+    --line: rgba(1, 43, 98, .16);
+    --accent: #1747b8;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #010714;
+    --text: #fbfbfb;
+    --muted: #b5c3d9;
+    --line: rgba(255, 255, 255, .16);
+    --accent: #7dd3fc;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  header { border-bottom: 1px solid var(--line); }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .brand { color: var(--text); font-weight: 700; text-decoration: none; }
+  .jump { display: flex; gap: 14px; font-size: 15px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 28px 0 6px; }
+  h2 { font-size: 19px; line-height: 1.35; margin: 26px 0 6px; }
+  .updated { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+  p { margin: 0 0 8px; }
+  ul { margin: 0 0 8px; padding-inline-start: 20px; }
+  li { margin: 0 0 6px; }
+  .divider { border: 0; border-top: 1px solid var(--line); margin: 36px 0 0; }
+  .ar {
+    font-family: Tahoma, "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.9;
+    padding-bottom: 32px;
+  }
+  .ar h1 { font-size: 28px; }
+  @media (max-width: 480px) {
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    a, .updated { color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://rafaqtech.com/">RafaqTech</a>
+    <a href="https://rafaqtech.com/">Back to rafaqtech.com</a>
+    <nav class="jump" aria-label="Language">
+      <a href="#english">English</a>
+      <a href="#arabic" lang="ar">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap" id="english" lang="en">
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 9 November 2026</p>
+
+  <h2>Who we are</h2>
+  <p>This policy explains how RafaqTech (<span lang="ar">رفق تك</span>) handles personal information on our website at <a href="https://rafaqtech.com/">https://rafaqtech.com</a>.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li>The contact form on the homepage collects your name, your email address, the services you tick, and your message.</li>
+    <li>A hidden field on the form catches bots. Submissions that fill in this field are not kept.</li>
+    <li>Your IP address is turned into a SHA-256 hash before it is saved. The raw IP address is not stored. The hash is kept with each saved message. A hash is pseudonymous data, not anonymous data.</li>
+    <li>Your language choice and your light or dark theme choice are saved in your browser's local storage, and they are read again when the page loads.</li>
+    <li>One flag is saved in your browser's session storage, so that the chat assistant's prompt is not shown again during the same visit. It holds no personal information and is cleared when you close the tab.</li>
+    <li>This website does not set cookies of its own. Cloudflare may set technical cookies to protect its network.</li>
+    <li>Questions typed into the chat assistant are handled in your browser and are not sent to any server. If you choose to go to the form, the question is copied into the message box, and it is sent only when you press Send.</li>
+  </ul>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>We use your name, email address, services and message to receive and handle your enquiry.</li>
+    <li>The IP hash is used only to count messages. A visitor can send up to 10 messages in any 24-hour period.</li>
+    <li>Your language and theme choices let the site show the language and theme you chose.</li>
+  </ul>
+
+  <h2>Who receives it</h2>
+  <ul>
+    <li>We send your message by email to our inbox, rafaqtec@gmail.com, through an email delivery service, Resend (api.resend.com) or FormSubmit (formsubmit.co). Only one of the two is used for each message. If the service refuses a message, we do not send it through the other one, and the message stays saved in our database.</li>
+    <li>Resend and FormSubmit both receive your name, email address, the services you ticked, the message, and a subject line that includes your name.</li>
+    <li>Messages are saved in a Cloudflare D1 database. The website runs on Cloudflare Workers.</li>
+    <li>Cloudflare hosts and delivers this website, so Cloudflare receives each visitor's connection details, including the IP address.</li>
+    <li>Each message also stays in our Gmail inbox, which Google hosts. The email service that sent a message may also keep its own copy, under its own retention rules.</li>
+    <li>The homepage loads its fonts from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). When you open it, your browser connects to Google, which receives your IP address and browser details.</li>
+    <li>The homepage also loads two animation libraries from the content delivery networks cdnjs.cloudflare.com and cdn.jsdelivr.net. Those networks receive your IP address when the files are downloaded.</li>
+    <li>Personal data is not sold and is not used for advertising. This is a business commitment.</li>
+  </ul>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li>Messages are kept until the visitor asks for them to be deleted.</li>
+    <li>We do not yet delete messages automatically.</li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>You can ask us to show you, correct or delete your personal data. Email <a href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a> to make a request.</p>
+
+  <h2>Changes</h2>
+  <p>This policy can change. The date at the top of the page shows when it was last updated.</p>
+
+  <h2>Contact</h2>
+  <p>For privacy questions, email <a href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a>.</p>
+  <p>Website: <a href="https://rafaqtech.com/">https://rafaqtech.com/</a></p>
+</div>
+
+<hr class="divider">
+
+<section class="wrap ar" id="arabic" lang="ar" dir="rtl">
+  <h1>سياسة الخصوصية</h1>
+  <p class="updated">آخر تحديث: 9 نوفمبر 2026</p>
+
+  <h2>من نحن</h2>
+  <p>تشرح هذه السياسة كيف تتعامل رفق تك (RafaqTech) مع المعلومات الشخصية على موقعها <a href="https://rafaqtech.com/">https://rafaqtech.com</a>.</p>
+
+  <h2>ما الذي نجمعه</h2>
+  <ul>
+    <li>نموذج التواصل في الصفحة الرئيسية يجمع اسمك وبريدك الإلكتروني والخدمات التي تختارها ورسالتك.</li>
+    <li>يوجد حقل مخفي في النموذج يكشف الروبوتات الآلية، ولا تُحفظ الرسائل التي تملأ هذا الحقل.</li>
+    <li>يتم تحويل عنوان IP الخاص بك إلى قيمة تجزئة باستخدام SHA-256 قبل حفظها، ولا يُخزَّن عنوان IP الأصلي. تُحفظ قيمة التجزئة مع كل رسالة محفوظة. وقيمة التجزئة بيانات مستعارة (pseudonymous)، وليست بيانات مجهولة الهوية.</li>
+    <li>يُحفظ اختيارك للغة وللوضع الفاتح أو الداكن في التخزين المحلي (local storage) في متصفحك، ويُقرأ هذا الاختيار عند تحميل الصفحة.</li>
+    <li>يُحفظ علم واحد في التخزين المؤقت للجلسة (session storage) في متصفحك، حتى لا يظهر تنبيه المساعد الذكي مرة أخرى خلال الزيارة نفسها. هذا العلم لا يحتوي على أي معلومات شخصية، ويُمسح عند إغلاق علامة التبويب.</li>
+    <li>لا يضع هذا الموقع ملفات تعريف ارتباط (cookies) خاصة به. وقد تضع Cloudflare ملفات تقنية لحماية شبكتها.</li>
+    <li>الأسئلة التي تكتبها في مساعد المحادثة تُعالَج في متصفحك ولا تُرسل إلى أي خادم. إذا اخترت الانتقال إلى النموذج تُنسخ السؤال إلى خانة الرسالة، ولا يُرسل إلا عند الضغط على "إرسال".</li>
+  </ul>
+
+  <h2>كيف نستخدمه</h2>
+  <ul>
+    <li>نستخدم اسمك وبريدك الإلكتروني والخدمات والرسالة لاستلام استفسارك والتعامل معه.</li>
+    <li>تُستخدم قيمة التجزئة فقط لعدّ الرسائل. يمكن للزائر إرسال 10 رسائل كحد أقصى خلال أي فترة 24 ساعة.</li>
+    <li>يُستخدم اختيارك للغة والوضع لعرض الموقع باللغة والوضع اللذين اخترتهما.</li>
+  </ul>
+
+  <h2>من يستلمه</h2>
+  <ul>
+    <li>تُرسل رسالتك بالبريد الإلكتروني إلى بريدنا rafaqtec@gmail.com عبر إحدى خدمات البريد الإلكتروني: Resend (api.resend.com) أو FormSubmit (formsubmit.co). تُستخدم خدمة واحدة لكل رسالة. وإذا رفضت الخدمة الرسالة، لا نرسلها عبر الخدمة الأخرى، وتبقى الرسالة محفوظة في قاعدة بياناتنا.</li>
+    <li>تستقبل الخدمتان Resend وFormSubmit اسمك وبريدك الإلكتروني والخدمات التي اخترتها والرسالة، إضافة إلى سطر موضوع يتضمن اسمك.</li>
+    <li>تُحفظ الرسائل في قاعدة بيانات Cloudflare D1، ويعمل الموقع على Cloudflare Workers.</li>
+    <li>تستضيف Cloudflare هذا الموقع وتوصله إلى الزوار، فتستلم Cloudflare تفاصيل اتصال كل زائر، بما فيها عنوان IP.</li>
+    <li>تبقى كل رسالة أيضاً في بريدنا على Gmail (rafaqtec@gmail.com)، وتستضيفه Google. وقد تحتفظ خدمة البريد التي أرسلت الرسالة بنسختها وفق سياستها الخاصة.</li>
+    <li>تُحمَّل خطوط الصفحة الرئيسية من Google Fonts (fonts.googleapis.com وfonts.gstatic.com). عند فتح الصفحة يتصل متصفحك بـ Google، فتستلم Google عنوان IP الخاص بك ومعلومات المتصفح.</li>
+    <li>تُحمَّل مكتبتان للحركة في الصفحة الرئيسية من شبكتي التوصيل cdnjs.cloudflare.com وcdn.jsdelivr.net، وتستلم الشبكتان عنوان IP الخاص بك عند تنزيل الملفات.</li>
+    <li>لا تُباع البيانات الشخصية ولا تُستخدم للإعلان. هذا التزام تجاري من رفق تك.</li>
+  </ul>
+
+  <h2>مدة الاحتفاظ بها</h2>
+  <ul>
+    <li>تُحفظ الرسائل حتى يطلب الزائر حذفها.</li>
+    <li>لا يوجد حذف تلقائي للرسائل حتى الآن.</li>
+  </ul>
+
+  <h2>حقوقك</h2>
+  <p>يمكنك أن تطلب الاطلاع على بياناتك الشخصية أو تصحيحها أو حذفها. أرسل طلبك بالبريد الإلكتروني إلى <a href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a>.</p>
+
+  <h2>التغييرات</h2>
+  <p>قد تتغير هذه السياسة. يوضح التاريخ في أعلى هذه الصفحة آخر تحديث.</p>
+
+  <h2>التواصل</h2>
+  <p>للأسئلة المتعلقة بالخصوصية، راسلنا على <a href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a>.</p>
+  <p>الموقع: <a href="https://rafaqtech.com/">https://rafaqtech.com/</a></p>
+</section>
+</main>
+
+</body>
+</html>

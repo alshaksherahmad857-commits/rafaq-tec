@@ -1,0 +1,430 @@
+/* ==========================================================
+   Consultation booking (#booking)
+   Uses the site's tokens from style.css (dark and light themes), a solid panel and the
+   site's own primary button. No gradients, no blur, no emoji.
+   ========================================================== */
+
+.booking {
+  --bk-err: #ff7b72;
+  --bk-ok: #3ee08f;
+}
+
+:root[data-theme="light"] .booking {
+  --bk-err: #b42318;
+  --bk-ok: #0b7a48;
+}
+
+.booking :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Panel */
+.bk-box {
+  display: grid;
+  gap: clamp(28px, 3vw, 40px);
+  padding: clamp(22px, 3.5vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--bg-2);
+}
+
+.bk-step {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bk-step h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Day and time choices */
+.bk-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bk-choice {
+  min-width: 96px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.bk-choice:hover {
+  border-color: var(--hover-line);
+}
+
+.bk-choice[aria-pressed="true"] {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #010c21;
+  font-weight: 700;
+}
+
+.bk-msg,
+.bk-note,
+.bk-consent {
+  color: var(--muted);
+}
+
+.bk-msg {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 14.5px;
+}
+
+.bk-msg.err {
+  color: var(--bk-err);
+  font-weight: 600;
+}
+
+.bk-note {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+/* Details form: two columns from 640px, one column below */
+.bk-form {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .bk-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bk-wide {
+  grid-column: 1 / -1;
+}
+
+.bk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bk-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bk-field input,
+.bk-field select,
+.bk-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.bk-field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+/* Country code and number side by side. The row always reads left to right, as phone numbers do. */
+.bk-phone-row {
+  display: flex;
+  gap: 8px;
+  direction: ltr;
+}
+
+.bk-phone-row select {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.bk-phone-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The open list takes the panel colours. Without this the browser paints it white and the light text disappears. */
+.bk-field select option {
+  background-color: var(--bg-2);
+  color: var(--text);
+}
+
+.bk-field input:focus,
+.bk-field select:focus,
+.bk-field textarea:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 16%, transparent);
+}
+
+/* The example number is a hint. This keeps it readable on both panel colours. */
+.bk-field input::placeholder,
+.bk-field textarea::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.bk-field [aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.bk-error {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--bk-err);
+}
+
+/* Honeypot: out of sight for people, still present for bots. Not display: none.
+   Kept inside the box and clipped, so it never creates scrollable overflow (an offset of -10000px did, in RTL). */
+.bk-hp {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+/* Footer of the form: status, submit button, consent */
+.bk-foot {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 12px;
+}
+
+.bk-status {
+  min-height: 1.5em;
+  margin: 0;
+  font-weight: 600;
+}
+
+.bk-status.err {
+  color: var(--bk-err);
+}
+
+.bk-send {
+  justify-self: start;
+}
+
+.bk-send:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.bk-consent {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.bk-consent a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .bk-box {
+    border-radius: 22px;
+  }
+}
+
+/* ==========================================================
+   Direct contact under the booking form (after #bk-send)
+   The icons are the site's own .social links from style.css, so hover and focus come from there.
+   This file only sets the layout.
+   ========================================================== */
+
+/* Wrapper: sits under the submit button. Logical properties, so it follows the form in RTL. */
+.bk-direct {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-block-start: 8px;
+  text-align: start;
+}
+
+.bk-direct-label {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Row of three icon links. Same 12px gap as the footer socials; wraps on phones. */
+.bk-socials {
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+/* Each link is a 44px square: the minimum touch target */
+.bk-socials .social {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Wide screens: centre the direct contact block (same 961px break as style.css) */
+@media (min-width: 961px) {
+  .bk-direct {
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+
+/* ==========================================================
+   Calendar: the month-style grid inside #bk-days (built by booking.js).
+   Columns run Saturday to Friday. Friday is shown, but it cannot be chosen.
+   ========================================================== */
+
+/* #bk-days keeps the .bk-choices class (a row of chips); the calendar needs block layout */
+#bk-days {
+  display: block;
+}
+
+.bk-cal {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+
+.bk-cal-caption {
+  caption-side: top;
+  padding: 0 0 12px;
+  text-align: start;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.bk-cal th {
+  padding: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+}
+
+.bk-cal td {
+  padding: 0;
+}
+
+/* A day: an open day is a button, a closed Friday is a disabled button */
+.bk-day {
+  display: block;
+  width: 100%;
+  min-height: 44px; /* touch target */
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.bk-day:not(:disabled):not([aria-pressed="true"]):hover {
+  border-color: var(--hover-line);
+}
+
+.bk-day[aria-pressed="true"] {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #010c21;
+  font-weight: 700;
+}
+
+/* Closed day (Friday): the chip colours, muted. Shown, not bookable, no pointer, skipped by Tab */
+.bk-day:disabled {
+  background: var(--field);
+  color: var(--muted);
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (min-width: 1024px) {
+  .bk-day {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-day {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   Layout of the panel
+   Phones and tablets: one column (day, times, details), as before.
+   From 1024px: the calendar and the times on the left, the details form on the right.
+   ========================================================== */
+
+@media (max-width: 600px) {
+  .bk-box {
+    padding-inline: 12px; /* the seven day columns need about 44px each */
+  }
+
+  .bk-cal {
+    border-spacing: 0;
+  }
+
+  .bk-day {
+    border-radius: 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bk-box {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr; /* the form spans both rows; the second row takes its extra height */
+    align-items: start;
+  }
+
+  .bk-box > .bk-step:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .bk-box > .bk-step:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .bk-box > .bk-step:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

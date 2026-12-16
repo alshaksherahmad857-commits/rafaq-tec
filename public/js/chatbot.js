@@ -8,6 +8,8 @@
 
   const root = document.documentElement;
   const isAr = () => root.lang === "ar";
+  // The live site has a #contact-dialog; the preview has a #booking section instead.
+  const BOOKING = !!document.getElementById("booking");
 
   /* ---------------- Knowledge ----------------
      Each topic: keywords (EN + AR), answer per language,
@@ -15,7 +17,7 @@
   const TOPICS = [
     {
       id: "services",
-      keys: ["service", "services", "offer", "do you do", "what do you", "help with", "خدمات", "خدمة", "تقدمون", "تعملون", "مجالات"],
+      keys: ["service", "services", "do you do", "what do you", "help with", "خدمات", "خدمة", "تقدمون", "تعملون", "مجالات"],
       en: "Here's what we build:<br>• <b>Websites and web apps</b>, full stack<br>• <b>Mobile apps</b> for iOS and Android<br>• <b>AI</b>: machine learning models and chatbots we build and train ourselves, or an AI engineer for your team<br>• <b>Data science</b>: analysis, dashboards, forecasting<br>• <b>UI/UX design</b>, or a design review and consultation<br>Which one are you thinking about?",
       ar: "هذا ما نبنيه:<br>• <b>مواقع وتطبيقات ويب</b> متكاملة<br>• <b>تطبيقات موبايل</b> لـ iOS و Android<br>• <b>ذكاء اصطناعي</b>: نماذج تعلّم آلي وشات بوت نبنيها وندرّبها بأنفسنا، أو مهندس AI ينضم لفريقك<br>• <b>علم البيانات</b>: تحليل، لوحات بيانات، توقعات<br>• <b>تصميم UI/UX</b> أو مراجعة واستشارة للتصميم<br>أيّها يهمك؟",
       chips: ["web", "mobile", "ai", "data", "design"]
@@ -24,24 +26,24 @@
       id: "web",
       svc: "web",
       keys: ["website", "web site", "web app", "webapp", "landing", "ecommerce", "e-commerce", "online store", "shop", "wordpress", "react", "dashboard", "موقع", "مواقع", "متجر", "ويب", "لوحة تحكم", "next.js", "web development"],
-      en: "We build business websites, online stores, dashboards and full web apps, front end and back end. Everything is fast on phones and set up for Google from day one, and you can edit the content yourself. Do you have a site already, or are we starting fresh?",
-      ar: "نبني مواقع الشركات والمتاجر الإلكترونية ولوحات التحكم وتطبيقات الويب الكاملة، الواجهة والخلفية. كل موقع سريع على الجوال ومهيأ لجوجل من اليوم الأول، وتقدر تعدّل المحتوى بنفسك. عندك موقع حالياً ولا نبدأ من الصفر؟",
+      en: "We build business websites, online stores, dashboards and full web apps, front end and back end. Everything is fast on phones. Do you have a site already, or are we starting fresh?",
+      ar: "نبني مواقع الشركات والمتاجر الإلكترونية ولوحات التحكم وتطبيقات الويب الكاملة، الواجهة والخلفية. كل موقع سريع على الجوال. عندك موقع حالياً ولا نبدأ من الصفر؟",
       chips: ["price", "time", "start"]
     },
     {
       id: "mobile",
       svc: "mobile",
       keys: ["mobile", "app", "apps", "ios", "android", "iphone", "flutter", "react native", "play store", "app store", "تطبيق", "تطبيقات", "جوال", "موبايل", "اندرويد", "ايفون"],
-      en: "We build iOS and Android apps, usually from one codebase with Flutter or React Native so you pay once for both. We also take care of publishing to the App Store and Google Play. Is this a new idea or an app that already exists?",
-      ar: "نبني تطبيقات iOS و Android، وغالباً بكود واحد باستخدام Flutter أو React Native فتدفع مرة واحدة للمنصتين. ونتولى نشر التطبيق على App Store و Google Play. هل هي فكرة جديدة أو تطبيق موجود؟",
+      en: "We build iOS and Android apps, usually from one codebase with Flutter or React Native. Is this a new idea or an app that already exists?",
+      ar: "نبني تطبيقات iOS و Android، وغالباً بكود واحد باستخدام Flutter أو React Native. هل هي فكرة جديدة أو تطبيق موجود؟",
       chips: ["price", "time", "start"]
     },
     {
       id: "ai",
       svc: "ai",
       keys: ["ai", "a.i", "artificial", "chatbot", "chat bot", "bot", "agent", "agents", "gpt", "llm", "machine learning", "ml", "model", "automation", "automate", "ذكاء", "اصطناعي", "شات", "بوت", "وكيل", "وكلاء", "تعلم الآلة", "تعلم آلي", "أتمتة"],
-      en: "We build the AI ourselves, with a data scientist and AI engineer on the team:<br>• <b>Machine learning models</b> trained on your data, for prediction and classification<br>• <b>Chatbots</b> that learn from your own content, for your site or WhatsApp<br>• <b>Data science</b> that turns your numbers into clear decisions<br>• Or hire Ahmad as an <b>AI engineer</b> on your team<br>What problem would you like AI to solve for you?",
-      ar: "نبني الذكاء الاصطناعي بأنفسنا، مع عالم بيانات ومهندس ذكاء اصطناعي في الفريق:<br>• <b>نماذج تعلّم آلي</b> ندرّبها على بياناتك للتوقع والتصنيف<br>• <b>شات بوت</b> يتعلم من محتواك، لموقعك أو واتساب<br>• <b>علم بيانات</b> يحوّل أرقامك إلى قرارات واضحة<br>• أو توظيف أحمد <b>كمهندس AI</b> ضمن فريقك<br>ما المشكلة التي تريد أن يحلّها الذكاء الاصطناعي لك؟",
+      en: "We build the AI ourselves, with a data scientist and AI engineer on the team:<br>• <b>Machine learning models</b> trained on your data, for prediction and classification<br>• <b>Chatbots</b> that learn from your own content, for your site or WhatsApp<br>• <b>Data science</b> that turns your numbers into clear decisions<br>• Or add <b>our AI engineer</b> to your team<br>What problem would you like AI to solve for you?",
+      ar: "نبني الذكاء الاصطناعي بأنفسنا، مع عالم بيانات ومهندس ذكاء اصطناعي في الفريق:<br>• <b>نماذج تعلّم آلي</b> ندرّبها على بياناتك للتوقع والتصنيف<br>• <b>شات بوت</b> يتعلم من محتواك، لموقعك أو واتساب<br>• <b>علم بيانات</b> يحوّل أرقامك إلى قرارات واضحة<br>• أو توظيف <b>مهندس الذكاء الاصطناعي لدينا</b> ضمن فريقك<br>ما المشكلة التي تريد أن يحلّها الذكاء الاصطناعي لك؟",
       chips: ["price", "start"]
     },
     {
@@ -62,16 +64,16 @@
     },
     {
       id: "price",
-      keys: ["price", "pricing", "cost", "costs", "how much", "budget", "quote", "rate", "rates", "expensive", "cheap", "fee", "سعر", "اسعار", "أسعار", "تكلفة", "كم يكلف", "ميزانية", "عرض سعر", "بكم"],
-      en: "It depends on what you need, so we don't quote blind. Tell us about the project and we'll send a free estimate with clear options, usually a smaller and a fuller version, so you can pick what fits your budget. There are no hidden costs: anything like hosting or paid tools is listed separately.",
-      ar: "يعتمد على احتياجك، لذلك لا نعطي سعراً بدون فهم المشروع. أخبرنا عن فكرتك وسنرسل لك تقديراً مجانياً بخيارات واضحة، عادةً نسخة أبسط ونسخة أشمل، لتختار ما يناسب ميزانيتك. لا توجد تكاليف مخفية: أي استضافة أو أدوات مدفوعة نذكرها بشكل منفصل.",
+      keys: ["price", "pricing", "cost", "costs", "how much", "budget", "quote", "estimate", "rate", "rates", "expensive", "cheap", "fee", "سعر", "اسعار", "أسعار", "تكلفة", "كم يكلف", "ميزانية", "عرض سعر", "بكم"],
+      en: "It depends on what you need, so we don't quote blind. Tell us about the project and we'll send a proposal with scope, timeline and price.",
+      ar: "يعتمد على احتياجك، لذلك لا نعطي سعراً بدون فهم المشروع. أخبرنا عن فكرتك وسنرسل لك عرضاً فيه النطاق والمدة والسعر.",
       chips: ["start", "payment"]
     },
     {
       id: "time",
       keys: ["how long", "time", "timeline", "deadline", "weeks", "fast", "quick", "urgent", "when", "delivery", "مدة", "وقت", "كم يستغرق", "متى", "مستعجل", "تسليم", "أسبوع", "اسابيع"],
-      en: "As a rough guide, a business website takes a few weeks, while apps, AI and larger web platforms take longer. You get an exact timeline with milestones in the proposal, and you see progress every week. If you have a hard deadline, tell us early and we'll plan around it.",
-      ar: "بشكل تقريبي، موقع الشركة يأخذ بضعة أسابيع، والتطبيقات ومشاريع الذكاء الاصطناعي والمنصات الأكبر تأخذ وقتاً أطول. تحصل على جدول زمني دقيق بمراحل واضحة في العرض، وتشوف التقدم كل أسبوع. وإذا عندك موعد نهائي، أخبرنا مبكراً ونخطط على أساسه.",
+      en: "The timeline depends on the scope of the project. You get an exact timeline with milestones in the proposal, and you see progress every week. If you have a hard deadline, tell us early and we'll plan around it.",
+      ar: "المدة تعتمد على حجم المشروع. تحصل على جدول زمني دقيق بمراحل واضحة في العرض، وتشوف التقدم كل أسبوع. وإذا عندك موعد نهائي، أخبرنا مبكراً ونخطط على أساسه.",
       chips: ["process", "start"]
     },
     {
@@ -84,58 +86,72 @@
     {
       id: "payment",
       keys: ["payment", "pay", "deposit", "installment", "invoice", "paypal", "bank", "transfer", "دفع", "الدفع", "دفعة", "مقدم", "أقساط", "فاتورة", "تحويل"],
-      en: "Payments are split across milestones: a deposit to start, then the rest as parts of the project are delivered and approved. You never pay for everything up front. The exact split and payment methods are written in the agreement.",
-      ar: "الدفع مقسّم على مراحل: دفعة مقدمة للبدء، والباقي مع تسليم كل مرحلة وموافقتك عليها. لن تدفع كل المبلغ مقدماً. التقسيم وطرق الدفع مكتوبة بوضوح في الاتفاق.",
+      en: "Payments are split across milestones, as the written agreement sets out.",
+      ar: "الدفع مقسّم على مراحل، كما يحدده الاتفاق المكتوب.",
       chips: ["start"]
     },
     {
       id: "support",
-      keys: ["support", "maintenance", "after launch", "bug", "bugs", "update", "updates", "hosting", "host", "domain", "server", "صيانة", "دعم", "بعد الإطلاق", "استضافة", "دومين", "نطاق", "سيرفر", "تحديثات"],
-      en: "After launch there's a support period for fixing any bugs, and after that you can choose a monthly maintenance plan for updates, backups and small changes. We help you set up hosting and your domain, always in your name, so you own everything.",
-      ar: "بعد الإطلاق هناك فترة دعم لإصلاح أي أخطاء، وبعدها تقدر تختار خطة صيانة شهرية للتحديثات والنسخ الاحتياطي والتعديلات الصغيرة. ونساعدك في إعداد الاستضافة والدومين، دائماً باسمك، لتكون مالكاً لكل شيء.",
+      keys: ["support", "maintenance", "after launch", "bug", "bugs", "update", "updates", "hosting", "host", "server", "صيانة", "دعم", "بعد الإطلاق", "استضافة", "نطاق", "سيرفر", "تحديثات"],
+      en: "After launch there's a support period for fixing any bugs, and after that you can choose a maintenance plan for updates, backups and small changes. We help you set up hosting.",
+      ar: "بعد الإطلاق هناك فترة دعم لإصلاح أي أخطاء، وبعدها تقدر تختار خطة صيانة للتحديثات والنسخ الاحتياطي والتعديلات الصغيرة. ونساعدك في إعداد الاستضافة.",
       chips: ["start"]
     },
     {
       id: "own",
-      keys: ["ownership", "source code", "copyright", "rights", "nda", "confidential", "privacy", "ملكية", "الكود", "المصدر", "حقوق", "سرية", "اتفاقية عدم إفصاح", "who owns"],
-      en: "Once the project is fully paid, the code and designs are yours. Your idea stays private, and if you'd like an NDA before sharing details, just ask.",
-      ar: "بعد اكتمال الدفع، يصبح الكود والتصاميم ملكك. فكرتك تبقى سرية، وإذا تحب نوقّع اتفاقية عدم إفصاح (NDA) قبل مشاركة التفاصيل، فقط اطلب.",
+      keys: ["ownership", "source code", "copyright", "own the code", "own the design", "do i own", "own it", "nda", "confidential", "ملكية", "ملكي", "الكود", "المصدر", "سرية", "اتفاقية عدم إفصاح", "who owns"],
+      en: "The written agreement covers ownership and confidentiality.",
+      ar: "الاتفاق المكتوب يغطي الملكية والسرية.",
       chips: ["start"]
+    },
+    {
+      id: "privacy",
+      keys: ["privacy", "personal data", "personal information", "data protection", "gdpr", "الخصوصية", "خصوصية", "البيانات الشخصية", "بيانات شخصية"],
+      en: "Our <a href='/privacy.html'>privacy policy</a> explains what we collect and how we use it.",
+      ar: "<a href='/privacy.html#arabic'>سياسة الخصوصية</a> توضح ما نجمعه وكيف نستخدمه.",
+      chips: ["start"]
+    },
+    {
+      id: "bilingual",
+      keys: ["arabic", "english", "language", "languages", "bilingual", "right to left", "rtl", "عربي", "انجليزي", "لغة", "لغات"],
+      en: "Yes. We design and build for both languages, including right-to-left layouts and words that feel natural in each language.",
+      ar: "نعم، نصمم ونبني للغتين مع دعم الاتجاه من اليمين إلى اليسار وصياغة طبيعية في كل لغة.",
+      chips: ["web", "start"]
     },
     {
       id: "seo",
       keys: ["seo", "google", "ranking", "rank", "search engine", "traffic", "visitors", "marketing", "سيو", "جوجل", "محركات البحث", "ترتيب", "زوار", "تسويق"],
-      en: "Every site we build is SEO-ready: fast loading, clean structure, proper titles and descriptions, and Google Search Console set up. We won't promise the #1 spot, because nobody honestly can, but you'll start with a strong base.",
-      ar: "كل موقع نبنيه مهيأ للسيو: تحميل سريع، هيكلة نظيفة، عناوين وأوصاف صحيحة، وربط Google Search Console. لن نعدك بالمركز الأول لأن لا أحد يستطيع ذلك بصدق، لكنك ستبدأ من أساس قوي.",
+      en: "Every site we build is SEO-ready: fast loading, clean structure, proper titles and descriptions. We won't promise the #1 spot, because nobody honestly can, but you'll start with a strong base.",
+      ar: "كل موقع نبنيه مهيأ للسيو: تحميل سريع، هيكلة نظيفة، وعناوين وأوصاف صحيحة. لن نعدك بالمركز الأول لأن لا أحد يستطيع ذلك بصدق، لكنك ستبدأ من أساس قوي.",
       chips: ["web", "start"]
     },
     {
       id: "hire",
       keys: ["hire", "hourly", "freelancer", "dedicated", "part time", "full time", "توظيف", "بالساعة", "فريلانسر", "مستقل", "ينضم لفريقنا", "دوام", "hire you", "in-house"],
-      en: "Yes, besides full projects you can bring us into your team as a developer, AI engineer or UI/UX designer, hourly or monthly. Tell us what you need and for how long.",
-      ar: "نعم، إلى جانب المشاريع الكاملة تقدر تضمّنا لفريقك كمطور أو مهندس AI أو مصمم UI/UX، بالساعة أو بالشهر. أخبرنا ما تحتاجه ولأي مدة.",
+      en: "Yes, besides full projects you can bring us into your team as a developer, AI engineer or UI/UX designer. Tell us what you need and for how long.",
+      ar: "نعم، إلى جانب المشاريع الكاملة تقدر تضمّنا لفريقك كمطور أو مهندس AI أو مصمم UI/UX. أخبرنا ما تحتاجه ولأي مدة.",
       chips: ["start"]
     },
     {
       id: "where",
-      keys: ["where", "location", "country", "remote", "arabic", "english", "language", "timezone", "أين", "مكان", "دولة", "عن بعد", "عربي", "انجليزي", "لغة"],
-      en: "We work remotely, in Arabic and English, so where you are isn't a problem. Calls happen on whatever suits you: Zoom, Google Meet or WhatsApp.",
-      ar: "نعمل عن بُعد، بالعربية والإنجليزية، فمكانك ليس مشكلة. والاجتماعات على ما يناسبك: Zoom أو Google Meet أو واتساب.",
+      keys: ["where", "location", "country", "remote", "timezone", "أين", "مكان", "دولة", "عن بعد"],
+      en: "We work remotely, in Arabic and English, so where you are isn't a problem. Calls are arranged at a time that suits you.",
+      ar: "نعمل عن بُعد، بالعربية والإنجليزية، فمكانك ليس مشكلة. والاجتماعات في الوقت الذي يناسبك.",
       chips: ["start"]
     },
     {
       id: "work",
       keys: ["portfolio", "examples", "previous", "projects", "case study", "أعمالكم", "اعمالكم", "أعمالك", "نماذج", "مشاريع سابقة", "أمثلة", "your work", "previous work", "elderlymed", "examples of"],
-      en: "Take a look at <b>Elderlymed Medical</b> in the Work section: an online store we built for a medical supplies company in Jordan, in Arabic and English, with cash on delivery and an admin dashboard. It's live at elderlymedjo.com. Tell us what you're planning and we'll walk you through how we'd approach it.",
-      ar: "شوف مشروع <b>Elderlymed Medical</b> في قسم \"أعمالنا\": متجر إلكتروني بنيناه لشركة مستلزمات طبية في الأردن، بالعربية والإنجليزية، مع الدفع عند الاستلام ولوحة تحكم للإدارة. المتجر شغّال على elderlymedjo.com. أخبرنا عن مشروعك ونشرح لك كيف سنبنيه.",
+      en: "Take a look at <b>Elderlymed Medical</b> in the Projects section: an online store we built for a medical supplies company in Jordan, in Arabic and English, with cash on delivery and an admin dashboard. It's live at elderlymedjo.com. Tell us what you're planning and we'll walk you through how we'd approach it.",
+      ar: "شوف مشروع <b>Elderlymed Medical</b> في قسم \"مشاريعنا\": متجر إلكتروني بنيناه لشركة مستلزمات طبية في الأردن، بالعربية والإنجليزية، مع الدفع عند الاستلام ولوحة تحكم للإدارة. المتجر شغّال على elderlymedjo.com. أخبرنا عن مشروعك ونشرح لك كيف سنبنيه.",
       chips: ["start"],
       go: "#work"
     },
     {
       id: "start",
       keys: ["start", "begin", "contact", "talk", "call", "meeting", "email", "whatsapp", "reach", "human", "person", "ابدأ", "ابدا", "تواصل", "اتصال", "مكالمة", "اجتماع", "ايميل", "واتساب", "شخص", "إنسان"],
-      en: "Great, let's talk. Fill in the short form (name, email and a few lines about your idea) and you'll get a reply with next steps. The first call is free and there's no commitment.",
-      ar: "ممتاز، خلّينا نتكلم. عبّئ النموذج القصير (الاسم، الإيميل، وسطرين عن فكرتك) وسيصلك رد بالخطوات التالية. المكالمة الأولى مجانية وبدون أي التزام.",
+      en: "Great, let's talk. Fill in the short form (name, email and a few lines about your idea) and you'll get a reply with next steps. There's no commitment unless you choose to move forward.",
+      ar: "ممتاز، خلّينا نتكلم. عبّئ النموذج القصير (الاسم، الإيميل، وسطرين عن فكرتك) وسيصلك رد بالخطوات التالية. لا التزام إلا إذا قررت المتابعة.",
       cta: true
     },
     {
@@ -176,13 +192,14 @@
       startChat: "Start a conversation",
       resumeChat: "Continue conversation",
       backFaq: "FAQs",
-      teaser: "Hi! Got a question? I can help.",
       welcome: "Hi, I'm the Rafaq assistant. 👋 I can tell you about our services, pricing, timelines and how we work. What's on your mind?",
       placeholder: "Type your question…",
       send: "Send",
-      open: "Open chat assistant",
+      open: "Open chatbot",
       close: "Close chat",
-      cta: "Go to the form",
+      cta: BOOKING ? "Book a consultation" : "Go to the form",
+      fabClose: "Close chatbot",
+      fabLabel: "Chatbot",
       fallback: "I'm not sure I got that one. Here are things I can answer, or you can send your question to the team through the form and a person will reply.",
       prefill: "Hi, I have a question: "
     },
@@ -193,13 +210,14 @@
       startChat: "ابدأ محادثة",
       resumeChat: "تابع المحادثة",
       backFaq: "الأسئلة الشائعة",
-      teaser: "أهلاً! عندك سؤال؟ أقدر أساعدك.",
       welcome: "أهلاً، أنا مساعد رفق. 👋 أقدر أخبرك عن خدماتنا والأسعار والمدة وطريقة عملنا. بماذا تفكر؟",
       placeholder: "اكتب سؤالك…",
       send: "إرسال",
-      open: "افتح المساعد",
+      open: "فتح شات بوت",
       close: "إغلاق المحادثة",
-      cta: "انتقل إلى النموذج",
+      cta: BOOKING ? "احجز استشارة" : "انتقل إلى النموذج",
+      fabClose: "إغلاق شات بوت",
+      fabLabel: "شات بوت",
       fallback: "لم أفهم سؤالك تماماً. هذه أشياء أقدر أجاوب عنها، أو أرسل سؤالك للفريق عبر النموذج وسيرد عليك شخص.",
       prefill: "مرحباً، عندي سؤال: "
     }
@@ -246,7 +264,7 @@
 
   // Question topics (price, timing, payments...) beat service topics, so
   // "how long does an app take?" gets the timeline answer.
-  const INTENTS = ["price", "time", "payment", "process", "own", "support", "seo", "hire", "where", "work", "start"];
+  const INTENTS = ["price", "time", "payment", "process", "own", "privacy", "bilingual", "support", "seo", "hire", "where", "work", "start"];
 
   function match(text) {
     const q = norm(text);
@@ -268,34 +286,15 @@
     const intent = pick(scored.filter((x) => x.intent));
     const service = pick(scored.filter((x) => !x.intent));
     const topic = intent ? intent.t : service.t;
-    return { topic, svc: service && service.t.svc };
+    // Privacy and ownership questions must not pre-select a service in the contact form.
+    const noService = !!intent && ["privacy", "own"].includes(intent.t.id);
+    return { topic, svc: noService ? null : service && service.t.svc };
   }
 
   /* ---------------- DOM ---------------- */
-  // Each copy gets its own gradient ids: a gradient defined inside a hidden element
-  // (the closed panel) would otherwise leave the visible copy without colour.
-  const ROBOT = (id) => `
-    <svg class="rb-svg" viewBox="0 0 64 64" aria-hidden="true">
-      <defs>
-        <linearGradient id="rbHead-${id}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#09ddec"/><stop offset="1" stop-color="#016cf0"/>
-        </linearGradient>
-        <filter id="rbGlow-${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <line x1="32" y1="7" x2="32" y2="15" stroke="#016cf0" stroke-width="2.6" stroke-linecap="round"/>
-      <circle class="rb-light" cx="32" cy="6" r="3.8" fill="#54efe4" filter="url(#rbGlow-${id})"/>
-      <rect x="4.5" y="27" width="6" height="14" rx="3" fill="#016cf0"/>
-      <rect x="53.5" y="27" width="6" height="14" rx="3" fill="#016cf0"/>
-      <rect x="9" y="15" width="46" height="38" rx="14" fill="url(#rbHead-${id})"/>
-      <rect x="15" y="22" width="34" height="19" rx="9.5" fill="#011940"/>
-      <g class="rb-eyes" filter="url(#rbGlow-${id})"><ellipse cx="25" cy="31.5" rx="3.6" ry="4.4" fill="#54efe4"/><ellipse cx="39" cy="31.5" rx="3.6" ry="4.4" fill="#54efe4"/></g>
-      <path d="M27 46q5 3.4 10 0" stroke="#011940" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    </svg>`;
-
   const wrap = document.createElement("div");
   wrap.className = "rb";
   wrap.innerHTML = `
-    <div class="rb-teaser" hidden><span class="rb-teaser-text"></span><button type="button" class="rb-teaser-x" aria-label="Dismiss">×</button></div>
     <section class="rb-panel" id="rb-panel" role="dialog" aria-modal="false" aria-labelledby="rb-name" hidden>
       <header class="rb-head">
         <div class="rb-meta"><b id="rb-name"></b></div>
@@ -318,40 +317,41 @@
       </form>
     </section>
     <button type="button" class="rb-fab" aria-controls="rb-panel" aria-expanded="false">
-      <span class="rb-bot">${ROBOT("fab")}</span>
+      <span class="rb-bot"><img class="rb-avatar" src="assets/rafaq-agent-256.png?v=2" width="256" height="256" alt="" decoding="async"></span>
       <span class="rb-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
-      <span class="rb-ping" aria-hidden="true"></span>
-    </button>`;
+    </button>
+    <span class="rb-fab-label" aria-hidden="true"></span>`;
   document.body.appendChild(wrap);
 
   const $ = (s) => wrap.querySelector(s);
   const fab = $(".rb-fab"), panel = $(".rb-panel"), log = $(".rb-log"), chipsBox = $(".rb-chips");
-  const form = $(".rb-form"), input = $(".rb-input"), teaser = $(".rb-teaser");
+  const form = $(".rb-form"), input = $(".rb-input");
   const welcome = $(".rb-welcome"), faqList = $(".rb-faq-list"), startChat = $(".rb-start-chat"), backFaq = $(".rb-faq-back");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let started = false, lastQuestion = "", lastSvc = null;
 
   function paintChrome() {
     $("#rb-name").textContent = ui("name");
-    $(".rb-teaser-text").textContent = ui("teaser");
     input.placeholder = ui("placeholder");
     input.setAttribute("aria-label", ui("placeholder"));
     $(".rb-send").setAttribute("aria-label", ui("send"));
     $(".rb-close").setAttribute("aria-label", ui("close"));
-    fab.setAttribute("aria-label", ui("open"));
+    fab.setAttribute("aria-label", ui(panel.hidden ? "open" : "fabClose"));
+    $(".rb-fab-label").textContent = ui("fabLabel");
     wrap.dir = isAr() ? "rtl" : "ltr";
     $(".rb-faq-title").textContent = ui("faqTitle");
     $(".rb-faq-intro").textContent = ui("faqIntro");
     startChat.textContent = ui(started ? "resumeChat" : "startChat");
     backFaq.textContent = ui("backFaq");
-    const translations = window.RAFAQ_I18N?.ar || {};
-    faqList.replaceChildren();
+    // Dictionary text for the active language; the FAQS array is only a fallback for a missing key.
+    const dict = (window.RAFAQ_I18N && window.RAFAQ_I18N[isAr() ? "ar" : "en"]) || {};
+    faqList.innerHTML = "";
     FAQS.forEach((faq) => {
       const item = document.createElement("details");
       const question = document.createElement("summary");
       const answer = document.createElement("p");
-      question.textContent = isAr() ? translations[`faq.${faq.id}.q`] || faq.question : faq.question;
-      answer.textContent = isAr() ? translations[`faq.${faq.id}.a`] || faq.answer : faq.answer;
+      question.textContent = dict[`faq.${faq.id}.q`] || faq.question;
+      answer.textContent = dict[`faq.${faq.id}.a`] || faq.answer;
       item.append(question, answer);
       faqList.append(item);
     });
@@ -375,7 +375,11 @@
       b.type = "button";
       b.className = "rb-chip";
       b.textContent = CHIP_LABEL[id][isAr() ? "ar" : "en"];
-      b.addEventListener("click", () => ask(b.textContent, TOPICS.find((t) => t.id === id)));
+      b.addEventListener("click", () => {
+        // Chip questions count as real questions, so the contact prefill can use them.
+        if (!["start", "hello", "thanks"].includes(id)) lastQuestion = b.textContent;
+        ask(b.textContent, TOPICS.find((t) => t.id === id));
+      });
       chipsBox.appendChild(b);
     });
   }
@@ -456,34 +460,33 @@
   }
 
   function toggle(open) {
-    const willOpen = open ?? panel.hidden;
+    const willOpen = open === undefined || open === null ? panel.hidden : open;
     panel.hidden = !willOpen;
     wrap.classList.toggle("is-open", willOpen);
     fab.setAttribute("aria-expanded", String(willOpen));
-    hideTeaser();
+    fab.setAttribute("aria-label", ui(willOpen ? "fabClose" : "open"));
     if (willOpen) {
       // Open straight into the conversation; the FAQs stay one tap away in the header
       if (!started) start();
-      if (matchMedia("(pointer: fine)").matches) {
-        (welcome.hidden ? input : startChat).focus({ preventScroll: true });
-      }
+      // Focus moves into the dialog on every device; only the text input is skipped on touch
+      const fine = matchMedia("(pointer: fine)").matches;
+      if (!welcome.hidden) startChat.focus({ preventScroll: true });
+      else if (fine) input.focus({ preventScroll: true });
+      else $(".rb-close").focus({ preventScroll: true });
     } else {
       fab.focus({ preventScroll: true });
     }
   }
 
-  function hideTeaser() {
-    teaser.hidden = true;
-    try { sessionStorage.setItem("rb-teased", "1"); } catch (e) {}
-  }
-
   startChat.addEventListener("click", () => { start(); input.focus({ preventScroll: true }); });
   backFaq.addEventListener("click", () => { showFaq(); startChat.focus({ preventScroll: true }); });
   fab.addEventListener("click", () => toggle());
+  $(".rb-fab-label").addEventListener("click", () => toggle());
   $(".rb-close").addEventListener("click", () => toggle(false));
-  $(".rb-teaser-x").addEventListener("click", hideTeaser);
-  teaser.addEventListener("click", (e) => { if (!e.target.closest(".rb-teaser-x")) toggle(true); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) toggle(false); });
+  // Escape closes the chat only when no modal dialog (such as the contact dialog) is open.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden && !document.querySelector("dialog[open]")) toggle(false);
+  });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -503,12 +506,11 @@
     }
   }).observe(root, { attributes: true, attributeFilter: ["lang"] });
 
-  paintChrome();
+  // Public hooks: any page can open the chat with window.RafaqOpenChat() or a [data-open-chat] element.
+  window.RafaqOpenChat = () => toggle(true);
+  document.querySelectorAll("[data-open-chat]").forEach((el) => {
+    el.addEventListener("click", (e) => { e.preventDefault(); toggle(true); });
+  });
 
-  // A friendly nudge once per visit, after the visitor has had time to look around.
-  let teased = false;
-  try { teased = sessionStorage.getItem("rb-teased") === "1"; } catch (e) {}
-  if (!teased) {
-    setTimeout(() => { if (panel.hidden) teaser.hidden = false; }, 9000);
-  }
+  paintChrome();
 })();

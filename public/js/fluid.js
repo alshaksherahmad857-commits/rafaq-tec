@@ -36,6 +36,21 @@ window.RafaqFluid = function (canvas, opts) {
   if (!gl) gl = canvas.getContext("webgl", params) || canvas.getContext("experimental-webgl", params);
   if (!gl) return null;
 
+  // The GPU dropped the context (driver reset, memory pressure): stop drawing and hand
+  // the page over to its 2D canvas ink through o.onLost
+  let lost = false;
+  // Hand the page over to its 2D canvas ink. Runs once: the caller's onLost swaps the
+  // element out, so a second call would act on an element that is no longer in the page.
+  function handOver() {
+    if (lost) return;
+    lost = true;
+    if (typeof o.onLost === "function") o.onLost();
+  }
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    handOver();
+  }, false);
+
   let halfFloat, formatRGBA, formatRG, formatR;
   if (isGL2) {
     if (!gl.getExtension("EXT_color_buffer_float")) return null;
@@ -201,6 +216,8 @@ window.RafaqFluid = function (canvas, opts) {
   }
 
   // ---------- Framebuffers ----------
+  // Delete one target's GL objects. Safe to call on undefined.
+  function dropTarget(t) { if (t) { gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fbo); } }
   function fbo(w, h, fmt, filter) {
     gl.activeTexture(gl.TEXTURE0);
     const tex = gl.createTexture();
@@ -213,7 +230,13 @@ window.RafaqFluid = function (canvas, opts) {
     const fb = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("fbo");
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+      // Do not leak the half-built target
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.deleteFramebuffer(fb);
+      gl.deleteTexture(tex);
+      throw new Error("fbo");
+    }
     gl.viewport(0, 0, w, h);
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -223,7 +246,8 @@ window.RafaqFluid = function (canvas, opts) {
     };
   }
   function double(w, h, fmt, filter) {
-    let a = fbo(w, h, fmt, filter), b = fbo(w, h, fmt, filter);
+    let a = fbo(w, h, fmt, filter), b;
+    try { b = fbo(w, h, fmt, filter); } catch (e) { dropTarget(a); throw e; }
     return { get read() { return a; }, get write() { return b; }, swap() { const t = a; a = b; b = t; }, w, h, tx: 1 / w, ty: 1 / h };
   }
   function res(r) {
@@ -241,17 +265,41 @@ window.RafaqFluid = function (canvas, opts) {
     canvas.width = w; canvas.height = h;
     return true;
   }
+  // Delete a whole set of targets ({ dye, velocity, divergence, curlTex, pressure, bloomA, bloomB }).
+  // Missing entries are skipped, so this also works on a partly built set.
+  function freeTargets(t) {
+    const dropPair = (p) => { if (p) { dropTarget(p.read); dropTarget(p.write); } };
+    dropPair(t.dye); dropPair(t.velocity); dropTarget(t.divergence); dropTarget(t.curlTex);
+    dropPair(t.pressure); dropTarget(t.bloomA); dropTarget(t.bloomB);
+  }
+  // Build every new target first. The live targets are replaced only after all of them
+  // exist, and only then are the old ones freed. If one allocation throws, the new ones
+  // are freed and the old ones are left exactly as they were.
   function initTargets() {
-    const s = res(o.simRes), d = res(o.dyeRes);
+    const s = res(o.simRes), d = res(o.dyeRes), b = res(o.dyeRes / 4);
     const L = gl.LINEAR;
-    dye = double(d.w, d.h, formatRGBA, L);
-    velocity = double(s.w, s.h, formatRG, L);
-    divergence = fbo(s.w, s.h, formatR, gl.NEAREST);
-    curlTex = fbo(s.w, s.h, formatR, gl.NEAREST);
-    pressure = double(s.w, s.h, formatR, gl.NEAREST);
-    const b = res(o.dyeRes / 4);
-    bloomA = fbo(b.w, b.h, formatRGBA, L);
-    bloomB = fbo(b.w, b.h, formatRGBA, L);
+    const next = {};
+    try {
+      next.dye = double(d.w, d.h, formatRGBA, L);
+      next.velocity = double(s.w, s.h, formatRG, L);
+      next.divergence = fbo(s.w, s.h, formatR, gl.NEAREST);
+      next.curlTex = fbo(s.w, s.h, formatR, gl.NEAREST);
+      next.pressure = double(s.w, s.h, formatR, gl.NEAREST);
+      next.bloomA = fbo(b.w, b.h, formatRGBA, L);
+      next.bloomB = fbo(b.w, b.h, formatRGBA, L);
+    } catch (e) {
+      freeTargets(next);
+      throw e;
+    }
+    const old = { dye, velocity, divergence, curlTex, pressure, bloomA, bloomB };
+    ({ dye, velocity, divergence, curlTex, pressure, bloomA, bloomB } = next);
+    freeTargets(old);
+  }
+  // Rebuild after a canvas size change. If that fails, the old targets stay as they are and
+  // the page is handed over to its canvas ink, so nothing draws from a missing target.
+  function rebuild() {
+    try { initTargets(); return true; }
+    catch (e) { running = false; handOver(); return false; }
   }
   try { sizeCanvas(); initTargets(); } catch (e) { return null; }
 
@@ -390,10 +438,10 @@ window.RafaqFluid = function (canvas, opts) {
   let running = false, visible = true, lastT = 0, lastInput = -1e9;
   const IDLE = 7.5; // seconds after the last movement before the loop stops
   function frame(now) {
-    if (!running) return;
+    if (!running || lost) return;
     const dt = Math.min(0.033, lastT ? (now - lastT) / 1000 : 0.016);
     lastT = now;
-    if (sizeCanvas()) { try { initTargets(); } catch (e) { running = false; return; } }
+    if (sizeCanvas() && !rebuild()) return;
     if (flow(dt)) lastInput = now;
     step(dt);
     render();
@@ -402,7 +450,7 @@ window.RafaqFluid = function (canvas, opts) {
   }
   function wake() {
     lastInput = performance.now();
-    if (running || !visible) return;
+    if (lost || running || !visible) return;
     running = true;
     requestAnimationFrame(frame);
   }
@@ -419,6 +467,7 @@ window.RafaqFluid = function (canvas, opts) {
     },
     leave() { ptr.on = false; },
     burst(x, y) {
+      if (lost) return;
       const w = canvas.clientWidth, h = canvas.clientHeight;
       for (let i = 0; i < 5; i++) {
         const a = (i / 5) * Math.PI * 2 + Math.random();
@@ -428,11 +477,16 @@ window.RafaqFluid = function (canvas, opts) {
       wake();
     },
     setTheme(isLight) {
+      if (lost) return;
       o.light = !!isLight;
       o.bg = o.pageBg = isLight ? [232 / 255, 240 / 255, 250 / 255] : [1 / 255, 7 / 255, 20 / 255];
       render();
     },
     setVisible(v) { visible = v; if (!v) running = false; },
-    resize() { if (sizeCanvas()) { try { initTargets(); } catch (e) { /* keep old */ } } render(); },
+    resize() {
+      if (lost) return;
+      if (sizeCanvas() && !rebuild()) return;
+      render();
+    },
   };
 };

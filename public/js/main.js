@@ -4,6 +4,8 @@
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  // Safari before 14 only has addListener on MediaQueryList
+  const onMedia = (mq, fn) => (mq.addEventListener ? mq.addEventListener("change", fn) : mq.addListener(fn));
   const root = document.documentElement;
   const body = document.body;
   const hasGSAP = !!window.gsap;
@@ -31,7 +33,7 @@
   window.addEventListener("error", (e) => { if (!e.filename || /main\.js|gsap|ScrollTrigger|lenis/i.test(e.filename)) revealAll(); });
   setTimeout(() => { if ($("#preloader")) revealAll(); }, 6000);
 
-  if (hasGSAP && !reduce) root.classList.add("js");
+  if (hasGSAP && window.ScrollTrigger && !reduce) root.classList.add("js");
   if (finePointer && !reduce && !lite) root.classList.add("has-cursor");
   if (hasGSAP && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
@@ -47,6 +49,8 @@
   if (urlLang === "ar" || urlLang === "en") lang = urlLang;
 
   const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+  // Dictionary text, or "" when the key is missing, so a label is never replaced by a raw key
+  const tx = (key) => (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || "";
 
   function applyLang(next, animate) {
     lang = next;
@@ -57,13 +61,31 @@
       n.innerHTML = next === "ar" && ar ? ar : n.dataset.en;
     });
     document.title = next === "ar" ? "رفق تك | مواقع وتطبيقات وذكاء اصطناعي وتصميم UI/UX" : "RafaqTech | Websites, Mobile Apps, AI & UI/UX Design";
+    syncLabels();
     try { localStorage.setItem("rafaq-lang", next); } catch (e) {}
     if (animate && hasGSAP && !reduce) {
       gsap.fromTo("main, .nav-links, .footer", { opacity: 0.2 }, { opacity: 1, duration: 0.6, ease: "power2.out" });
     }
     if (window.ScrollTrigger) requestAnimationFrame(() => ScrollTrigger.refresh());
-    quiz.refresh();
     resetTyping();
+  }
+
+  // Accessible names, privacy links and meta text for the current language
+  function syncLabels() {
+    $$("[data-i18n-aria]").forEach((n) => {
+      const v = tx(n.dataset.i18nAria);
+      if (v) n.setAttribute("aria-label", v);
+    });
+    themeBtn.setAttribute("aria-label", themeLabel());
+    const privacyHref = lang === "ar" ? "/privacy.html#arabic" : "/privacy.html";
+    $$('a[href^="/privacy.html"]').forEach((a) => a.setAttribute("href", privacyHref));
+    const setMeta = (sel, v) => { const el = document.querySelector(sel); if (el && v) el.setAttribute("content", v); };
+    const title = tx("meta.title"), desc = tx("meta.description");
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="description"]', desc);
+    setMeta('meta[property="og:description"]', desc);
+    setMeta('meta[name="twitter:description"]', desc);
   }
 
   $("#lang-toggle").addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en", true));
@@ -72,16 +94,21 @@
   const themeBtn = $("#theme-toggle");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const theme = () => root.getAttribute("data-theme") === "light" ? "light" : "dark";
+  // The button names the theme it switches to
+  function themeLabel() {
+    const toDark = theme() === "light";
+    return tx(toDark ? "aria.themeDark" : "aria.themeLight") || (toDark ? "Switch to dark mode" : "Switch to light mode");
+  }
   function applyTheme(next, save) {
     root.setAttribute("data-theme", next);
     if (save) { try { localStorage.setItem("rafaq-theme", next); } catch (e) {} }
-    themeBtn.setAttribute("aria-label", next === "light" ? "Switch to dark mode" : "Switch to light mode");
+    themeBtn.setAttribute("aria-label", themeLabel());
     if (themeMeta) themeMeta.setAttribute("content", next === "light" ? "#e8f0fa" : "#010714");
     window.dispatchEvent(new CustomEvent("rafaq:theme", { detail: next }));
   }
   themeBtn.addEventListener("click", () => applyTheme(theme() === "light" ? "dark" : "light", true));
   // Follow the system setting until the visitor picks a theme themselves
-  matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
+  onMedia(matchMedia("(prefers-color-scheme: light)"), (e) => {
     let saved = null;
     try { saved = localStorage.getItem("rafaq-theme"); } catch (err) {}
     if (!saved) applyTheme(e.matches ? "light" : "dark", false);
@@ -93,7 +120,7 @@
   if (window.Lenis && !reduce && !lite) {
     lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     if (hasGSAP) {
-      lenis.on("scroll", ScrollTrigger.update);
+      if (hasGSAP && window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add((time) => lenis && lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
     } else {
@@ -116,6 +143,11 @@
       const target = id.length > 1 ? $(id) : null;
       if (!target) return;
       goTo(target, id);
+      // The skip link moves keyboard focus to the page content, not only the scroll position
+      if (id === "#main-content") {
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }
     });
   });
 
@@ -149,10 +181,13 @@
   const burger = $("#burger");
   const mobileMenu = $("#mobile-menu");
   function setMenu(open) {
+    const hadFocus = mobileMenu.contains(document.activeElement); // read before inert blurs it
     root.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", String(open));
     mobileMenu.setAttribute("aria-hidden", String(!open));
     mobileMenu.inert = !open;
+    if (open) { const first = mobileMenu.querySelector("a"); if (first) first.focus(); }
+    else if (hadFocus) burger.focus();
   }
   function closeMenu() { setMenu(false); }
   burger.addEventListener("click", () => setMenu(!root.classList.contains("menu-open")));
@@ -169,7 +204,7 @@
       navActions.prepend(themeBtn, languageBtn);
     }
   }
-  collapsedNav.addEventListener("change", placeNavSettings);
+  onMedia(collapsedNav, placeNavSettings);
   placeNavSettings();
 
   document.addEventListener("keydown", (e) => {
@@ -248,7 +283,15 @@
       canvas.after(glCanvas);
       let fluid = null;
       const isLight = () => root.getAttribute("data-theme") === "light";
-      try { fluid = window.RafaqFluid(glCanvas, { lite, light: isLight() }); } catch (e) { fluid = null; }
+      // The GPU dropped the context: switch to the 2D canvas ink. A canvas that has had
+      // WebGL cannot give a 2D context, so the fallback needs a fresh element.
+      const onLost = () => {
+        const fresh = canvas.cloneNode(false);
+        glCanvas.after(fresh);
+        glCanvas.remove();
+        canvasInk(fresh);
+      };
+      try { fluid = window.RafaqFluid(glCanvas, { lite, light: isLight(), onLost }); } catch (e) { fluid = null; }
       if (fluid) {
         canvas.remove();
         const pos = (e) => { const r = glCanvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -271,9 +314,13 @@
       }
       glCanvas.remove();
     }
+    canvasInk(canvas);
+  }
 
-    // Fallback: soft canvas ink for devices without the GPU features above
+  // Soft canvas ink: the fallback for devices without the GPU features above
+  function canvasInk(canvas) {
     const ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) return;
     let BG = [1, 7, 20];                                      // site background, swapped for light mode
     let blend = "screen";
     const setThemeColors = () => {
@@ -420,6 +467,11 @@
       wake();
     }
 
+    let resizeTimer;
+    addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 150); });
+    resize();
+    if (reduce) return; // reduced motion: keep the calm, dark background only, no pointer ink
+
     addEventListener("pointermove", move, { passive: true });
     addEventListener("pointerdown", (e) => {
       const r = canvas.getBoundingClientRect();
@@ -427,11 +479,6 @@
       prev.has = false;
     }, { passive: true });
     document.documentElement.addEventListener("pointerleave", () => { prev.has = false; });
-
-    let resizeTimer;
-    addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 150); });
-    resize();
-    if (reduce) return; // reduced motion: keep the calm, dark background only
 
     document.addEventListener("visibilitychange", () => { visible = !document.hidden; });
 
@@ -445,6 +492,9 @@
     }, 1600);
   }
   heroInk();
+  // Reduced motion: also stop the hero's SMIL pulses
+  const heroSvg = $(".cx-svg");
+  if (reduce && heroSvg && typeof heroSvg.pauseAnimations === "function") heroSvg.pauseAnimations();
 
 
   /* About: type once on entry, preserving a complete accessible copy. */
@@ -480,32 +530,57 @@
   }, { threshold: 0.2 });
   aboutObserver.observe($(".about-terminal"));
 
+  // The live site has a contact dialog; the booking preview has a #booking form instead.
+  // Either way, RafaqOpenContact opens whatever this page has, and does nothing if it has neither.
   const contactDialog = $("#contact-dialog");
   function openContact() {
     closeMenu();
-    if (contactDialog.open) return;
-    contactDialog.showModal();
-    // A modal sits on its own top layer, so the custom cursor has to move inside it to stay visible
-    contactDialog.append(...$$("#cursor, #cursor-dot"));
-    if (lenis) lenis.stop();
-    body.classList.add("contact-modal-open");
-    $("#f-name").focus();
+    if (contactDialog) {
+      // Browsers before Safari 15.4 have no showModal: send the visitor to email instead
+      if (typeof contactDialog.showModal !== "function") { window.location.href = "mailto:rafaqtec@gmail.com"; return; }
+      if (contactDialog.open) return;
+      contactDialog.showModal();
+      // A modal sits on its own top layer, so the custom cursor has to move inside it to stay visible
+      contactDialog.append(...$$("#cursor, #cursor-dot"));
+      if (lenis) lenis.stop();
+      body.classList.add("contact-modal-open");
+      const first = $("#f-name");
+      if (first) first.focus();
+      return;
+    }
+    const booking = $("#booking");
+    if (booking) {
+      goTo(booking, "#booking");
+      const field = booking.querySelector("#bk-service") || booking.querySelector("select, input, textarea, button");
+      if (field) field.focus({ preventScroll: true });
+    }
   }
   window.RafaqOpenContact = openContact;
   $$("[data-contact-open], a[href='#contact']").forEach((el) => el.addEventListener("click", (e) => {
     e.preventDefault();
     openContact();
   }));
-  $(".dialog-close").addEventListener("click", () => contactDialog.close());
-  contactDialog.addEventListener("click", (e) => { if (e.target === contactDialog) {
-    const r = contactDialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) contactDialog.close();
-  } });
-  contactDialog.addEventListener("close", () => {
-    body.prepend(...$$("#cursor, #cursor-dot"));
-    body.classList.remove("contact-modal-open");
-    if (lenis) lenis.start();
-  });
+  if (contactDialog) {
+    const closeBtn = $(".dialog-close");
+    const closeDialog = () => { if (typeof contactDialog.close === "function") contactDialog.close(); };
+    if (closeBtn) closeBtn.addEventListener("click", closeDialog);
+    // Close on a click that both starts and ends on the backdrop. A text selection dragged
+    // out of the dialog must not close it.
+    let pressedBackdrop = false;
+    contactDialog.addEventListener("mousedown", (e) => { pressedBackdrop = e.target === contactDialog; });
+    contactDialog.addEventListener("click", (e) => {
+      const started = pressedBackdrop;
+      pressedBackdrop = false;
+      if (!started || e.target !== contactDialog) return;
+      const r = contactDialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog();
+    });
+    contactDialog.addEventListener("close", () => {
+      body.prepend(...$$("#cursor, #cursor-dot"));
+      body.classList.remove("contact-modal-open");
+      if (lenis) lenis.start();
+    });
+  }
 
   /* ---------------- "I want something like this" -> contact ---------------- */
   $$(".project-like").forEach((card) => {
@@ -518,143 +593,80 @@
     });
   });
 
-  /* ---------------- Service-fit quiz ---------------- */
-  const quiz = (() => {
-    const card = $("#quiz-card");
-    if (!card) return { refresh() {} };
-    const steps = $$(".quiz-step", card);
-    const resultEl = $(".quiz-result", card);
-    const fill = $("#quiz-progress-fill");
-    const answers = {};
-    let stepIndex = 0;
-
-    const ICON_UIUX = '<rect x="6" y="8" width="36" height="26" rx="4"/><path d="M6 16h36M16 40h16M24 34v6"/><circle cx="18" cy="25" r="3"/><path d="M26 22h10M26 27h6"/>';
-    const ICON_WEB = '<path d="M17 14L7 24l10 10M31 14l10 10-10 10M27 10l-6 28"/>';
-    const ICON_MOBILE = '<rect x="13" y="5" width="22" height="38" rx="5"/><path d="M21 10h6M22 37h4"/>';
-    const ICON_AI = '<rect x="10" y="14" width="28" height="22" rx="6"/><circle cx="19" cy="25" r="2.5"/><circle cx="29" cy="25" r="2.5"/><path d="M24 14V8M20 8h8M5 22v6M43 22v6M19 31h10"/>';
-    const ICON_COMPASS = '<circle cx="24" cy="24" r="18"/><path d="M31 17 21 21l-4 10 10-4 4-10Z"/>';
-
-    const SERVICE = {
-      uiux: { key: "svc.1.t", desc: "quiz.result.desc.uiux", icon: ICON_UIUX, chip: "uiux" },
-      web: { key: "svc.2.t", desc: "quiz.result.desc.web", icon: ICON_WEB, chip: "web" },
-      mobile: { key: "svc.3.t", desc: "quiz.result.desc.mobile", icon: ICON_MOBILE, chip: "mobile" },
-      ai: { key: "svc.4.t", desc: "quiz.result.desc.ai", icon: ICON_AI, chip: "ai" },
-      unsure: { key: "quiz.result.discoveryTitle", desc: "quiz.result.discoveryDesc", icon: ICON_COMPASS, chip: "uiux" },
-    };
-
-    function showStep(i) {
-      steps.forEach((s, idx) => (s.hidden = idx !== i));
-      resultEl.hidden = i < steps.length;
-      fill.style.transform = `scaleX(${Math.min(i, steps.length) / steps.length})`;
-    }
-
-    function renderResult() {
-      const conf = SERVICE[answers.service ? answers.service.value : "unsure"];
-      $("#quiz-result-icon").innerHTML = `<svg viewBox="0 0 48 48">${conf.icon}</svg>`;
-      $("#quiz-result-service").textContent = t(conf.key);
-      $("#quiz-result-desc").textContent = t(conf.desc);
-    }
-
-    $$(".quiz-opt", card).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const group = btn.closest(".quiz-options");
-        $$(".quiz-opt", group).forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        answers[group.dataset.q] = { value: btn.dataset.value, label: btn.textContent.trim() };
-        setTimeout(() => {
-          if (stepIndex < steps.length - 1) { stepIndex++; showStep(stepIndex); }
-          else { renderResult(); stepIndex = steps.length; showStep(stepIndex); }
-        }, 260);
-      });
-    });
-
-    $$(".quiz-back", card).forEach((btn) => {
-      btn.addEventListener("click", () => { if (stepIndex > 0) { stepIndex--; showStep(stepIndex); } });
-    });
-
-    $("#quiz-restart").addEventListener("click", () => {
-      answers.service = answers.timeline = answers.budget = null;
-      $$(".quiz-opt", card).forEach((b) => b.classList.remove("is-active"));
-      stepIndex = 0;
-      showStep(0);
-    });
-
-    $("#quiz-cta").addEventListener("click", () => {
-      const conf = SERVICE[answers.service ? answers.service.value : "unsure"];
-      const chip = $(`.chips input[value="${conf.chip}"]`);
-      if (chip) chip.checked = true;
-      const msg = $("#f-msg");
-      if (msg && !msg.value.trim()) {
-        msg.value = t("quiz.summary")
-          .replace("{service}", t(conf.key))
-          .replace("{timeline}", answers.timeline ? answers.timeline.label : "—")
-          .replace("{budget}", answers.budget ? answers.budget.label : "—");
-      }
-      openContact();
-    });
-
-    showStep(0);
-    return { refresh: () => { if (!resultEl.hidden) renderResult(); } };
-  })();
-
   /* ---------------- Contact form ---------------- */
   // Messages go to the Worker (/api/contact), which saves each one first and then sends it to the company inbox.
   const CONTACT_ENDPOINT = "/api/contact";
+  const CONTACT_TIMEOUT_MS = 15000;
 
+  // Not every page has the form (the booking preview does not): wire it only when all its parts exist
   const form = $("#contact-form");
   const note = $("#form-note");
-  const sendBtn = form.querySelector('button[type="submit"]');
-  const sendLabel = sendBtn.querySelector("span");
+  const sendBtn = form ? form.querySelector('button[type="submit"]') : null;
+  const sendLabel = sendBtn ? sendBtn.querySelector("span") : null;
+  const honey = form ? form.querySelector('input[name="_honey"]') : null;
+  const contactReady = !!(form && note && sendBtn && sendLabel && honey && $("#f-name") && $("#f-email") && $("#f-msg"));
   function showNote(text, isErr) {
     note.textContent = text;
     note.classList.toggle("err", !!isErr);
     if (hasGSAP && !reduce) gsap.fromTo(note, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" });
   }
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (sendBtn.disabled) return;
-    let firstBad = null;
-    ["f-name", "f-email", "f-msg"].forEach((id) => {
-      const input = $("#" + id);
-      const valid = !!input.value.trim() && (input.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim()));
-      input.parentElement.classList.toggle("invalid", !valid);
-      input.setAttribute("aria-invalid", String(!valid));
-      if (!valid && !firstBad) firstBad = input;
-    });
-    if (firstBad) { showNote(t("ct.err"), true); firstBad.focus(); return; }
-
-    const name = $("#f-name").value.trim();
-    const email = $("#f-email").value.trim();
-    const message = $("#f-msg").value.trim();
-    const services = $$('#contact-form input[name="svc"]:checked').map((c) => c.nextElementSibling.textContent.trim());
-    const subject = t("ct.subject").replace("{name}", name);
-
-    sendBtn.disabled = true;
-    sendBtn.setAttribute("aria-busy", "true");
-    const idle = sendLabel.textContent;
-    sendLabel.textContent = t("ct.sending");
-    try {
-      const res = await fetch(CONTACT_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name, email, services: services.join(", ") || "-", message, subject,
-          website: form.querySelector('input[name="_honey"]').value,
-        }),
+  if (contactReady) {
+    form.addEventListener("submit", async (e) => {
+      // Stop the native submit before anything else. The no-JS fallback is a mailto action,
+      // so visitor data never goes into a URL.
+      e.preventDefault();
+      if (sendBtn.disabled) return;
+      let firstBad = null;
+      ["f-name", "f-email", "f-msg"].forEach((id) => {
+        const input = $("#" + id);
+        const v = input.value.trim();
+        // Names and messages need at least 2 characters, the same minimum the server enforces
+        const valid = input.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : v.length >= 2;
+        input.parentElement.classList.toggle("invalid", !valid);
+        input.setAttribute("aria-invalid", String(!valid));
+        if (!valid && !firstBad) firstBad = input;
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || res.status);
-      showNote(t("ct.ok"));
-      form.reset();
-    } catch (err) {
-      // Nothing is lost: the text stays in the form, so the visitor can press Send again.
-      showNote(t("ct.fail"), true);
-    } finally {
-      sendBtn.disabled = false;
-      sendBtn.removeAttribute("aria-busy");
-      sendLabel.textContent = idle;
-    }
-  });
+      if (firstBad) { showNote(t("ct.err"), true); firstBad.focus(); return; }
+
+      const name = $("#f-name").value.trim();
+      const email = $("#f-email").value.trim();
+      const message = $("#f-msg").value.trim();
+      const services = $$('#contact-form input[name="svc"]:checked').map((c) => c.nextElementSibling.textContent.trim());
+      const subject = t("ct.subject").replace("{name}", name);
+
+      sendBtn.disabled = true;
+      sendBtn.setAttribute("aria-busy", "true");
+      const idle = sendLabel.textContent;
+      sendLabel.textContent = t("ct.sending");
+      // Give up after 15 s, so a stalled connection cannot leave the button disabled
+      const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), CONTACT_TIMEOUT_MS) : null;
+      try {
+        const res = await fetch(CONTACT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name, email, services: services.join(", ") || "-", message, subject,
+            website: honey.value,
+          }),
+          signal: ctrl ? ctrl.signal : undefined,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || String(res.status));
+        showNote(t("ct.ok"));
+        form.reset();
+      } catch (err) {
+        // Nothing is lost: the text stays in the form, so the visitor can press Send again.
+        // The daily limit gets its own message with the email address.
+        showNote(err && err.message === "too_many" ? t("ct.limit") : t("ct.fail"), true);
+      } finally {
+        if (timer) clearTimeout(timer);
+        sendBtn.disabled = false;
+        sendBtn.removeAttribute("aria-busy");
+        sendLabel.textContent = idle;
+      }
+    });
+  }
 
   /* ---------------- Counters (fallback without GSAP) ---------------- */
   function setCounters() { $$(".count").forEach((c) => (c.textContent = c.dataset.to)); }
@@ -739,10 +751,11 @@
 
   /* ---------------- Boot ---------------- */
   if (lang !== "en") applyLang(lang, false);
+  else syncLabels();
 
   const start = () => {
     preloader(() => {
-      if (hasGSAP && !reduce) {
+      if (hasGSAP && window.ScrollTrigger && !reduce) {
         heroIntro();
         scrollMotion();
         ScrollTrigger.refresh();
