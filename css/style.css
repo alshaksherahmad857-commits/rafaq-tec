@@ -930,3 +930,31 @@ html[lang="ar"] .agile-method-title { font-size: 26px; }
   .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; gap: 20px; }
   .how-steps .step::after, [dir="rtl"] .how-steps .step::after { content: none !important; }
 }
+
+/* ---------- Booking confirmed ---------- */
+.book-done { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px 24px; text-align: center; background: var(--bg); overflow: hidden; animation: bk-fade .35s ease both; }
+.book-done[hidden] { display: none; }
+.book-frame.is-booked { overflow: hidden; }
+.book-frame.is-booked .book-slot, .book-frame.is-booked > iframe { visibility: hidden; }
+.book-check { width: 112px; height: 112px; overflow: visible; filter: drop-shadow(0 14px 30px rgba(1, 108, 240, .45)); animation: bk-pop .7s cubic-bezier(.34, 1.56, .64, 1) both; }
+.book-check-ring { fill: none; stroke: url(#bk-grad); stroke-width: 6; stroke-dasharray: 327; stroke-dashoffset: 327; transform: rotate(-90deg); transform-origin: 60px 60px; animation: bk-draw .8s .1s ease-out forwards; }
+.book-check-tick { fill: none; stroke: url(#bk-grad); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70; stroke-dashoffset: 70; animation: bk-draw .45s .75s ease-out forwards; }
+.book-done-title { margin: 10px 0 0; font-size: clamp(26px, 3vw, 34px); letter-spacing: -.03em; outline: none; animation: bk-rise .6s .9s var(--ease) both; }
+html[lang="ar"] .book-done-title { letter-spacing: 0; }
+.book-done-text { margin: 0; max-width: 38ch; color: var(--muted); font-size: 16px; line-height: 1.6; animation: bk-rise .6s 1.05s var(--ease) both; }
+.book-done-close { margin-top: 10px; min-width: 140px; animation: bk-rise .6s 1.2s var(--ease) both; }
+.book-burst { position: absolute; left: 50%; top: calc(50% - 70px); width: 0; height: 0; pointer-events: none; }
+.book-burst i { position: absolute; left: -4px; top: -7px; width: 8px; height: 14px; border-radius: 2px; opacity: 0; animation: bk-burst 1.4s var(--delay) cubic-bezier(.15, .7, .3, 1) forwards; }
+.book-burst i.dot { width: 9px; height: 9px; border-radius: 50%; }
+@keyframes bk-fade { from { opacity: 0; } }
+@keyframes bk-pop { from { transform: scale(.4); opacity: 0; } }
+@keyframes bk-draw { to { stroke-dashoffset: 0; } }
+@keyframes bk-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes bk-burst {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(.6); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx), calc(var(--ty) + 60px)) rotate(var(--r)) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-check-ring, .book-check-tick { stroke-dashoffset: 0; }
+}

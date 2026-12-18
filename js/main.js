@@ -548,6 +548,8 @@
       Cal.ns[ns]("inline", { elementOrSelector: slot, calLink: u.pathname.replace(/^\//, ""), config: { layout: "month_view", theme: dark ? "dark" : "light" } });
       Cal.ns[ns]("ui", { theme: dark ? "dark" : "light", cssVarsPerTheme: CAL_VARS, hideEventTypeDetails: false, layout: "month_view" });
       Cal.ns[ns]("on", { action: "linkReady", callback: () => bookFrame.classList.add("is-ready") });
+      Cal.ns[ns]("on", { action: "bookingSuccessfulV2", callback: showBooked });
+      Cal.ns[ns]("on", { action: "bookingSuccessful", callback: showBooked });
       setTimeout(() => bookFrame.classList.add("is-ready"), 8000);
     } else {
       // Calendly or any other booking page, as a plain frame
@@ -563,6 +565,37 @@
       bookFrame.append(frame);
     }
   }
+  // Our own "you're booked" moment, shown the instant the calendar confirms a booking
+  const bookDone = $("#book-done");
+  function showBooked() {
+    if (!bookDone.hidden) return;
+    bookFrame.classList.add("is-booked");
+    const burst = $(".book-burst", bookDone);
+    burst.textContent = "";
+    if (!reduce) {
+      const colors = ["#54EFE4", "#09DDEC", "#016CF0", "#014188", "#ffffff"];
+      for (let i = 0; i < 36; i++) {
+        const p = document.createElement("i");
+        const a = (i / 36) * Math.PI * 2 + Math.random() * 0.4;
+        const d = 90 + Math.random() * 120;
+        p.style.setProperty("--tx", Math.cos(a) * d + "px");
+        p.style.setProperty("--ty", Math.sin(a) * d - 30 + "px");
+        p.style.setProperty("--r", Math.round(Math.random() * 540 - 270) + "deg");
+        p.style.setProperty("--delay", Math.random() * 0.15 + "s");
+        p.style.background = colors[i % colors.length];
+        if (i % 3 === 0) p.className = "dot";
+        burst.append(p);
+      }
+    }
+    bookDone.hidden = false;
+    $(".book-done-title", bookDone).focus({ preventScroll: true });
+  }
+  addEventListener("message", (e) => {
+    if (e.data && e.data.event === "calendly.event_scheduled") showBooked();
+  });
+  $(".book-done-close").addEventListener("click", () => contactDialog.close());
+  if (BOOKING_URL && !BOOKING_LINK) window.RafaqPreviewBooked = showBooked;
+
   function refreshBooking() {
     if (!BOOKING_URL) return;
     if (contactDialog.open && !bookView.hidden) loadBooking();
@@ -616,6 +649,7 @@
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) contactDialog.close();
   } });
   contactDialog.addEventListener("close", () => {
+    if (!bookDone.hidden) { bookDone.hidden = true; bookFrame.classList.remove("is-booked"); bookedKey = ""; }
     body.prepend(...$$("#cursor, #cursor-dot"));
     body.classList.remove("contact-modal-open");
     if (lenis) lenis.start();

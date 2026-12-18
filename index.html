@@ -73,7 +73,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=44">
+  <link rel="stylesheet" href="css/style.css?v=45">
   <link rel="stylesheet" href="css/chatbot.css?v=9">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a project cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on what you need. Tell us about your idea and we'll give you a price with a clear list of what it covers before any work starts."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size of the project. A company website is typically a matter of weeks, and an app typically takes longer. We talk through the timeline with you before we start."}}, {"@type": "Question", "name": "Who owns the code and the design?", "acceptedAnswer": {"@type": "Answer", "text": "We typically hand the code and designs over to the client at the end of the project. The details are written down and agreed with you before we start."}}, {"@type": "Question", "name": "Do you work in Arabic and English?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We build sites and apps in both languages, including right-to-left layouts, and we're happy to talk in whichever language you prefer."}}, {"@type": "Question", "name": "What happens after launch?", "acceptedAnswer": {"@type": "Answer", "text": "You can still reach us. Support and updates after launch depend on the project, so we agree on them with you at the start."}}, {"@type": "Question", "name": "What happens when we first talk?", "acceptedAnswer": {"@type": "Answer", "text": "You tell us about your business and your idea. We ask a few questions, suggest an approach, and talk about the next steps. There's no commitment."}}]}</script>
 </head>
@@ -422,6 +422,17 @@
       <p class="dialog-sub" data-i18n="bk.sub">Pick a day and time that suits you. The confirmation and call link go straight to your email.</p>
       <div class="book-frame" id="book-frame">
         <div class="book-loading" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="book-done" id="book-done" hidden>
+          <div class="book-burst" aria-hidden="true"></div>
+          <svg class="book-check" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><linearGradient id="bk-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#54EFE4"/><stop offset=".5" stop-color="#09DDEC"/><stop offset="1" stop-color="#016CF0"/></linearGradient></defs>
+            <circle class="book-check-ring" cx="60" cy="60" r="52"/>
+            <path class="book-check-tick" d="M38 62 L54 77 L84 45"/>
+          </svg>
+          <h3 class="book-done-title" tabindex="-1" data-i18n="bk.done.t">You're booked!</h3>
+          <p class="book-done-text" data-i18n="bk.done.d">We sent the details and the call link to your email. We look forward to talking with you.</p>
+          <button type="button" class="btn btn-primary book-done-close" data-i18n="bk.done.btn">Done</button>
+        </div>
       </div>
       <p class="dialog-switch"><span data-i18n="bk.rather">Rather write to us?</span> <button type="button" class="link-btn" data-view="msg" data-i18n="bk.toMsg">Send a message</button> <span class="dialog-or" data-i18n="bk.orCall">or call</span> <a class="link-btn" href="tel:+962796217414" dir="ltr">+962 79 621 7414</a></p>
     </div>
@@ -486,9 +497,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/i18n.js?v=31"></script>
+  <script src="js/i18n.js?v=32"></script>
   <script src="js/fluid.js?v=13"></script>
-  <script src="js/main.js?v=35"></script>
+  <script src="js/main.js?v=36"></script>
   <script src="js/chatbot.js?v=14"></script>
 </body>
 </html>
