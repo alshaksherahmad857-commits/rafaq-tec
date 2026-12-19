@@ -98,7 +98,7 @@ const fakeAssets = () => ({
 });
 
 // RESEND_API_KEY is deliberately absent from the default env.
-const newEnv = () => ({ DB: fakeD1(), ASSETS: fakeAssets() });
+const newEnv = () => ({ DB: fakeD1(), ASSETS: fakeAssets(), TURNSTILE_SECRET_KEY: "test-secret" });
 const makeCtx = () => {
   const pending = [];
   return { pending, waitUntil: (p) => pending.push(p) };
@@ -154,6 +154,7 @@ const form = (over = {}) => ({
   time: "10:00",
   notes: "We need a booking site.",
   website: "",
+  turnstileToken: "valid-token",
   ...over,
 });
 
@@ -182,8 +183,18 @@ console.warn = (...args) => warnings.push(args.join(" "));
 // Outbound calls are stubbed so the suite never touches the network.
 const realFetch = globalThis.fetch;
 const outbound = [];
+// Cloudflare Turnstile is stubbed too: a token passes only when it is exactly valid-token and the secret is test-secret.
+const turnstileCalls = [];
+let turnstileDown = false;
 let networkDown = false;
 globalThis.fetch = async (url, init) => {
+  if (String(url) === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
+    if (turnstileDown) throw new Error("turnstile down");
+    const sent = new URLSearchParams(init.body);
+    turnstileCalls.push({ secret: sent.get("secret"), response: sent.get("response"), remoteip: sent.get("remoteip") });
+    const ok = sent.get("secret") === "test-secret" && sent.get("response") === "valid-token";
+    return new Response(JSON.stringify({ success: ok }), { status: 200, headers: { "Content-Type": "application/json" } });
+  }
   if (String(url) !== "https://api.resend.com/emails") throw new Error(`unexpected outbound call to ${url}`);
   if (networkDown) throw new Error("network down");
   outbound.push({ auth: init.headers.Authorization, body: JSON.parse(init.body) });
@@ -191,6 +202,37 @@ globalThis.fetch = async (url, init) => {
 };
 
 try {
+  await group("turnstile: a person must pass the check before anything is stored", async () => {
+    const env = newEnv();
+    const before = turnstileCalls.length;
+    let r = await post(env, form({ turnstileToken: undefined, time: "10:00" }));
+    expect("no token is refused with 403 captcha", r.status === 403 && r.body?.error === "captcha", r.status + " " + r.text);
+    r = await post(env, form({ turnstileToken: "forged", time: "11:00" }));
+    expect("a token Cloudflare rejects is refused with 403 captcha", r.status === 403 && r.body?.error === "captcha", r.status + " " + r.text);
+    expect("refused checks store nothing", env.DB.rows.length === 0, String(env.DB.rows.length));
+    expect("a missing token is refused without calling Cloudflare, and the forged one is sent with the secret and the visitor IP", turnstileCalls.length === before + 1 && turnstileCalls[before].secret === "test-secret" && turnstileCalls[before].response === "forged" && !!turnstileCalls[before].remoteip, JSON.stringify(turnstileCalls.slice(before)));
+    r = await post(env, form({ time: "12:00" }), { ip: "203.0.113.9" });
+    expect("a valid token is accepted with 201", r.status === 201, r.status + " " + r.text);
+    expect("the accepted booking is stored", env.DB.rows.length === 1);
+
+    const noSecret = { DB: fakeD1(), ASSETS: fakeAssets() };
+    const beforeNoSecret = turnstileCalls.length;
+    r = await post(noSecret, form({ time: "10:00" }));
+    expect("without TURNSTILE_SECRET_KEY bookings are refused with 503 unavailable", r.status === 503 && r.body?.error === "unavailable", r.status + " " + r.text);
+    expect("without the secret nothing is stored or checked", noSecret.DB.rows.length === 0 && turnstileCalls.length === beforeNoSecret);
+
+    const honey = newEnv();
+    const beforeHoney = turnstileCalls.length;
+    r = await post(honey, form({ website: "bot", turnstileToken: undefined }));
+    expect("the honeypot still answers 201 without a check", r.status === 201 && honey.DB.rows.length === 0 && turnstileCalls.length === beforeHoney);
+
+    const down = newEnv();
+    turnstileDown = true;
+    r = await post(down, form({ time: "13:00" }));
+    turnstileDown = false;
+    expect("if Cloudflare cannot be reached nothing is stored", r.status === 500 && down.DB.rows.length === 0, r.status + " " + r.text);
+  });
+
   await group("availability", async () => {
     const env = newEnv();
     let r = await call(env, `/api/availability?date=${OPEN_DAY}`);
@@ -275,7 +317,7 @@ try {
     );
 
     const minimal = newEnv();
-    const m = await post(minimal, { name: "Sara", email: "sara@example.com", country: "962", phone: "790000000", service: "ai", date: OPEN_DAY, time: "11:00" });
+    const m = await post(minimal, { name: "Sara", email: "sara@example.com", country: "962", phone: "790000000", service: "ai", date: OPEN_DAY, time: "11:00", turnstileToken: "valid-token" });
     expect(
       "company and notes can be omitted and are stored as empty strings",
       m.status === 201 && minimal.DB.rows[0].phone === "+962790000000" && minimal.DB.rows[0].company === "" && minimal.DB.rows[0].notes === "",
@@ -309,6 +351,7 @@ try {
       ["phone is empty", { phone: "" }, "phone"],
       ["phone typed with +, the code belongs in the dropdown", { phone: "+962 79 123 4567" }, "phone"],
       ["phone typed with 00, the code belongs in the dropdown", { phone: "00962791234567" }, "phone"],
+      ["phone typed with the dial code and no plus, the code belongs in the dropdown", { phone: "962 79 123 4567" }, "phone"],
       // These pass the length rule once the trunk 0 is dropped, so only the 00 check refuses them.
       ["phone typed with 00 and a local number", { phone: "00791234567" }, "phone"],
       ["phone typed with Arabic-Indic 00", { phone: "٠٠٧٩١٢٣٤٥٦٧" }, "phone"],

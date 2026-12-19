@@ -3,10 +3,15 @@
   <url>
     <loc>https://rafaqtech.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/"/>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://rafaqtech.com/privacy.html</loc>
+    <loc>https://rafaqtech.com/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/"/>
     <changefreq>monthly</changefreq>
   </url>
 </urlset>

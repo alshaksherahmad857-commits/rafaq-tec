@@ -18,7 +18,8 @@ const MAX_BODY = 10000; // characters. A legal booking is far smaller, so bigger
 const INBOX = "rafaqtec@gmail.com";
 const FROM = "RafaqTech <noreply@rafaqtech.com>";
 const DAY_MS = 86_400_000;
-// Only our own pages may book. Other origins are refused so the API cannot be driven from elsewhere.
+// Only our own pages may book. Browsers on other sites are refused. This is not access control: a script can
+// send any Origin header, so the per-visitor daily limit is what limits it.
 // The workers.dev entry is this preview's own address only. Any other workers.dev site is refused.
 const ALLOWED_HOST = /^(www\.)?rafaqtech\.com$|^rafaq-next\.[a-z0-9-]+\.workers\.dev$|^localhost$|^127\.0\.0\.1$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // same shape check as the contact endpoint
@@ -56,6 +57,21 @@ export default {
   },
 };
 
+// Cloudflare Turnstile: a check that a person filled in the form, not a script. The widget on the page gives the
+// token. Cloudflare checks it before anything is stored, and each token works only once.
+const TURNSTILE_VERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+async function turnstilePasses(request, env, token) {
+  if (typeof token !== "string" || token === "" || token.length > 2048) return false;
+  const payload = new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token });
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (ip) payload.set("remoteip", ip);
+  const res = await fetch(TURNSTILE_VERIFY, { method: "POST", body: payload });
+  if (!res.ok) return false;
+  const result = await res.json().catch(() => null);
+  return result !== null && result.success === true;
+}
+
 // Availability is public, so it returns dates and times only, never names or contact details.
 async function availability(request, env, url) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
@@ -87,6 +103,11 @@ async function createBooking(request, env, ctx) {
   // Honeypot: people never see the "website" field, so a filled one means a bot. The bot gets the same
   // reply as a real booking, nothing is stored, and this runs before validation so the bot learns no rules.
   if (String(body.website ?? "").trim() !== "") return json({ ok: true }, 201);
+
+  // The check comes after the honeypot (a filled honeypot gets no check) and before validation and storage.
+  if (!env.TURNSTILE_SECRET_KEY) return json({ error: "unavailable" }, 503);
+  if (!(await turnstilePasses(request, env, body.turnstileToken))) return json({ error: "captcha" }, 403);
+
 
   const check = validate(body);
   if (check.field) return json({ error: "invalid", field: check.field }, 400);
@@ -146,10 +167,12 @@ function asciiDigits(s) {
 // The national part of a phone number: digits only, without the country code and without the trunk 0
 // (the 0 that people write before a local number). Returns null when the number is not usable.
 // A number typed with + or 00 is refused, because the country code belongs in the dropdown.
-function nationalNumber(raw) {
+function nationalNumber(raw, country) {
   const digits = asciiDigits(raw).replace(PHONE_NOISE, "");
   if (digits.startsWith("+") || digits.startsWith("00")) return null;
   const national = digits.startsWith("0") ? digits.slice(1) : digits;
+  // A dial code typed in front of the number belongs in the dropdown, so it is refused.
+  if (typeof country === "string" && country !== "" && national.startsWith(country)) return null;
   return NATIONAL.test(national) ? national : null;
 }
 
@@ -168,7 +191,7 @@ function validate(b) {
     notes: text(b.notes),
   };
   // A phone that is not a string, or is too long, has no national number.
-  const national = v.phone === null || v.phone.length > 30 ? null : nationalNumber(v.phone);
+  const national = v.phone === null || v.phone.length > 30 ? null : nationalNumber(v.phone, v.country);
   // null means the value was not a string at all, which also counts as a failure.
   const fails = {
     name: v.name === null || chars(v.name) < 2 || chars(v.name) > 60,

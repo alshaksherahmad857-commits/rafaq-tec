@@ -428,3 +428,14 @@
     grid-row: 1 / span 2;
   }
 }
+/* The dancing GIF after a booking. The [hidden] rule matters: display:block would otherwise show it again. */
+.bk-dance {
+  display: block;
+  margin: 14px auto 0;
+  width: 160px;
+  height: 120px;
+  border-radius: 8px;
+}
+.bk-dance[hidden] {
+  display: none;
+}

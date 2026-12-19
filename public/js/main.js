@@ -42,11 +42,20 @@
   /* ---------------- Language ---------------- */
   const i18nNodes = $$("[data-i18n]");
   i18nNodes.forEach((n) => (n.dataset.en = n.innerHTML));
-  let lang = "en";
-  try { lang = localStorage.getItem("rafaq-lang") || "en"; } catch (e) {}
-  // A ?lang=ar or ?lang=en link (used by search engines for the Arabic version) wins
+  // A page with its own Arabic URL names it on the toggle (data-alt-href): the page language wins,
+  // so /ar/ stays Arabic and / stays English. A ?lang= link only sends the visitor to the matching page.
+  const altHref = ($("#lang-toggle") && $("#lang-toggle").dataset.altHref) || "";
   const urlLang = new URLSearchParams(location.search).get("lang");
-  if (urlLang === "ar" || urlLang === "en") lang = urlLang;
+  let lang = "en";
+  if (altHref) {
+    lang = root.lang === "ar" ? "ar" : "en";
+    if ((urlLang === "ar" || urlLang === "en") && urlLang !== lang) location.replace(altHref + location.hash);
+    try { localStorage.setItem("rafaq-lang", lang); } catch (e) {}
+  } else {
+    try { lang = localStorage.getItem("rafaq-lang") || "en"; } catch (e) {}
+    // A ?lang=ar or ?lang=en link (used by search engines for the Arabic version) wins
+    if (urlLang === "ar" || urlLang === "en") lang = urlLang;
+  }
 
   const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
   // Dictionary text, or "" when the key is missing, so a label is never replaced by a raw key
@@ -60,7 +69,7 @@
       const ar = I18N.ar[n.dataset.i18n];
       n.innerHTML = next === "ar" && ar ? ar : n.dataset.en;
     });
-    document.title = next === "ar" ? "رفق تك | مواقع وتطبيقات وذكاء اصطناعي وتصميم UI/UX" : "RafaqTech | Websites, Mobile Apps, AI & UI/UX Design";
+    document.title = tx("meta.title") || document.title;
     syncLabels();
     try { localStorage.setItem("rafaq-lang", next); } catch (e) {}
     if (animate && hasGSAP && !reduce) {
@@ -88,7 +97,15 @@
     setMeta('meta[name="twitter:description"]', desc);
   }
 
-  $("#lang-toggle").addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en", true));
+  $("#lang-toggle").addEventListener("click", () => {
+    // Pages with their own Arabic URL switch by going to the other page
+    // The target page saves the language itself when it loads, and the hash keeps the section in view
+    if (altHref) {
+      location.href = altHref + location.hash;
+      return;
+    }
+    applyLang(lang === "en" ? "ar" : "en", true);
+  });
 
   /* ---------------- Light / dark theme ---------------- */
   const themeBtn = $("#theme-toggle");

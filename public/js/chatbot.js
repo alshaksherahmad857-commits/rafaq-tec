@@ -317,7 +317,7 @@
       </form>
     </section>
     <button type="button" class="rb-fab" aria-controls="rb-panel" aria-expanded="false">
-      <span class="rb-bot"><img class="rb-avatar" src="assets/rafaq-agent-256.png?v=2" width="256" height="256" alt="" decoding="async"></span>
+      <span class="rb-bot"><img class="rb-avatar" src="/assets/rafaq-agent-256.png?v=2" width="256" height="256" alt="" decoding="async"></span>
       <span class="rb-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
     </button>
     <span class="rb-fab-label" aria-hidden="true"></span>`;

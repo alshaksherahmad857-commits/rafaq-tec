@@ -50,6 +50,14 @@
   let timesMsg = { key: "bk.pickDay", err: false };
   let formMsg = { key: "", err: false, vars: null };
   let sending = false;
+  // The widget puts its token in a hidden field. A token works once, so the widget is reset after every attempt.
+  const captchaToken = () => {
+    const field = document.querySelector('#bk-form [name="cf-turnstile-response"]');
+    return field ? field.value : "";
+  };
+  const resetCaptcha = () => {
+    if (window.turnstile && typeof window.turnstile.reset === "function") window.turnstile.reset();
+  };
   let winFirst = ""; // "YYYY-MM-DD": first open day shown in the calendar
   let winLast = ""; // "YYYY-MM-DD": last open day shown in the calendar
 
@@ -71,10 +79,12 @@
       .replace(/[\uff10-\uff19]/g, (d) => String(d.charCodeAt(0) - 0xff10));
   // The number without separators and without the trunk 0. Null when it is not usable.
   // A number typed with + or 00 is refused, because the country code belongs in the dropdown.
-  const nationalNumber = (raw) => {
+  const nationalNumber = (raw, country) => {
     const digits = asciiDigits(raw).replace(PHONE_NOISE, "");
     if (digits.startsWith("+") || digits.startsWith("00")) return null;
     const national = digits.startsWith("0") ? digits.slice(1) : digits;
+    // A dial code typed in front of the number belongs in the dropdown, so it is refused.
+    if (country && national.startsWith(country)) return null;
     return NATIONAL_RE.test(national) ? national : null;
   };
   const parseYmd = (value) => {
@@ -315,7 +325,7 @@
     if (nameLength < 2 || nameLength > 60) problems.push(["name", "bk.errName"]);
     if (!EMAIL.test(v.email)) problems.push(["email", "bk.errEmail"]);
     if (!v.country) problems.push(["country", "bk.errCountry"]);
-    if (nationalNumber(v.phone) === null) problems.push(["phone", "bk.errPhone"]);
+    if (nationalNumber(v.phone, v.country) === null) problems.push(["phone", "bk.errPhone"]);
     if (!v.service) problems.push(["service", "bk.errService"]);
     if (problems.length > 0) {
       problems.forEach(([name, key]) => fieldError(name, key));
@@ -324,6 +334,11 @@
       return;
     }
 
+    if (!captchaToken()) {
+      setFormMsg("bk.errCaptcha", { err: true });
+      return;
+    }
+    hideCelebration();
     sending = true;
     sendBtn.disabled = true;
     sendBtn.setAttribute("aria-busy", "true");
@@ -346,6 +361,7 @@
           time,
           notes: v.notes,
           website: website.value, // honeypot: people never see it, so it stays empty
+          turnstileToken: captchaToken(),
         }),
       });
       data = await res.json().catch(() => null);
@@ -354,10 +370,15 @@
     }
     sending = false;
     sendBtn.disabled = false;
+    resetCaptcha();
     sendBtn.removeAttribute("aria-busy");
 
     if (!res) {
       setFormMsg("bk.fail", { err: true });
+      return;
+    }
+    if (res.status === 403 && data && data.error === "captcha") {
+      setFormMsg("bk.errCaptcha", { err: true });
       return;
     }
     switch (res.status) {
@@ -379,12 +400,35 @@
     }
   }
 
+  // A short dancing GIF after a booking goes through. Visitors who ask for less motion do not get it.
+  const reduceMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function showCelebration() {
+    if (reduceMotion()) return;
+    let img = $("bk-dance");
+    if (!img) {
+      img = document.createElement("img");
+      img.id = "bk-dance";
+      img.className = "bk-dance";
+      img.width = 160;
+      img.height = 120;
+      img.src = "/assets/dance.gif";
+      statusEl.insertAdjacentElement("afterend", img);
+    }
+    img.alt = t("bk.danceAlt");
+    img.hidden = false;
+  }
+  function hideCelebration() {
+    const img = $("bk-dance");
+    if (img) img.hidden = true;
+  }
+
   function booked(b, date, time) {
     form.reset();
     clearFieldErrors();
     const d = b && DATE_RE.test(b.date) ? b.date : date;
     const tm = b && TIME_RE.test(b.time) ? b.time : time;
     setFormMsg("bk.done", { vars: { date: d, time: tm } });
+    showCelebration();
     // The booked time drops off the list, so reload the same day's times
     if (selDay === date) loadTimes(date);
   }

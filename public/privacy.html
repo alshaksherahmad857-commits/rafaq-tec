@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | RafaqTech</title>
-<meta name="description" content="How RafaqTech handles the personal information you send through the contact form on rafaqtech.com, and your rights over it.">
+<meta name="description" content="How RafaqTech handles the personal information you send through the consultation booking form on rafaqtech.com, and your rights over it.">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://rafaqtech.com/privacy.html">
 <script>
   /* Pick the theme before the page paints: saved choice first, then the system setting (same as index.html) */
   (function () {
@@ -79,6 +78,7 @@
   .jump { display: flex; gap: 14px; font-size: 15px; }
   h1 { font-size: 28px; line-height: 1.25; margin: 28px 0 6px; }
   h2 { font-size: 19px; line-height: 1.35; margin: 26px 0 6px; }
+  h3 { font-size: 16px; line-height: 1.4; margin: 18px 0 4px; }
   .updated { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
   p { margin: 0 0 8px; }
   ul { margin: 0 0 8px; padding-inline-start: 20px; }
@@ -105,8 +105,8 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="https://rafaqtech.com/">RafaqTech</a>
-    <a href="https://rafaqtech.com/">Back to rafaqtech.com</a>
+    <a class="brand" href="/" data-back>RafaqTech</a>
+    <a href="/" data-back data-back-ar="العودة إلى رفق تك">Back to rafaqtech.com</a>
     <nav class="jump" aria-label="Language">
       <a href="#english">English</a>
       <a href="#arabic" lang="ar">العربية</a>
@@ -117,33 +117,27 @@
 <main>
 <div class="wrap" id="english" lang="en">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 9 November 2026</p>
+  <p class="updated">Last updated: 16 December 2026</p>
 
   <h2>Who we are</h2>
   <p>This policy explains how RafaqTech (<span lang="ar">رفق تك</span>) handles personal information on our website at <a href="https://rafaqtech.com/">https://rafaqtech.com</a>.</p>
 
   <h2>What we collect</h2>
   <ul>
-    <li>The contact form on the homepage collects your name, your email address, the services you tick, and your message.</li>
-    <li>A hidden field on the form catches bots. Submissions that fill in this field are not kept.</li>
-    <li>Your IP address is turned into a SHA-256 hash before it is saved. The raw IP address is not stored. The hash is kept with each saved message. A hash is pseudonymous data, not anonymous data.</li>
     <li>Your language choice and your light or dark theme choice are saved in your browser's local storage, and they are read again when the page loads.</li>
     <li>One flag is saved in your browser's session storage, so that the chat assistant's prompt is not shown again during the same visit. It holds no personal information and is cleared when you close the tab.</li>
     <li>This website does not set cookies of its own. Cloudflare may set technical cookies to protect its network.</li>
-    <li>Questions typed into the chat assistant are handled in your browser and are not sent to any server. If you choose to go to the form, the question is copied into the message box, and it is sent only when you press Send.</li>
+    <li>Questions typed into the chat assistant are handled in your browser and are not sent to any server.</li>
+    <li>The chat assistant answers only with ready-made replies that are part of the site's script, and it does not call an AI service.</li>
   </ul>
 
   <h2>How we use it</h2>
   <ul>
-    <li>We use your name, email address, services and message to receive and handle your enquiry.</li>
-    <li>The IP hash is used only to count messages. A visitor can send up to 10 messages in any 24-hour period.</li>
     <li>Your language and theme choices let the site show the language and theme you chose.</li>
   </ul>
 
   <h2>Who receives it</h2>
   <ul>
-    <li>We send your message by email to our inbox, rafaqtec@gmail.com, through an email delivery service, Resend (api.resend.com) or FormSubmit (formsubmit.co). Only one of the two is used for each message. If the service refuses a message, we do not send it through the other one, and the message stays saved in our database.</li>
-    <li>Resend and FormSubmit both receive your name, email address, the services you ticked, the message, and a subject line that includes your name.</li>
     <li>Messages are saved in a Cloudflare D1 database. The website runs on Cloudflare Workers.</li>
     <li>Cloudflare hosts and delivers this website, so Cloudflare receives each visitor's connection details, including the IP address.</li>
     <li>Each message also stays in our Gmail inbox, which Google hosts. The email service that sent a message may also keep its own copy, under its own retention rules.</li>
@@ -157,6 +151,39 @@
     <li>Messages are kept until the visitor asks for them to be deleted.</li>
     <li>We do not yet delete messages automatically.</li>
   </ul>
+
+  <h2>Consultation bookings</h2>
+  <p>When you book a consultation on this website, the details below are handled as described here.</p>
+
+  <h3>What we collect</h3>
+  <ul>
+    <li>The booking form collects your name, your email address, your phone number (required) and company (optional), the service you choose, the day and start time you pick, and any notes you write.</li>
+    <li>When a booking is saved, we also store the date and time it was made, a booking reference number, and the booking's status.</li>
+    <li>Your IP address is turned into a SHA-256 hash, with a fixed prefix, before it is saved. The raw IP address is not stored. A hash is pseudonymous data, not anonymous data.</li>
+    <li>A hidden field on the booking form catches bots. Bookings that fill in this field are not saved.</li>
+    <li>The availability check shows only which days and times are free. It does not show names or contact details.</li>
+  </ul>
+
+  <h3>How we use it</h3>
+  <ul>
+    <li>We use your details to book your consultation, confirm it, and reply to you about it.</li>
+    <li>A time that is booked is no longer offered to other visitors, so two bookings cannot take the same date and time.</li>
+    <li>The IP hash is used only to limit bookings. A visitor can make at most 3 bookings in any rolling 24-hour period.</li>
+  </ul>
+
+  <h3>Who receives it</h3>
+  <ul>
+    <li>Bookings are saved in a Cloudflare D1 database. The booking service runs on Cloudflare Workers.</li>
+    <li>When Resend is configured, the visitor is sent a confirmation email, and a notice is sent to our inbox, rafaqtec@gmail.com. Both emails are sent through Resend (api.resend.com). Resend receives the details that go into them: your name, your email address, the service, the date and time, the booking reference, and any phone number, company and notes you gave.</li>
+    <li>If Resend is not configured, no booking emails are sent, but the booking is still saved.</li>
+  </ul>
+
+  <h3>How long we keep it</h3>
+  <ul>
+    <li>Bookings are kept until the visitor asks for them to be deleted.</li>
+    <li>We do not yet delete bookings automatically.</li>
+  </ul>
+  <p>To see, correct or delete a booking, email <a href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a>.</p>
 
   <h2>Your rights</h2>
   <p>You can ask us to show you, correct or delete your personal data. Email <a href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a> to make a request.</p>
@@ -173,33 +200,27 @@
 
 <section class="wrap ar" id="arabic" lang="ar" dir="rtl">
   <h1>سياسة الخصوصية</h1>
-  <p class="updated">آخر تحديث: 9 نوفمبر 2026</p>
+  <p class="updated">آخر تحديث: 16 ديسمبر 2026</p>
 
   <h2>من نحن</h2>
   <p>تشرح هذه السياسة كيف تتعامل رفق تك (RafaqTech) مع المعلومات الشخصية على موقعها <a href="https://rafaqtech.com/">https://rafaqtech.com</a>.</p>
 
   <h2>ما الذي نجمعه</h2>
   <ul>
-    <li>نموذج التواصل في الصفحة الرئيسية يجمع اسمك وبريدك الإلكتروني والخدمات التي تختارها ورسالتك.</li>
-    <li>يوجد حقل مخفي في النموذج يكشف الروبوتات الآلية، ولا تُحفظ الرسائل التي تملأ هذا الحقل.</li>
-    <li>يتم تحويل عنوان IP الخاص بك إلى قيمة تجزئة باستخدام SHA-256 قبل حفظها، ولا يُخزَّن عنوان IP الأصلي. تُحفظ قيمة التجزئة مع كل رسالة محفوظة. وقيمة التجزئة بيانات مستعارة (pseudonymous)، وليست بيانات مجهولة الهوية.</li>
     <li>يُحفظ اختيارك للغة وللوضع الفاتح أو الداكن في التخزين المحلي (local storage) في متصفحك، ويُقرأ هذا الاختيار عند تحميل الصفحة.</li>
     <li>يُحفظ علم واحد في التخزين المؤقت للجلسة (session storage) في متصفحك، حتى لا يظهر تنبيه المساعد الذكي مرة أخرى خلال الزيارة نفسها. هذا العلم لا يحتوي على أي معلومات شخصية، ويُمسح عند إغلاق علامة التبويب.</li>
     <li>لا يضع هذا الموقع ملفات تعريف ارتباط (cookies) خاصة به. وقد تضع Cloudflare ملفات تقنية لحماية شبكتها.</li>
-    <li>الأسئلة التي تكتبها في مساعد المحادثة تُعالَج في متصفحك ولا تُرسل إلى أي خادم. إذا اخترت الانتقال إلى النموذج تُنسخ السؤال إلى خانة الرسالة، ولا يُرسل إلا عند الضغط على "إرسال".</li>
+    <li>الأسئلة التي تكتبها في مساعد المحادثة تُعالَج في متصفحك ولا تُرسل إلى أي خادم.</li>
+    <li>يجيب المساعد بردود جاهزة مسبقاً ضمن الكود البرمجي للموقع، ولا يتصل بأي خدمة ذكاء اصطناعي.</li>
   </ul>
 
   <h2>كيف نستخدمه</h2>
   <ul>
-    <li>نستخدم اسمك وبريدك الإلكتروني والخدمات والرسالة لاستلام استفسارك والتعامل معه.</li>
-    <li>تُستخدم قيمة التجزئة فقط لعدّ الرسائل. يمكن للزائر إرسال 10 رسائل كحد أقصى خلال أي فترة 24 ساعة.</li>
     <li>يُستخدم اختيارك للغة والوضع لعرض الموقع باللغة والوضع اللذين اخترتهما.</li>
   </ul>
 
   <h2>من يستلمه</h2>
   <ul>
-    <li>تُرسل رسالتك بالبريد الإلكتروني إلى بريدنا rafaqtec@gmail.com عبر إحدى خدمات البريد الإلكتروني: Resend (api.resend.com) أو FormSubmit (formsubmit.co). تُستخدم خدمة واحدة لكل رسالة. وإذا رفضت الخدمة الرسالة، لا نرسلها عبر الخدمة الأخرى، وتبقى الرسالة محفوظة في قاعدة بياناتنا.</li>
-    <li>تستقبل الخدمتان Resend وFormSubmit اسمك وبريدك الإلكتروني والخدمات التي اخترتها والرسالة، إضافة إلى سطر موضوع يتضمن اسمك.</li>
     <li>تُحفظ الرسائل في قاعدة بيانات Cloudflare D1، ويعمل الموقع على Cloudflare Workers.</li>
     <li>تستضيف Cloudflare هذا الموقع وتوصله إلى الزوار، فتستلم Cloudflare تفاصيل اتصال كل زائر، بما فيها عنوان IP.</li>
     <li>تبقى كل رسالة أيضاً في بريدنا على Gmail (rafaqtec@gmail.com)، وتستضيفه Google. وقد تحتفظ خدمة البريد التي أرسلت الرسالة بنسختها وفق سياستها الخاصة.</li>
@@ -214,6 +235,39 @@
     <li>لا يوجد حذف تلقائي للرسائل حتى الآن.</li>
   </ul>
 
+  <h2>حجز الاستشارات</h2>
+  <p>عند حجز استشارة من هذا الموقع، تُعالَج التفاصيل التالية على النحو الموضح هنا.</p>
+
+  <h3>ما الذي نجمعه</h3>
+  <ul>
+    <li>يجمع نموذج الحجز اسمك وبريدك الإلكتروني ورقم هاتفك (مطلوب) واسم شركتك (اختياري) والخدمة التي تختارها واليوم ووقت البداية الذي تحدده وأي ملاحظات تكتبها.</li>
+    <li>عند حفظ الحجز، نحفظ أيضاً تاريخ الحجز ووقته ورقم مرجع الحجز وحالته.</li>
+    <li>يتم تحويل عنوان IP الخاص بك إلى قيمة تجزئة باستخدام SHA-256 مع بادئة ثابتة قبل حفظها، ولا يُخزَّن عنوان IP الأصلي. وقيمة التجزئة بيانات مستعارة (pseudonymous)، وليست بيانات مجهولة الهوية.</li>
+    <li>يوجد حقل مخفي في نموذج الحجز يكشف الروبوتات الآلية، ولا تُحفظ الحجوزات التي تملأ هذا الحقل.</li>
+    <li>تعرض خدمة التحقق من التوفر الأيام والأوقات الحرة فقط، ولا تعرض أسماء ولا بيانات اتصال.</li>
+  </ul>
+
+  <h3>كيف نستخدمه</h3>
+  <ul>
+    <li>نستخدم بياناتك لحجز استشارتك وتأكيدها والرد عليك بشأنها.</li>
+    <li>لا يُعرض الوقت المحجوز على زوار آخرين، فلا يمكن حجز اليوم والوقت نفسيهما مرتين.</li>
+    <li>تُستخدم قيمة التجزئة لتحديد عدد الحجوزات فقط. يمكن للزائر حجز 3 استشارات كحد أقصى خلال أي فترة 24 ساعة متحركة.</li>
+  </ul>
+
+  <h3>من يستلمه</h3>
+  <ul>
+    <li>تُحفظ الحجوزات في قاعدة بيانات Cloudflare D1، وتعمل خدمة الحجز على Cloudflare Workers.</li>
+    <li>عند إعداد Resend، يُرسَل إلى الزائر بريد تأكيد، ويُرسَل إشعار إلى بريدنا rafaqtec@gmail.com. تُرسَل الرسالتان عبر Resend (api.resend.com). ويستلم Resend التفاصيل الواردة فيهما: اسمك وبريدك الإلكتروني والخدمة والتاريخ والوقت ورقم مرجع الحجز، وأي رقم هاتف أو اسم شركة أو ملاحظات أدخلتها.</li>
+    <li>إذا لم يكن Resend مُعدّاً، لا يُرسل أي بريد للحجز، لكن الحجز يُحفظ.</li>
+  </ul>
+
+  <h3>مدة الاحتفاظ بها</h3>
+  <ul>
+    <li>تُحفظ الحجوزات حتى يطلب الزائر حذفها.</li>
+    <li>لا يوجد حذف تلقائي للحجوزات حتى الآن.</li>
+  </ul>
+  <p>لمراجعة حجز أو تصحيحه أو حذفه، راسلنا على <a href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a>.</p>
+
   <h2>حقوقك</h2>
   <p>يمكنك أن تطلب الاطلاع على بياناتك الشخصية أو تصحيحها أو حذفها. أرسل طلبك بالبريد الإلكتروني إلى <a href="mailto:rafaqtec@gmail.com">rafaqtec@gmail.com</a>.</p>
 
@@ -225,6 +279,20 @@
   <p>الموقع: <a href="https://rafaqtech.com/">https://rafaqtech.com/</a></p>
 </section>
 </main>
+
+<script>
+  /* The header's back link goes to the home page in the language being read: #arabic opens the Arabic one */
+  (function () {
+    var backLink = document.querySelector("a[data-back-ar]");
+    function syncBack() {
+      var arabic = location.hash === "#arabic";
+      document.querySelectorAll("a[data-back]").forEach(function (a) { a.setAttribute("href", arabic ? "/ar/" : "/"); });
+      if (backLink) backLink.textContent = arabic ? backLink.getAttribute("data-back-ar") : "Back to rafaqtech.com";
+    }
+    addEventListener("hashchange", syncBack);
+    syncBack();
+  })();
+</script>
 
 </body>
 </html>
