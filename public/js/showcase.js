@@ -1,14 +1,14 @@
 /* ==========================================================
    RafaqTech: the hero device showcase (home page).
    A laptop and a phone show our live work. The screens scroll on their own (CSS), the two projects
-   take turns every few seconds, the dots switch them by hand, and the devices lean towards the pointer.
-   Reduced motion: no turns, no lean, no scrolling (the CSS stops it).
+   take turns every few seconds and the dots switch them by hand.
+   Reduced motion: no turns and no scrolling (the CSS stops it).
    ========================================================== */
 (() => {
   "use strict";
   const hv = document.querySelector(".hero .hv");
   if (!hv) return;
-  const stage = hv.querySelector(".hv-stage");
+  const phoneScreen = hv.querySelector(".hv-phone-screen");
   const laptop = [...hv.querySelectorAll(".hv-laptop .hv-shot")];
   const phone = [...hv.querySelectorAll(".hv-phone .hv-shot")];
   const dots = [...hv.querySelectorAll(".hv-dots button")];
@@ -24,6 +24,8 @@
     // The phone shows the other project, so both stores are always on screen
     phone.forEach((img, k) => img.classList.toggle("is-on", k === i));
     dots.forEach((d, k) => d.setAttribute("aria-pressed", String(k === i)));
+    // The status bar above the page takes the colour of the top of the page on the phone
+    if (phoneScreen && phone[i] && phone[i].dataset.sb) phoneScreen.style.setProperty("--sb", phone[i].dataset.sb);
     if (url && urls[i]) {
       url.style.opacity = "0";
       setTimeout(() => { url.textContent = urls[i]; url.style.opacity = "1"; }, 200);
@@ -51,24 +53,5 @@
   }, { threshold: 0.1 }).observe(hv);
   document.addEventListener("visibilitychange", schedule);
 
-  // Lean towards the pointer, a few degrees at most
-  if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const hero = document.querySelector(".hero");
-    let raf = 0;
-    hero.addEventListener("pointermove", (e) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const r = hv.getBoundingClientRect();
-        const x = (e.clientX - (r.left + r.width / 2)) / r.width;
-        const y = (e.clientY - (r.top + r.height / 2)) / r.height;
-        stage.style.setProperty("--ry", (Math.max(-1, Math.min(1, x)) * 7).toFixed(2) + "deg");
-        stage.style.setProperty("--rx", (Math.max(-1, Math.min(1, -y)) * 5).toFixed(2) + "deg");
-      });
-    });
-    hero.addEventListener("pointerleave", () => {
-      stage.style.setProperty("--ry", "0deg");
-      stage.style.setProperty("--rx", "0deg");
-    });
-  }
   schedule();
 })();
