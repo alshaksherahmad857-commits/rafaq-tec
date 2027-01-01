@@ -25,7 +25,7 @@ window.RafaqFluid = function (canvas, opts) {
     pageBg: [1 / 255, 7 / 255, 20 / 255],    // same solid colour: the canvas covers the whole page
     palette: [[84, 239, 228], [9, 221, 236], [1, 108, 240], [1, 95, 179]],
     // Same brand family for light mode, shifted darker so mint and cyan still show on a pale page
-    lightPalette: [[1, 108, 240], [1, 95, 179], [0, 150, 184], [1, 108, 240]],
+    lightPalette: [[1, 108, 240], [0, 170, 196], [1, 95, 179], [0, 190, 180]],
   }, opts || {});
   if (o.lite) { o.simRes = 96; o.dyeRes = 512; o.pressureIters = 12; }
 
@@ -164,10 +164,13 @@ window.RafaqFluid = function (canvas, opts) {
         c = c / (1.0 + c * 0.9);
         vec3 base = mix(pageBg, bg, smoothstep(0.0, 0.22, vUv.y));
         if (light > 0.5) {
-          // On a light page ink darkens the water instead of glowing: tint towards the pure hue
+          // On a light page the ink is real pigment in water: full colour at the core, soft at the edges,
+          // with the same marbled shading as dark mode, and no glow.
           float d = max(c.r, max(c.g, c.b));
-          vec3 hue = c / max(d, 0.0001) * 0.85;  // keep the ink's own colour, as a soft wash on the page
-          gl_FragColor = vec4(mix(base, hue, clamp(d * 1.3, 0.0, 0.28)), 1.0);
+          vec3 hue = c / max(d, 0.0001);
+          hue *= mix(0.68, 1.0, shade);
+          float a = smoothstep(0.0, 0.16, d) * 0.9;
+          gl_FragColor = vec4(mix(base, hue, a), 1.0);
         } else {
           gl_FragColor = vec4(base + c, 1.0);
         }

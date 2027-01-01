@@ -1,57 +1,50 @@
 /* ==========================================================
-   RafaqTech: the hero device showcase (home page).
-   A laptop and a phone show our live work. The screens scroll on their own (CSS), the two projects
-   take turns every few seconds and the dots switch them by hand.
-   Reduced motion: no turns and no scrolling (the CSS stops it).
+   RafaqTech: the hero studio (home page).
+   A browser window builds a website, then an online store, then a dashboard, block by block,
+   while a phone, a code card and the team card float around it.
+   Reduced motion: the first scene stays and nothing moves (the CSS stops the floating).
    ========================================================== */
 (() => {
   "use strict";
-  const hv = document.querySelector(".hero .hv");
-  if (!hv) return;
-  const phoneScreen = hv.querySelector(".hv-phone-screen");
-  const laptop = [...hv.querySelectorAll(".hv-laptop .hv-shot")];
-  const phone = [...hv.querySelectorAll(".hv-phone .hv-shot")];
-  const dots = [...hv.querySelectorAll(".hv-dots button")];
-  const url = hv.querySelector(".hv-url");
-  const urls = (hv.dataset.urls || "").split(",");
+  const hs = document.querySelector(".hero .hs");
+  if (!hs) return;
+  const scenes = [...hs.querySelectorAll(".hs-scene")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const TURN_MS = 9000;
+  const TURN_MS = 4200;
   let cur = 0, timer = 0, inView = true;
 
   function show(i) {
     cur = i;
-    laptop.forEach((img, k) => img.classList.toggle("is-on", k === i));
-    // The phone shows the other project, so both stores are always on screen
-    phone.forEach((img, k) => img.classList.toggle("is-on", k === i));
-    dots.forEach((d, k) => d.setAttribute("aria-pressed", String(k === i)));
-    // The status bar above the page takes the colour of the top of the page on the phone
-    if (phoneScreen && phone[i] && phone[i].dataset.sb) phoneScreen.style.setProperty("--sb", phone[i].dataset.sb);
-    if (url && urls[i]) {
-      url.style.opacity = "0";
-      setTimeout(() => { url.textContent = urls[i]; url.style.opacity = "1"; }, 200);
-    }
-    // Restart the scroll from the top of the page that just came in
-    [laptop[i], phone[i]].forEach((img) => {
-      if (!img) return;
-      img.style.animation = "none";
-      void img.offsetWidth;
-      img.style.animation = "";
-    });
+    scenes.forEach((s, k) => s.classList.toggle("is-on", k === i));
   }
   function schedule() {
     clearTimeout(timer);
-    if (reduce || !inView || document.hidden || laptop.length < 2) return;
-    timer = setTimeout(() => { show((cur + 1) % laptop.length); schedule(); }, TURN_MS);
+    if (reduce || !inView || document.hidden || scenes.length < 2) return;
+    timer = setTimeout(() => { show((cur + 1) % scenes.length); schedule(); }, TURN_MS);
   }
-  dots.forEach((d, k) => d.addEventListener("click", () => { show(k); schedule(); }));
 
   // Only run while the hero is on screen and the tab is visible
   new IntersectionObserver((entries) => {
     inView = entries.some((e) => e.isIntersecting);
-    hv.classList.toggle("is-paused", !inView);
+    hs.classList.toggle("is-paused", !inView);
     schedule();
-  }, { threshold: 0.1 }).observe(hv);
+  }, { threshold: 0.1 }).observe(hs);
   document.addEventListener("visibilitychange", schedule);
+
+  // On desktop the window and the phone lean gently away from each other as the pointer moves
+  if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const hero = hs.closest(".hero");
+    let raf = 0;
+    hero.addEventListener("pointermove", (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        hs.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        hs.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+    });
+    hero.addEventListener("pointerleave", () => { hs.style.setProperty("--px", 0); hs.style.setProperty("--py", 0); });
+  }
 
   schedule();
 })();

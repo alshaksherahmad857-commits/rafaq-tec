@@ -70,4 +70,116 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/work/jude"/>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://rafaqtech.com/services/web</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/web"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/web"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/web"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/services/web</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/web"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/web"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/web"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/services/mobile</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/mobile"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/mobile"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/mobile"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/services/mobile</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/mobile"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/mobile"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/mobile"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/services/ecommerce</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/ecommerce"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/services/ecommerce</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/ecommerce"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/services/uiux</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/uiux"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/uiux"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/uiux"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/services/uiux</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/uiux"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/uiux"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/uiux"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/services/ai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/ai"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/ai"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/services/ai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/ai"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/ai"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/services/cloud</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/cloud"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/cloud"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/cloud"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/services/cloud</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/cloud"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/cloud"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/cloud"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/services/seo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/seo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/seo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/seo"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/services/seo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/seo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/seo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/seo"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/services/support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/support"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/support"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/services/support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services/support"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services/support"/>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

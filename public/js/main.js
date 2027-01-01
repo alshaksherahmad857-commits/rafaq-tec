@@ -729,6 +729,34 @@
       onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.2, ease: "expo.out", stagger: 0.1, overwrite: "auto" }),
     });
 
+    // Groups come in one after another
+    ScrollTrigger.batch(".stagger > *", {
+      start: "top 90%",
+      once: true,
+      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.09, overwrite: "auto" }),
+    });
+
+    // Project stages open up and the devices drift as you scroll
+    $$(".proj-stage").forEach((st) => {
+      gsap.fromTo(st, { clipPath: "inset(8% 6% 8% 6% round 40px)" }, {
+        clipPath: "inset(0% 0% 0% 0% round 30px)", ease: "none",
+        scrollTrigger: { trigger: st, start: "top 95%", end: "top 40%", scrub: true },
+      });
+      const hv = st.querySelector(".hv");
+      if (hv) gsap.fromTo(hv, { yPercent: 4 }, { yPercent: -4, ease: "none", scrollTrigger: { trigger: st, start: "top bottom", end: "bottom top", scrub: true } });
+    });
+
+    // The line between the steps fills as you scroll
+    $$(".svp-steps").forEach((el) => {
+      const line = el.querySelector(".svp-line i");
+      if (line) gsap.fromTo(line, { "--fill": 0 }, { "--fill": 1, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 60%", scrub: true } });
+    });
+
+    // Section titles slide up word by word feel: a short rise with a fade
+    $$(".section-title:not(.reveal)").forEach((t) => {
+      gsap.from(t, { y: 40, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: t, start: "top 90%", once: true } });
+    });
+
     // Counters
     $$(".count").forEach((el) => {
       const obj = { v: 0 };

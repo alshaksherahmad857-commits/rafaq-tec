@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
 // English page -> its URL path. The Arabic copy goes to ar/<same path>.
-const PAGES = { "index.html": "/", "services.html": "/services", "about.html": "/about", "work/elderlymed.html": "/work/elderlymed", "work/jude.html": "/work/jude" };
+const PAGES = { "index.html": "/", "services.html": "/services", "about.html": "/about", "work/elderlymed.html": "/work/elderlymed", "work/jude.html": "/work/jude",
+  ...Object.fromEntries(["web", "mobile", "ecommerce", "uiux", "ai", "cloud", "seo", "support"].map((s) => [`services/${s}.html`, `/services/${s}`])) };
 const ORIGIN = "https://rafaqtech.com";
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 
@@ -272,7 +273,7 @@ for (let k = 0; k < toks.length; k++) {
   }
   // Links to our own English pages lead to the Arabic copy of the same page
   if (t.name === "a" && a.href !== undefined) {
-    const m = /^(\/(?:services|about|work\/elderlymed|work\/jude)?)(#.*)?$/.exec(a.href);
+    const m = /^(\/(?:services(?:\/[a-z]+)?|about|work\/elderlymed|work\/jude)?)(#.*)?$/.exec(a.href);
     if (m && !a.href.startsWith("/ar")) modTag(k, (x) => setAttr(x, "href", encAttr("/ar" + m[1] + (m[2] || ""))));
   }
   for (const attr of ["src", "href", "srcset"]) {
