@@ -1,0 +1,20 @@
+{
+  "name": "rafaq-next",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+
+  // The redesigned site's static files. The Worker runs first so it can serve /api/*; it passes everything else to the files.
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": true },
+
+  // This preview has its own D1 database, separate from the live site's, so test bookings never reach live data.
+  // The schema is the same, so the migrations folder lives at the repo root.
+  // No routes or custom domain here: this preview does not take over the live domain.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rafaq-next-db",
+      "database_id": "18a3e5db-eaf7-430d-8737-feca2a6fac04",
+      "migrations_dir": "../migrations"
+    }
+  ]
+}

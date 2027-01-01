@@ -1,0 +1,97 @@
+/* ==========================================================
+   Phase 4 refresh (preview only). Loaded after style.css and booking.css.
+   Overrides only: style.css and booking.css are not changed here.
+   1. Wide screens use the width
+   2. Hero ink stays inside the hero
+   3. Services constellation
+   The page background is not changed here: it stays the site's own dark colour (style.css).
+   ========================================================== */
+
+/* ---------- 1. Wide screens: a wider container, so the sections use the width ---------- */
+@media (min-width: 1400px) {
+  :root { --container: 1480px; }
+  .nav { width: min(calc(100% - 28px), var(--container)); }
+}
+/* From 1600px the container grows again. This rule comes after the 1400px rule, so it wins there. */
+@media (min-width: 1600px) {
+  :root { --container: 1600px; }
+  .nav { width: min(calc(100% - 28px), var(--container)); }
+}
+
+/* ---------- 2. Hero ink: behind the whole page again ----------
+   The ink is one fixed layer behind every section, as on the live copy (style.css: position fixed, z-index -1).
+   The colours and the fluid settings are unchanged (js/fluid.js, js/main.js). */
+
+/* ---------- 3. Services constellation ----------
+   The five service nodes sit on one regular pentagon (index.html): radius 40 units around the
+   centre at (50, 53) in the 100-unit box. The core moves to the same centre, so the nodes
+   balance above and below it. */
+.cx-core { top: 53%; }
+/* The core ring is now a full circle of even weight. It was a partial arc, which read as a stray line. */
+.cx-core-ring {
+  background: conic-gradient(#54efe4, #09ddec, #016cf0, #54efe4);
+  animation-duration: 12s;
+}
+/* The ring is a span, so the text rule .cx-core span (max-width: 10ch) made it an oval: lift that limit here */
+.cx-core .cx-core-ring { max-width: none; margin: 0; }
+/* Nodes are sized to their content: with left set, shrink-to-fit squeezes the nodes on the right */
+.cx-node { width: max-content; }
+/* From 681px: a smaller core, so the side nodes clear it, and labels wrap onto two lines */
+@media (min-width: 681px) {
+  .cx-core { width: 24%; }
+  .cx-txt b { white-space: normal; max-width: 8em; }
+}
+/* Nodes keep their place on the pentagon: the clamp in style.css pulled them into the core and into each other */
+@media (min-width: 961px) and (max-width: 1270px) {
+  .cx-node { left: var(--x); }
+}
+/* Narrow desktop (961 to 1219px): the hero visual is only 310 to 380px wide, too narrow for
+   icon-beside-label nodes on a regular pentagon, so the icon sits above the label, as on phones */
+@media (min-width: 961px) and (max-width: 1219px) {
+  .cx-node, [dir="rtl"] .cx-node { flex-direction: column; align-items: center; gap: 5px; padding: 8px 10px; text-align: center; }
+  .cx-txt { align-items: center; }
+}
+
+
+/* ---------- 5. WhatsApp icon in the booking contact row ----------
+   style.css has the mail, Facebook and Instagram icons. WhatsApp uses the same 44px round button in its brand green. */
+.social-wa { background: #25d366; }
+.social-wa svg { width: 56%; height: 56%; fill: #fff; }
+.social-wa:hover { box-shadow: 0 10px 24px -8px rgba(37, 211, 102, .7); }
+/* ---------- 6. Calendar colour (preview only) ----------
+   The calendar panel uses the site's own dark background (--bg, #010714) instead of the navy --bg-2, keeping its 1px hairline edge.
+   Day tiles take the light surface tint so they still read on the dark panel. The selected day keeps the brand cyan from booking.css.
+   A closed Friday has no fill, only muted text. */
+.bk-box { background: var(--bg); }
+.bk-day { background: var(--surface); border-color: var(--line); }
+.bk-day:not(:disabled):not([aria-pressed="true"]):hover { border-color: var(--hover-line); }
+.bk-day:disabled { background: transparent; }
+/* ---------- 7. Project card (preview only) ----------
+   The hover reveal is gone. The story sits under the screenshot at every width, as it already does on phones,
+   and the screenshot settles into its frame on scroll (js/project-motion.js). The hover zoom and blur are removed,
+   and the CSS transition on the image is off so it follows the scroll exactly. The story stays dark in both themes. */
+.project-hint { display: none; }
+.project-story, :root[data-theme="light"] .project-story {
+  position: relative; inset: auto; opacity: 1; transform: none;
+  --text: #fbfbfb; --muted: #b5c3d9; --line: rgba(255, 255, 255, .18); --surface: rgba(255, 255, 255, .08); --surface-2: rgba(255, 255, 255, .14); --hover-line: rgba(255, 255, 255, .4);
+  background: linear-gradient(180deg, #06101f, #010714);
+}
+.project-shot img { transition: none; }
+/* The browser bar stays solid while the screenshot moves underneath it */
+.project-bar { background: #0b1222; }
+:root[data-theme="light"] .project-bar { background: #eef3fa; }
+/* The story is dark in both themes, so its kicker uses the dark-theme cyan */
+:root[data-theme="light"] .project-kicker { color: #54efe4; }
+.project-shot:hover img, .project-shot:focus-within img { transform: none; filter: none; }
+
+/* ---------- 8. Our team ---------- */
+.team-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(28px, 4vw, 48px); }
+@media (min-width: 760px) { .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.team-card { margin: 0; }
+/* One light panel for all three photos: the third photo has its own light background, so it sits on the same tone */
+.team-photo-wrap { aspect-ratio: 4 / 5; border-radius: var(--radius); background: #f7f7f7; overflow: hidden; }
+.team-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.team-name { margin: 18px 0 4px; font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 600; color: var(--text); }
+.team-role { margin: 0 0 12px; color: var(--muted); }
+.team-link { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.team-link:hover, .team-link:focus-visible { border-bottom-color: var(--text); }
