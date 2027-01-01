@@ -172,10 +172,10 @@ html[lang="ar"] .hero-title { font-size: clamp(40px, 5.6vw, 80px); line-height: 
 @keyframes hv-bob-chip { 50% { transform: translateZ(90px) translateY(-8px); } }
 .hv-dots { position: absolute; left: 44%; bottom: -8%; display: flex; gap: 8px; transform: translateX(-50%); }
 .hv-dots button { width: 28px; height: 28px; display: grid; place-items: center; }
-/* The active dot grows into a pill. Width is animated on purpose: an 8px element, and scaling it would flatten its round ends into corners. */
-.hv-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--card-line); transition: width .3s var(--ease), background .3s; }
+/* The active dot grows into a pill: a clip reveals it, so the ends stay round and nothing reflows */
+.hv-dots button::before { content: ""; width: 24px; height: 8px; border-radius: 99px; background: var(--card-line); clip-path: inset(0 8px round 4px); transition: clip-path .3s var(--ease), background .3s; }
 :root[data-theme="light"] .hv-dots button::before { background: rgba(1, 43, 98, .2); }
-.hv-dots button[aria-pressed="true"]::before { width: 24px; background: var(--brand); }
+.hv-dots button[aria-pressed="true"]::before, :root[data-theme="light"] .hv-dots button[aria-pressed="true"]::before { clip-path: inset(0 0 round 4px); background: var(--brand); }
 
 /* ---------- 5. Case study cards ---------- */
 .section-head.split { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 60px; flex-wrap: wrap; margin-bottom: clamp(36px, 5vw, 56px); }
