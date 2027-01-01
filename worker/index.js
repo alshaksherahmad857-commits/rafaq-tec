@@ -218,6 +218,7 @@ function json(body, status = 200, headers = {}) {
 // Times are plain strings in company local time. Nothing here converts timezones.
 // Each consultation lasts one hour, so the last start time (16:00) ends at 17:00.
 const SLOTS = ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
+// The service is optional: the booking form asks only for name, email and phone. Older pages still send one.
 const SERVICES = ["web", "mobile", "ai", "uiux", "other"];
 const WINDOW_DAYS = 30; // bookable from tomorrow up to 30 days ahead, inclusive. Today is never bookable.
 const MAX_PER_DAY = 3; // bookings per visitor in any rolling 24 hours
@@ -260,6 +261,21 @@ async function turnstilePasses(request, env, token) {
   return result !== null && result.success === true;
 }
 
+// Google reCAPTCHA v2 checkbox. The page gives the token once the visitor ticks "I'm not a robot".
+// Google checks it before anything is stored, and each token works only once.
+const RECAPTCHA_VERIFY = "https://www.google.com/recaptcha/api/siteverify";
+
+async function recaptchaPasses(request, env, token) {
+  if (typeof token !== "string" || token === "" || token.length > 4096) return false;
+  const payload = new URLSearchParams({ secret: env.RECAPTCHA_SECRET_KEY, response: token });
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (ip) payload.set("remoteip", ip);
+  const res = await fetch(RECAPTCHA_VERIFY, { method: "POST", body: payload });
+  if (!res.ok) return false;
+  const result = await res.json().catch(() => null);
+  return result !== null && result.success === true;
+}
+
 // Availability is public, so it returns dates and times only, never names or contact details.
 async function availability(request, env, url) {
   if (request.method !== "GET") return bookJson({ error: "method_not_allowed" }, 405);
@@ -292,9 +308,14 @@ async function createBooking(request, env, ctx) {
   // reply as a real booking, nothing is stored, and this runs before validation so the bot learns no rules.
   if (String(body.website ?? "").trim() !== "") return bookJson({ ok: true }, 201);
 
-  // The check comes after the honeypot (a filled honeypot gets no check) and before validation and storage.
-  if (!env.TURNSTILE_SECRET_KEY) return bookJson({ error: "unavailable" }, 503);
-  if (!(await turnstilePasses(request, env, body.turnstileToken))) return bookJson({ error: "captcha" }, 403);
+  // The human check comes after the honeypot (a filled honeypot gets no check) and before validation and storage.
+  // Google reCAPTCHA (the "I'm not a robot" box) is used once its secret is set; until then, Cloudflare Turnstile.
+  if (env.RECAPTCHA_SECRET_KEY) {
+    if (!(await recaptchaPasses(request, env, body.captchaToken))) return bookJson({ error: "captcha" }, 403);
+  } else {
+    if (!env.TURNSTILE_SECRET_KEY) return bookJson({ error: "unavailable" }, 503);
+    if (!(await turnstilePasses(request, env, body.turnstileToken))) return bookJson({ error: "captcha" }, 403);
+  }
 
 
   const check = validate(body);
@@ -379,7 +400,7 @@ function validate(b) {
     country: v.country === null || !COUNTRY_CODES.includes(v.country),
     phone: national === null,
     company: v.company === null || chars(v.company) > 80,
-    service: !SERVICES.includes(v.service),
+    service: v.service !== "" && !SERVICES.includes(v.service),
     date: v.date === null || dayState(v.date) !== "open",
     time: !SLOTS.includes(v.time),
     notes: v.notes === null || chars(v.notes) > 600,
@@ -463,11 +484,11 @@ async function sendEmails(key, v, booking) {
   const notice = {
     to: [INBOX],
     reply_to: v.email, // replying in the inbox goes straight to the visitor
-    subject: `New consultation booking: ${v.service} ${when}`,
+    subject: `New consultation booking: ${v.name}, ${when}`,
     text: [
       `Reference: #${booking.id}`,
       `When: ${when}`,
-      `Service: ${v.service}`,
+      `Service: ${v.service || "-"}`,
       `Name: ${v.name}`,
       `Email: ${v.email}`,
       `Phone: ${v.phone || "-"}`,

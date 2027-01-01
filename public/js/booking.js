@@ -2,6 +2,8 @@
    RafaqTech: consultation booking (section #booking)
    GET  /api/availability?date=YYYY-MM-DD  -> {date, open, slots}
    POST /api/bookings                       -> 201 {ok, booking:{id,date,time}}
+   The form asks only for name, email and phone, then a human check: Google reCAPTCHA ("I'm not a robot")
+   when #bk-captcha has a data-recaptcha site key, otherwise Cloudflare Turnstile (data-turnstile).
    Same-origin calls only. Every message comes from window.RAFAQ_I18N (bk.* keys),
    read with the page language on <html lang>. main.js sets that attribute and
    changes it when the visitor switches language; this file follows the change.
@@ -31,9 +33,6 @@
     email: "bk.errEmail",
     country: "bk.errCountry",
     phone: "bk.errPhone",
-    company: "bk.errLong",
-    notes: "bk.errLong",
-    service: "bk.errService",
   };
   const FIELDS = Object.keys(FIELD_MSG);
 
@@ -50,14 +49,64 @@
   let timesMsg = { key: "bk.pickDay", err: false };
   let formMsg = { key: "", err: false, vars: null };
   let sending = false;
-  // The widget puts its token in a hidden field. A token works once, so the widget is reset after every attempt.
+  /* ---------- Human check ----------
+     reCAPTCHA when a site key is set, otherwise Turnstile. The script loads only when the form comes near
+     the screen, so it costs nothing for visitors who never scroll to it. A token works once, so the widget
+     is reset after every attempt. */
+  const capBox = $("bk-captcha");
+  const RC_KEY = capBox ? (capBox.dataset.recaptcha || "").trim() : "";
+  const TS_KEY = capBox ? (capBox.dataset.turnstile || "").trim() : "";
+  let rcId = null;
+  let capLoaded = false;
+  const darkTheme = () => document.documentElement.getAttribute("data-theme") === "dark";
+  function renderRecaptcha() {
+    if (!capBox || !window.grecaptcha || typeof window.grecaptcha.render !== "function") return;
+    const slot = document.createElement("div");
+    capBox.replaceChildren(slot);
+    rcId = window.grecaptcha.render(slot, {
+      sitekey: RC_KEY,
+      theme: darkTheme() ? "dark" : "light",
+      callback: () => { if (formMsg.key === "bk.errCaptcha2") setFormMsg(""); },
+    });
+  }
+  window.rafaqRecaptchaReady = renderRecaptcha;
+  function loadCaptcha() {
+    if (capLoaded || !capBox) return;
+    capLoaded = true;
+    const s = document.createElement("script");
+    s.async = true;
+    if (RC_KEY) {
+      s.src = "https://www.google.com/recaptcha/api.js?onload=rafaqRecaptchaReady&render=explicit&hl=" + lang();
+    } else if (TS_KEY) {
+      const w = document.createElement("div");
+      w.className = "cf-turnstile";
+      w.dataset.sitekey = TS_KEY;
+      w.dataset.theme = darkTheme() ? "dark" : "light";
+      capBox.replaceChildren(w);
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    } else return;
+    document.head.append(s);
+  }
   const captchaToken = () => {
+    if (RC_KEY) return rcId !== null && window.grecaptcha ? window.grecaptcha.getResponse(rcId) : "";
     const field = document.querySelector('#bk-form [name="cf-turnstile-response"]');
     return field ? field.value : "";
   };
   const resetCaptcha = () => {
+    if (RC_KEY) { if (rcId !== null && window.grecaptcha) window.grecaptcha.reset(rcId); return; }
     if (window.turnstile && typeof window.turnstile.reset === "function") window.turnstile.reset();
   };
+  // reCAPTCHA cannot change its theme once drawn, so it is drawn again, unless the box is already ticked
+  addEventListener("rafaq:theme", () => { if (RC_KEY && rcId !== null && !captchaToken()) renderRecaptcha(); });
+  if (capBox) {
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); loadCaptcha(); }
+      }, { rootMargin: "600px 0px" });
+      io.observe(form);
+    } else loadCaptcha();
+    form.addEventListener("focusin", loadCaptcha, { once: true });
+  }
   let winFirst = ""; // "YYYY-MM-DD": first open day shown in the calendar
   let winLast = ""; // "YYYY-MM-DD": last open day shown in the calendar
 
@@ -208,6 +257,21 @@
     });
   }
 
+  /* ---------- The chosen slot, shown above the form, and the step numbers ---------- */
+  const sumBox = $("bk-summary");
+  const sumText = $("bk-sum-text");
+  function renderSummary() {
+    if (!sumBox || !sumText) return;
+    let text = t("bk.sumEmpty");
+    if (selDay && selTime) text = fill(t("bk.sumFull"), { date: fmtDate(selDay, LONG_FMT), time: selTime });
+    else if (selDay) text = fill(t("bk.sumDay"), { date: fmtDate(selDay, LONG_FMT) });
+    sumText.textContent = text;
+    sumBox.classList.toggle("is-empty", !(selDay && selTime));
+    const mark = (id, on) => { const el = $(id); if (el) el.classList.toggle("is-done", on); };
+    mark("bk-step-day", !!selDay);
+    mark("bk-step-time", !!selTime);
+  }
+
   /* ---------- Times for the chosen day ---------- */
   function setTimesMsg(key, err) {
     timesMsg = { key: key || "", err: !!err };
@@ -223,6 +287,7 @@
     timesSeq += 1; // any reply still on its way is now out of date
     selTime = "";
     timeBox.replaceChildren();
+    renderSummary();
   }
 
   function makeTimeButton(value) {
@@ -269,6 +334,7 @@
     const vars = v ? { date: fmtDate(v.date, LONG_FMT), time: v.time } : {};
     statusEl.textContent = formMsg.key ? fill(t(formMsg.key), vars) : "";
     statusEl.classList.toggle("err", formMsg.err);
+    statusEl.classList.toggle("ok", formMsg.key === "bk.done");
   }
 
   function fieldError(name, key) {
@@ -316,9 +382,6 @@
       email: $("bk-email").value.trim(),
       country: $("bk-country").value,
       phone: $("bk-phone").value.trim(),
-      company: $("bk-company").value.trim(),
-      service: $("bk-service").value,
-      notes: $("bk-notes").value.trim(),
     };
     const problems = [];
     const nameLength = [...v.name].length; // counts characters, as the server does
@@ -326,7 +389,6 @@
     if (!EMAIL.test(v.email)) problems.push(["email", "bk.errEmail"]);
     if (!v.country) problems.push(["country", "bk.errCountry"]);
     if (nationalNumber(v.phone, v.country) === null) problems.push(["phone", "bk.errPhone"]);
-    if (!v.service) problems.push(["service", "bk.errService"]);
     if (problems.length > 0) {
       problems.forEach(([name, key]) => fieldError(name, key));
       setFormMsg("bk.checkFields", { err: true });
@@ -335,7 +397,9 @@
     }
 
     if (!captchaToken()) {
-      setFormMsg("bk.errCaptcha", { err: true });
+      loadCaptcha();
+      setFormMsg("bk.errCaptcha2", { err: true });
+      if (capBox) capBox.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
     }
     hideCelebration();
@@ -355,13 +419,11 @@
           email: v.email,
           country: v.country,
           phone: v.phone,
-          company: v.company,
-          service: v.service,
           date,
           time,
-          notes: v.notes,
           website: website.value, // honeypot: people never see it, so it stays empty
-          turnstileToken: captchaToken(),
+          captchaToken: RC_KEY ? captchaToken() : undefined,
+          turnstileToken: RC_KEY ? undefined : captchaToken(),
         }),
       });
       data = await res.json().catch(() => null);
@@ -378,7 +440,7 @@
       return;
     }
     if (res.status === 403 && data && data.error === "captcha") {
-      setFormMsg("bk.errCaptcha", { err: true });
+      setFormMsg("bk.errCaptcha2", { err: true });
       return;
     }
     switch (res.status) {
@@ -464,6 +526,7 @@
     selDay = b.dataset.day;
     renderDays();
     loadTimes(selDay);
+    renderSummary();
   });
 
   // Arrow keys move focus between open days; Tab still reaches each one. Left and right step to the
@@ -498,6 +561,12 @@
     timeBox.querySelectorAll("button").forEach((x) => {
       x.setAttribute("aria-pressed", String(x === b));
     });
+    renderSummary();
+    // On a phone the form is below the calendar: bring it into view once the slot is chosen
+    if (matchMedia("(max-width: 960px)").matches) {
+      const sum = $("bk-summary");
+      if (sum) sum.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
   });
 
   form.addEventListener("submit", (e) => {
@@ -508,6 +577,7 @@
   // Follow the site's language switch: the labels and messages are re-rendered in the new language
   new MutationObserver(() => {
     renderDays();
+    renderSummary();
     renderTimesMsg();
     renderFormMsg();
     renderFieldErrors();
@@ -515,4 +585,5 @@
 
   buildDays();
   renderTimesMsg();
+  renderSummary();
 })();

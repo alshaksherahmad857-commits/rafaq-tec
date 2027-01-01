@@ -12,20 +12,20 @@ window.RafaqFluid = function (canvas, opts) {
     light: false,          // light theme: ink tints a pale background
     simRes: 192,
     dyeRes: 1024,
-    dyeFade: 1.25,          // higher = shorter trail
-    velFade: 2.4,          // water settles quickly, so the plume stays compact
+    dyeFade: 3.2,          // higher = shorter trail: the ink fades within about a second
+    velFade: 3.4,          // water settles quickly, so the plume stays compact
     pressure: 0.8,
     pressureIters: 20,
-    curl: 12,              // swirl strength: the marbled curls
-    radius: 0.035,         // splat size (percent of screen)
-    force: 2600,
-    bright: 0.34,          // ink brightness (kept low so text stays readable)
-    glow: 0.7,             // strength of the soft glow around the ink
+    curl: 8,               // swirl strength: the marbled curls
+    radius: 0.014,         // splat size (percent of screen): a thin trail, not a cloud
+    force: 1800,
+    bright: 0.26,          // ink brightness (kept low so text stays readable)
+    glow: 0.18,            // soft glow around the ink in dark mode; light mode has none
     bg: [1 / 255, 7 / 255, 20 / 255],        // site background (#010714)
     pageBg: [1 / 255, 7 / 255, 20 / 255],    // same solid colour: the canvas covers the whole page
     palette: [[84, 239, 228], [9, 221, 236], [1, 108, 240], [1, 95, 179]],
     // Same brand family for light mode, shifted darker so mint and cyan still show on a pale page
-    lightPalette: [[0, 176, 158], [0, 186, 214], [1, 108, 240], [0, 150, 184]],
+    lightPalette: [[1, 108, 240], [1, 95, 179], [0, 150, 184], [1, 108, 240]],
   }, opts || {});
   if (o.lite) { o.simRes = 96; o.dyeRes = 512; o.pressureIters = 12; }
 
@@ -158,16 +158,16 @@ window.RafaqFluid = function (canvas, opts) {
         vec3 n = normalize(vec3(dx, dy, length(texelSize)));
         float shade = clamp(dot(n, vec3(0.0, 0.0, 1.0)) + 0.55, 0.55, 1.0);
         c *= shade;
-        // Soft glow around the plumes, like light inside the ink
-        c += texture2D(uBloom, vUv).rgb * glow;
+        // Soft glow around the plumes in dark mode only: on a light page a glow reads as neon
+        if (light < 0.5) c += texture2D(uBloom, vUv).rgb * glow;
         // Gentle tone curve: bright spots roll off instead of clipping
         c = c / (1.0 + c * 0.9);
         vec3 base = mix(pageBg, bg, smoothstep(0.0, 0.22, vUv.y));
         if (light > 0.5) {
           // On a light page ink darkens the water instead of glowing: tint towards the pure hue
           float d = max(c.r, max(c.g, c.b));
-          vec3 hue = c / max(d, 0.0001) * 0.8;   // keep the ink's own colour, just deeper so it reads on white
-          gl_FragColor = vec4(mix(base, hue, clamp(d * 2.4, 0.0, 0.7)), 1.0);
+          vec3 hue = c / max(d, 0.0001) * 0.85;  // keep the ink's own colour, as a soft wash on the page
+          gl_FragColor = vec4(mix(base, hue, clamp(d * 1.3, 0.0, 0.28)), 1.0);
         } else {
           gl_FragColor = vec4(base + c, 1.0);
         }
@@ -455,7 +455,7 @@ window.RafaqFluid = function (canvas, opts) {
     requestAnimationFrame(frame);
   }
 
-  if (o.light) o.bg = o.pageBg = [232 / 255, 240 / 255, 250 / 255];
+  if (o.light) o.bg = o.pageBg = [245 / 255, 248 / 255, 252 / 255];
   render();
 
   return {
@@ -479,7 +479,7 @@ window.RafaqFluid = function (canvas, opts) {
     setTheme(isLight) {
       if (lost) return;
       o.light = !!isLight;
-      o.bg = o.pageBg = isLight ? [232 / 255, 240 / 255, 250 / 255] : [1 / 255, 7 / 255, 20 / 255];
+      o.bg = o.pageBg = isLight ? [245 / 255, 248 / 255, 252 / 255] : [1 / 255, 7 / 255, 20 / 255];
       render();
     },
     setVisible(v) { visible = v; if (!v) running = false; },

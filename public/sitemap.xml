@@ -14,4 +14,60 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/"/>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://rafaqtech.com/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/services"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/about"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/about"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/work/elderlymed</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/work/elderlymed"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/work/elderlymed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/work/elderlymed"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/work/elderlymed</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/work/elderlymed"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/work/elderlymed"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/work/elderlymed"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/work/jude</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/work/jude"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/work/jude"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/work/jude"/>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://rafaqtech.com/ar/work/jude</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rafaqtech.com/work/jude"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://rafaqtech.com/ar/work/jude"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rafaqtech.com/work/jude"/>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

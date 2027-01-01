@@ -37,7 +37,7 @@
   if (finePointer && !reduce && !lite) root.classList.add("has-cursor");
   if (hasGSAP && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
-  $("#year").textContent = new Date().getFullYear();
+  if ($("#year")) $("#year").textContent = new Date().getFullYear();
 
   /* ---------------- Language ---------------- */
   const i18nNodes = $$("[data-i18n]");
@@ -60,6 +60,8 @@
   const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
   // Dictionary text, or "" when the key is missing, so a label is never replaced by a raw key
   const tx = (key) => (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || "";
+  // Each page has its own title and description keys: meta.title on the home page, meta.<page>.title elsewhere
+  const META = root.dataset.meta ? "meta." + root.dataset.meta : "meta";
 
   function applyLang(next, animate) {
     lang = next;
@@ -69,7 +71,7 @@
       const ar = I18N.ar[n.dataset.i18n];
       n.innerHTML = next === "ar" && ar ? ar : n.dataset.en;
     });
-    document.title = tx("meta.title") || document.title;
+    document.title = tx(META + ".title") || document.title;
     syncLabels();
     try { localStorage.setItem("rafaq-lang", next); } catch (e) {}
     if (animate && hasGSAP && !reduce) {
@@ -89,7 +91,7 @@
     const privacyHref = lang === "ar" ? "/privacy.html#arabic" : "/privacy.html";
     $$('a[href^="/privacy.html"]').forEach((a) => a.setAttribute("href", privacyHref));
     const setMeta = (sel, v) => { const el = document.querySelector(sel); if (el && v) el.setAttribute("content", v); };
-    const title = tx("meta.title"), desc = tx("meta.description");
+    const title = tx(META + ".title"), desc = tx(META + ".description");
     setMeta('meta[property="og:title"]', title);
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="description"]', desc);
@@ -120,16 +122,11 @@
     root.setAttribute("data-theme", next);
     if (save) { try { localStorage.setItem("rafaq-theme", next); } catch (e) {} }
     themeBtn.setAttribute("aria-label", themeLabel());
-    if (themeMeta) themeMeta.setAttribute("content", next === "light" ? "#e8f0fa" : "#010714");
+    if (themeMeta) themeMeta.setAttribute("content", next === "light" ? "#f5f8fc" : "#010714");
     window.dispatchEvent(new CustomEvent("rafaq:theme", { detail: next }));
   }
   themeBtn.addEventListener("click", () => applyTheme(theme() === "light" ? "dark" : "light", true));
-  // Follow the system setting until the visitor picks a theme themselves
-  onMedia(matchMedia("(prefers-color-scheme: light)"), (e) => {
-    let saved = null;
-    try { saved = localStorage.getItem("rafaq-theme"); } catch (err) {}
-    if (!saved) applyTheme(e.matches ? "light" : "dark", false);
-  });
+  // Light is the default; only the visitor's own choice changes it (the system setting does not)
   applyTheme(theme(), false);
 
   /* ---------------- Smooth scroll ---------------- */
@@ -152,9 +149,19 @@
     else target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   }
 
-  $$('a[href^="#"]').forEach((a) => {
+  // Links to a section of this same page ("#work", or "/#work" while on the home page) scroll smoothly
+  const samePageHash = (a) => {
+    const href = a.getAttribute("href") || "";
+    if (href.startsWith("#")) return href;
+    if (!href.includes("#")) return null;
+    const u = new URL(a.href, location.href);
+    const here = location.pathname.replace(/index\.html$/, "");
+    return u.origin === location.origin && u.pathname.replace(/index\.html$/, "") === here ? u.hash : null;
+  };
+  $$('a[href*="#"]').forEach((a) => {
+    const id = samePageHash(a);
+    if (!id) return;
     a.addEventListener("click", (e) => {
-      const id = a.getAttribute("href");
       e.preventDefault();
       if (id === "#contact") return;
       const target = id.length > 1 ? $(id) : null;
@@ -170,12 +177,13 @@
 
   /* ---------------- Nav & menu ---------------- */
   // The navbar stays in view and highlights the section you're reading
-  const navLinks = $$('.nav-links a[href^="#"], .mobile-menu a[href^="#"]:not(.mobile-cta)');
-  const spySections = [...new Set(navLinks.map((a) => a.getAttribute("href")))].map((id) => $(id)).filter(Boolean);
+  const navLinks = $$(".nav-links > a, .mobile-menu > a:not(.mobile-cta)").filter((a) => samePageHash(a));
+  navLinks.forEach((a) => { a.dataset.spy = samePageHash(a); });
+  const spySections = [...new Set(navLinks.map((a) => a.dataset.spy))].map((id) => $(id)).filter(Boolean);
   let ticking = false;
   function setActive(id) {
     navLinks.forEach((a) => {
-      const on = a.getAttribute("href") === id;
+      const on = a.dataset.spy === id;
       a.classList.toggle("is-active", on);
       if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
@@ -183,9 +191,8 @@
   function onScroll() {
     const line = innerHeight * 0.35;
     let current = null;
-    spySections.forEach((sec) => { if (sec.getBoundingClientRect().top <= line) current = "#" + sec.id; });
-    // At the very bottom, the last section is the one in view even if it's short
-    if (innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && spySections.length) current = "#" + spySections[spySections.length - 1].id;
+    // A link is active only while its section crosses the reading line, so it turns off again below it
+    spySections.forEach((sec) => { const r = sec.getBoundingClientRect(); if (r.top <= line && r.bottom > line) current = "#" + sec.id; });
     setActive(current);
     ticking = false;
   }
@@ -203,7 +210,7 @@
     burger.setAttribute("aria-expanded", String(open));
     mobileMenu.setAttribute("aria-hidden", String(!open));
     mobileMenu.inert = !open;
-    if (open) { const first = mobileMenu.querySelector("a"); if (first) first.focus(); }
+    if (open) { const first = mobileMenu.querySelector("summary, a"); if (first) first.focus(); }
     else if (hadFocus) burger.focus();
   }
   function closeMenu() { setMenu(false); }
@@ -226,6 +233,42 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && root.classList.contains("menu-open")) closeMenu();
+  });
+
+  /* ---------------- Services menu ----------------
+     Opens on hover (mouse), on click or tap, and from the keyboard (Enter, Space or Arrow Down on the
+     button; Escape closes and returns focus). It closes when focus or the pointer leaves it. */
+  $$(".nav-drop").forEach((drop) => {
+    const btn = drop.querySelector(".nav-drop-btn");
+    const panel = drop.querySelector(".nav-drop-panel");
+    if (!btn || !panel) return;
+    let hoverTimer;
+    const items = () => [...panel.querySelectorAll("a")];
+    const setOpen = (open) => {
+      drop.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); const f = items()[0]; if (f) f.focus(); }
+    });
+    panel.addEventListener("keydown", (e) => {
+      const list = items(), i = list.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); (list[i + 1] || list[0]).focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); (list[i - 1] || list[list.length - 1]).focus(); }
+      else if (e.key === "Home") { e.preventDefault(); list[0].focus(); }
+      else if (e.key === "End") { e.preventDefault(); list[list.length - 1].focus(); }
+    });
+    if (finePointer) {
+      drop.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { clearTimeout(hoverTimer); setOpen(true); } });
+      drop.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => setOpen(false), 180); } });
+    }
+    drop.addEventListener("focusout", (e) => { if (!drop.contains(e.relatedTarget)) setOpen(false); });
+    drop.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drop.classList.contains("is-open")) { setOpen(false); btn.focus(); }
+    });
+    document.addEventListener("pointerdown", (e) => { if (!drop.contains(e.target)) setOpen(false); });
+    panel.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
   });
 
   /* ---------------- Custom cursor ---------------- */
@@ -291,6 +334,7 @@
      over a few seconds. Nothing runs while nobody is moving. */
   function heroInk() {
     let canvas = $("#hero-canvas");
+    if (!canvas) return;
     const hero = $(".hero");
 
     // Preferred: a real fluid simulation on the GPU. Tried on a fresh canvas so a
@@ -314,19 +358,12 @@
         const pos = (e) => { const r = glCanvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
         // The canvas sits behind the whole page, so listen everywhere
         addEventListener("pointermove", (e) => { const [x, y] = pos(e); fluid.move(x, y); }, { passive: true });
-        addEventListener("pointerdown", (e) => { const [x, y] = pos(e); fluid.burst(x, y); fluid.move(x, y); }, { passive: true });
+        addEventListener("pointerdown", (e) => { const [x, y] = pos(e); fluid.move(x, y); }, { passive: true });
         document.documentElement.addEventListener("pointerleave", () => fluid.leave());
         document.addEventListener("visibilitychange", () => fluid.setVisible(!document.hidden));
         addEventListener("rafaq:theme", () => fluid.setTheme(isLight()));
         let rt;
         addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => fluid.resize(), 150); });
-        // A single drop of ink by the logo once the page has loaded, as a hint
-        setTimeout(() => {
-          const mark = $("#hero-visual"), r = glCanvas.getBoundingClientRect();
-          if (!mark || !r.width) return;
-          const m = mark.getBoundingClientRect();
-          fluid.burst(m.left + m.width / 2 - r.left, m.top + m.height / 2 - r.top);
-        }, 1600);
         return;
       }
       glCanvas.remove();
@@ -342,7 +379,7 @@
     let blend = "screen";
     const setThemeColors = () => {
       const light = root.getAttribute("data-theme") === "light";
-      BG = light ? [232, 240, 250] : [1, 7, 20];
+      BG = light ? [245, 248, 252] : [1, 7, 20];
       blend = light ? "source-over" : "screen";           // on a pale page ink darkens instead of glowing
     };
     setThemeColors();
@@ -401,11 +438,11 @@
         x: x + nx * side, y: y + ny * side,
         vx: vx * 0.1 + nx * side * 0.05 + (Math.random() - 0.5) * 1.2,
         vy: vy * 0.1 + ny * side * 0.05 + (Math.random() - 0.5) * 1.2,
-        r: (big ? 26 : 12) + Math.random() * (big ? 24 : 12),
-        grow: 2.4 + Math.random() * 2,
+        r: (big ? 12 : 6) + Math.random() * (big ? 10 : 5),
+        grow: 1.8 + Math.random() * 1.2,
         life: 0,
-        dur: 2.2 + Math.random() * 0.8,                          // seconds: a gentle lingering trail
-        a: 0.18 + Math.random() * 0.14,
+        dur: 0.9 + Math.random() * 0.4,                          // seconds: a short, light trail
+        a: (blend === "screen" ? 0.16 : 0.08) + Math.random() * 0.08,
         rot: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 1.2,
         s: sprites[ci][(Math.random() * 3) | 0],
@@ -418,7 +455,7 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalCompositeOperation = "source-over";
       ctx.globalAlpha = 1;
-      ctx.fillStyle = `rgba(${BG},${Math.min(0.12, 2.5 * dt)})`;
+      ctx.fillStyle = `rgba(${BG},${Math.min(0.2, 5 * dt)})`;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.setTransform(RES, 0, 0, RES, 0, 0);
@@ -470,17 +507,9 @@
       const dist = Math.hypot(dx, dy);
       if (dist < 2) return;
       // More ink for faster strokes, laid along the path so it stays continuous
-      const n = Math.min(lite ? 4 : 8, Math.ceil(dist / 10));
+      const n = Math.min(lite ? 3 : 5, Math.ceil(dist / 14));
       for (let i = 1; i <= n; i++) drop(prev.x + (dx * i) / n, prev.y + (dy * i) / n, dx / n, dy / n, false);
       prev.x = x; prev.y = y; prev.t = now;
-      wake();
-    }
-    function burst(x, y) {
-      const n = lite ? 8 : 14;
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2 + Math.random() * 0.4;
-        drop(x + Math.cos(a) * 8, y + Math.sin(a) * 8, Math.cos(a) * 18, Math.sin(a) * 18, i % 2 === 0);
-      }
       wake();
     }
 
@@ -490,23 +519,11 @@
     if (reduce) return; // reduced motion: keep the calm, dark background only, no pointer ink
 
     addEventListener("pointermove", move, { passive: true });
-    addEventListener("pointerdown", (e) => {
-      const r = canvas.getBoundingClientRect();
-      burst(e.clientX - r.left, e.clientY - r.top);
-      prev.has = false;
-    }, { passive: true });
+    addEventListener("pointerdown", () => { prev.has = false; }, { passive: true });
     document.documentElement.addEventListener("pointerleave", () => { prev.has = false; });
 
     document.addEventListener("visibilitychange", () => { visible = !document.hidden; });
 
-    // A single drop of ink by the logo once the page has loaded, as a hint
-    setTimeout(() => {
-      const mark = $("#hero-visual");
-      const r = canvas.getBoundingClientRect();
-      if (!mark || !r.width) return;
-      const m = mark.getBoundingClientRect();
-      burst(m.left + m.width / 2 - r.left, m.top + m.height / 2 - r.top);
-    }, 1600);
   }
   heroInk();
   // Reduced motion: also stop the hero's SMIL pulses
@@ -520,6 +537,7 @@
   function resetTyping() {
     const copy = $(".about-copy");
     clearTimeout(typingTimer);
+    if (!copy) return;
     const old = $(".typing-copy");
     if (old) old.remove();
     copy.classList.remove("typing-source");
@@ -545,7 +563,7 @@
       aboutObserver.disconnect();
     }
   }, { threshold: 0.2 });
-  aboutObserver.observe($(".about-terminal"));
+  if ($(".about-terminal")) aboutObserver.observe($(".about-terminal"));
 
   // The live site has a contact dialog; the booking preview has a #booking form instead.
   // Either way, RafaqOpenContact opens whatever this page has, and does nothing if it has neither.
@@ -568,7 +586,7 @@
     const booking = $("#booking");
     if (booking) {
       goTo(booking, "#booking");
-      const field = booking.querySelector("#bk-service") || booking.querySelector("select, input, textarea, button");
+      const field = booking.querySelector("#bk-days button[data-day]") || booking.querySelector("select, input, textarea, button");
       if (field) field.focus({ preventScroll: true });
     }
   }
@@ -690,18 +708,19 @@
 
   /* ---------------- Motion ---------------- */
   function heroIntro() {
+    if (!$(".hero-title")) return;
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
     tl.from(".hero-title .line > span", { yPercent: 115, rotate: 3, duration: 1.4, stagger: 0.12 })
       .to(".intro-fade", { opacity: 1, duration: 1.2, stagger: 0.12 }, 0.35)
       .from(".intro-fade", { y: 26, duration: 1.2, stagger: 0.12 }, 0.35)
-      .from(".hero-visual", { scale: 0.7, opacity: 0, duration: 1.8 }, 0)
-      .from(".nav", { opacity: 0, duration: 1 }, 0.2);
+      .from(".hero-visual", { y: 40, opacity: 0, duration: 1.6 }, 0.15);
   }
 
   function scrollMotion() {
     // Hero parallax out
-    gsap.to(".hero-copy", { yPercent: -18, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    gsap.to(".hero-visual", { yPercent: 25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    if ($(".hero-visual") && $(".hero")) {
+      gsap.to(".hero-visual", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    }
 
     // Generic reveals
     ScrollTrigger.batch(".reveal", {
@@ -729,12 +748,13 @@
 
 
     // Footer giant wordmark rises
-    gsap.from(".footer-giant span", { yPercent: 50, opacity: 0, ease: "none", scrollTrigger: { trigger: ".footer", start: "top bottom", end: "bottom bottom", scrub: true } });
+    if ($(".footer-giant span")) gsap.from(".footer-giant span", { yPercent: 50, opacity: 0, ease: "none", scrollTrigger: { trigger: ".footer", start: "top bottom", end: "bottom bottom", scrub: true } });
   }
 
   /* ---------------- Preloader ---------------- */
   function preloader(done) {
     const pre = $("#preloader");
+    if (!pre) { done(); return; }
     if (!hasGSAP || reduce) { pre.remove(); done(); return; }
     body.classList.add("loading");
     if (lenis) lenis.stop();
