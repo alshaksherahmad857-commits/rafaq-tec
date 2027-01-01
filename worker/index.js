@@ -26,6 +26,10 @@ export default {
     if (url.hostname === "www.rafaqtech.com") {
       return Response.redirect(`https://rafaqtech.com${url.pathname}${url.search}`, 301);
     }
+    // Tells the booking form which human check the server can verify, so the page and the server always agree
+    if (url.pathname === "/api/booking-config") {
+      return bookJson({ recaptcha: Boolean(env.RECAPTCHA_SECRET_KEY), turnstile: Boolean(env.TURNSTILE_SECRET_KEY) });
+    }
     if (url.pathname === "/api/availability" || url.pathname === "/api/bookings") {
       try {
         if (url.pathname === "/api/availability") return await availability(request, env, url);
@@ -309,8 +313,10 @@ async function createBooking(request, env, ctx) {
   if (String(body.website ?? "").trim() !== "") return bookJson({ ok: true }, 201);
 
   // The human check comes after the honeypot (a filled honeypot gets no check) and before validation and storage.
-  // Google reCAPTCHA (the "I'm not a robot" box) is used once its secret is set; until then, Cloudflare Turnstile.
-  if (env.RECAPTCHA_SECRET_KEY) {
+  // The page sends a Google reCAPTCHA token ("I'm not a robot") or a Cloudflare Turnstile token, depending on
+  // /api/booking-config. Either is verified with its own secret; a check whose secret is not set is never accepted.
+  const useRecaptcha = env.RECAPTCHA_SECRET_KEY && (body.captchaToken || !env.TURNSTILE_SECRET_KEY);
+  if (useRecaptcha) {
     if (!(await recaptchaPasses(request, env, body.captchaToken))) return bookJson({ error: "captcha" }, 403);
   } else {
     if (!env.TURNSTILE_SECRET_KEY) return bookJson({ error: "unavailable" }, 503);

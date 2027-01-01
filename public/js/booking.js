@@ -54,7 +54,8 @@
      the screen, so it costs nothing for visitors who never scroll to it. A token works once, so the widget
      is reset after every attempt. */
   const capBox = $("bk-captcha");
-  const RC_KEY = capBox ? (capBox.dataset.recaptcha || "").trim() : "";
+  // The reCAPTCHA site key is used only once the server says it can verify reCAPTCHA (its secret is set)
+  let RC_KEY = capBox ? (capBox.dataset.recaptcha || "").trim() : "";
   const TS_KEY = capBox ? (capBox.dataset.turnstile || "").trim() : "";
   let rcId = null;
   let capLoaded = false;
@@ -70,9 +71,15 @@
     });
   }
   window.rafaqRecaptchaReady = renderRecaptcha;
-  function loadCaptcha() {
+  async function loadCaptcha() {
     if (capLoaded || !capBox) return;
     capLoaded = true;
+    if (RC_KEY) {
+      try {
+        const cfg = await (await fetch("/api/booking-config", { headers: { Accept: "application/json" } })).json();
+        if (!cfg.recaptcha) RC_KEY = "";
+      } catch { RC_KEY = ""; }
+    }
     const s = document.createElement("script");
     s.async = true;
     if (RC_KEY) {
