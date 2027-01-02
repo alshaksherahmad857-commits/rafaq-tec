@@ -718,7 +718,7 @@
 
   function scrollMotion() {
     // Hero parallax out
-    if ($(".hero-visual") && $(".hero")) {
+    if ($(".hero-visual") && $(".hero") && !$(".hero-3d")) {
       gsap.to(".hero-visual", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     }
 
@@ -813,6 +813,48 @@
         if (lenis) lenis.start();
       });
   }
+
+  /* ---------------- Contact dock (right edge, every page) ---------------- */
+  (function contactDock() {
+    if ($(".dock")) return;
+    const ar = root.lang === "ar";
+    const t = ar
+      ? { nav: "تواصل معنا", wa: "واتساب", call: "اتصل بنا", mail: "راسلنا", open: "اعرض واتساب والاتصال والإيميل", close: "إغلاق" }
+      : { nav: "Contact us", wa: "WhatsApp", call: "Call us", mail: "Email us", open: "Show WhatsApp, call and email", close: "Close" };
+    const ico = {
+      wa: '<path d="M12.04 2a9.93 9.93 0 0 0-8.52 15.04L2 22l5.1-1.48A9.95 9.95 0 1 0 12.04 2zm5.8 14.12c-.25.7-1.43 1.33-1.98 1.38-.53.06-1.03.25-3.47-.72-2.92-1.15-4.77-4.15-4.92-4.34-.14-.19-1.17-1.56-1.17-2.97 0-1.42.74-2.12 1.01-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.25.58.83 2 .9 2.15.08.14.12.31.03.5-.1.19-.14.31-.29.48l-.43.5c-.14.15-.29.31-.13.6.17.29.74 1.21 1.58 1.96 1.09.97 2 1.27 2.29 1.41.29.15.45.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.69-.17 1.39z"/>',
+      call: '<path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>',
+      mail: '<path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-.4 4.25-7.07 4.42a1 1 0 0 1-1.06 0L4.4 8.25a.85.85 0 1 1 .9-1.44L12 11l6.7-4.19a.85.85 0 1 1 .9 1.44z"/>',
+      chat: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.43-1.3.07-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/>',
+      x: '<path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/>',
+    };
+    const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
+    const row = (cls, href, k, label, detail, ext) =>
+      `<a class="dock-a ${cls}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""} aria-label="${label}${ar ? "، " : ", "}${detail}"><span class="dock-t" aria-hidden="true"><b>${label}</b><small dir="ltr">${detail}</small></span><span class="dock-i">${svg(k)}</span></a>`;
+    const nav = document.createElement("nav");
+    nav.className = "dock";
+    nav.setAttribute("aria-label", t.nav);
+    nav.innerHTML =
+      `<div class="dock-rows" id="dock-rows">` +
+      row("dock-wa", "https://wa.me/962796217414?s=p", "wa", t.wa, "+962 79 621 7414", true) +
+      row("dock-call", "tel:+962796217414", "call", t.call, "+962 79 621 7414") +
+      row("dock-mail", "mailto:rafaqtec@gmail.com", "mail", t.mail, "rafaqtec@gmail.com") +
+      `</div><button class="dock-toggle" type="button" aria-expanded="false" aria-controls="dock-rows" aria-label="${t.open}"><span class="dock-on">${svg("chat")}</span><span class="dock-off">${svg("x")}</span></button>`;
+    body.appendChild(nav);
+    const btn = nav.querySelector(".dock-toggle");
+    const set = (open) => {
+      nav.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? t.close : t.open);
+    };
+    btn.addEventListener("click", () => set(!nav.classList.contains("is-open")));
+    document.addEventListener("click", (e) => { if (nav.classList.contains("is-open") && !nav.contains(e.target)) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { set(false); btn.focus(); } });
+  })();
+
+  // If the 3D hero cannot start (old browser, blocked script), show the still picture instead
+  const h3 = $(".hero-3d");
+  if (h3) setTimeout(() => { if (!h3.classList.contains("is-ready")) h3.classList.add("is-static"); }, 9000);
 
   /* ---------------- Boot ---------------- */
   if (lang !== "en") applyLang(lang, false);
