@@ -572,7 +572,7 @@
     closeMenu();
     if (contactDialog) {
       // Browsers before Safari 15.4 have no showModal: send the visitor to email instead
-      if (typeof contactDialog.showModal !== "function") { window.location.href = "mailto:rafaqtec@gmail.com"; return; }
+      if (typeof contactDialog.showModal !== "function") { window.location.href = "mailto:info@rafaqtech.com"; return; }
       if (contactDialog.open) return;
       contactDialog.showModal();
       // A modal sits on its own top layer, so the custom cursor has to move inside it to stay visible
@@ -838,7 +838,7 @@
       `<div class="dock-rows" id="dock-rows">` +
       row("dock-wa", "https://wa.me/962796217414?s=p", "wa", t.wa, "+962 79 621 7414", true) +
       row("dock-call", "tel:+962796217414", "call", t.call, "+962 79 621 7414") +
-      row("dock-mail", "mailto:rafaqtec@gmail.com", "mail", t.mail, "rafaqtec@gmail.com") +
+      row("dock-mail", "mailto:info@rafaqtech.com", "mail", t.mail, "info@rafaqtech.com") +
       `</div><button class="dock-toggle" type="button" aria-expanded="false" aria-controls="dock-rows" aria-label="${t.open}"><span class="dock-on">${svg("chat")}</span><span class="dock-off">${svg("x")}</span></button>`;
     body.appendChild(nav);
     const btn = nav.querySelector(".dock-toggle");

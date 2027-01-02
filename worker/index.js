@@ -9,7 +9,8 @@
 
 const LIMITS = { name: 60, company: 80, text: 600, minText: 10, perDay: 3, list: 60 };
 const CONTACT = {
-  inbox: "rafaqtec@gmail.com",
+  inbox: "rafaqtec@gmail.com", // where form and booking messages are delivered
+  publicEmail: "info@rafaqtech.com", // the address customers see
   site: "https://rafaqtech.com",
   fromAddress: "noreply@rafaqtech.com",
   perDay: 10,
@@ -484,7 +485,7 @@ async function sendEmails(key, v, booking) {
       `تم تأكيد حجز استشارتك مع RafaqTech بتاريخ ${when} (بتوقيت الشركة).`,
       `رقم الحجز: #${booking.id}`,
       "",
-      `To change it, reply to this email or write to ${INBOX}.`,
+      `To change it, reply to this email or write to ${CONTACT.publicEmail}.`,
     ].join("\n"),
   };
   const notice = {

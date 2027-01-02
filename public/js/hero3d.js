@@ -66,19 +66,17 @@ async function boot() {
     load(`/assets/hero/phone-${lang}${m === "light" ? "-light" : ""}.webp`),
   ]));
   const startMode = mode();
-  const [logoImg, [siteTex, appTex]] = await Promise.all([loadImg("/assets/logo-mark-600.webp"), shotsFor(startMode)]);
+  const [logoImg, maskImg, [siteTex, appTex]] = await Promise.all([loadImg("/assets/logo-mark-600.webp"), loadImg("/assets/logo-mask.png"), shotsFor(startMode)]);
 
   // The logo as a white shape, used to cut the lid logo out of polished metal
   const logoMask = (() => {
     const c = document.createElement("canvas");
     c.width = 512; c.height = 512;
     const g = c.getContext("2d");
-    const s = 440 / Math.max(logoImg.width, logoImg.height);
-    const w = logoImg.width * s, h = logoImg.height * s;
-    g.drawImage(logoImg, (512 - w) / 2, (512 - h) / 2, w, h);
-    g.globalCompositeOperation = "source-in";
-    g.fillStyle = "#fff";
-    g.fillRect(0, 0, 512, 512);
+    // A clean white silhouette of the R, with no faint edges from the original picture
+    const s = 440 / Math.max(maskImg.width, maskImg.height);
+    const w = maskImg.width * s, h = maskImg.height * s;
+    g.drawImage(maskImg, (512 - w) / 2, (512 - h) / 2, w, h);
     const t = new THREE.CanvasTexture(c);
     t.anisotropy = 8;
     return t;
