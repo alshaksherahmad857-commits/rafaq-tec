@@ -84,7 +84,7 @@ S = [
               ("spark", "Design system", "نظام تصميم"), ("eye", "Clickable prototype", "نموذج قابل للتجربة")],
          steps=[("users", "Understand your users", "نفهم مستخدميك"), ("map", "Sketch the flow", "نرسم المسار"),
                 ("pen", "Design the screens", "نصمم الشاشات"), ("check", "Test with people", "نختبر مع الناس")],
-         proof=["elderlymed", "jude"], vis="uiux"),
+         proof=["elderlymed", "jude", "oil"], vis="uiux"),
     dict(id="ai", ic="spark", tk="sv.ai.t", en="AI and machine learning", ar="الذكاء الاصطناعي وتعلم الآلة",
          tag=("AI built on your own data, by our own engineers.", "ذكاء اصطناعي مبني على بياناتك، يطوّره مهندسونا."),
          get=[("chat", "Chatbots on your data", "شات بوت على بياناتك"), ("target", "Predictions", "تنبؤات"),
@@ -124,18 +124,27 @@ PROJ = {
                  laptop="/assets/cases/screen-jude-desktop.webp", lw=960, lh=1695,
                  phone="/assets/cases/screen-jude-phone.webp", pw=420, ph=1830, sb="#f5e5ea",
                  key="cs.jude.card", en="A modest fashion store where customers in Jordan and the Gulf order in minutes and pay on delivery."),
+    # Design only (Figma, desktop screens, no phone version), so it shows a laptop alone and a label
+    "oil": dict(name="Oil Discovery", href="/work/oil-discovery", bg="#294653",
+                laptop="/assets/cases/screen-oil-desktop.webp?v=2", lw=1280, lh=1925, phone=None, figma=True,
+                key="cs.oil.card", en="A UI/UX design we made in Figma for an Arabic oil atlas. Design only, with no coding."),
 }
+FIG = ('<svg class="fig-i" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>'
+       '<path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>'
+       '<path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>')
+FIG_BADGE = f'<span class="fig-badge">{FIG}<span data-i18n="tag.figma">UI/UX design only, in Figma</span></span>'
 
 
 def devices(p, lazy=True):
     """A MacBook and an iPhone showing a project; the screens scroll on their own."""
     ld = ' loading="lazy"' if lazy else ""
-    return (f'<div class="hv"><div class="hv-stage">'
+    solo = not p.get("phone")
+    phone = "" if solo else (f'<div class="hv-phone"><div class="hv-phone-screen" style="--sb:{p["sb"]}"><span class="hv-notch"></span>'
+                             f'<img class="hv-shot is-on" src="{p["phone"]}" width="{p["pw"]}" height="{p["ph"]}" alt=""{ld} decoding="async"></div></div>')
+    return (f'<div class="hv{" hv-solo" if solo else ""}"><div class="hv-stage">'
             f'<div class="hv-laptop"><div class="hv-lid"><span class="hv-cam"></span><div class="hv-screen">'
             f'<img class="hv-shot is-on" src="{p["laptop"]}" width="{p["lw"]}" height="{p["lh"]}" alt=""{ld} decoding="async"></div></div><div class="hv-base"></div></div>'
-            f'<div class="hv-phone"><div class="hv-phone-screen" style="--sb:{p["sb"]}"><span class="hv-notch"></span>'
-            f'<img class="hv-shot is-on" src="{p["phone"]}" width="{p["pw"]}" height="{p["ph"]}" alt=""{ld} decoding="async"></div></div>'
-            f'</div></div>')
+            f'{phone}</div></div>')
 
 
 # ---------------------------------------------------------------- the illustrations, one per service
@@ -269,12 +278,12 @@ def service_page(s):
     if s["proof"]:
         cards = "".join(
             f'<a class="svp-proof reveal" href="{PROJ[p]["href"]}"><div class="proj-stage" style="--pbg:{PROJ[p]["bg"]}">{devices(PROJ[p])}</div>'
-            f'<span class="svp-proof-t"><b>{PROJ[p]["name"]}</b><span class="case-link"><span data-i18n="cs.read">See the project</span>{ARROW}</span></span></a>'
+            f'<span class="svp-proof-t"><b>{PROJ[p]["name"]}{FIG_BADGE if PROJ[p].get("figma") else ""}</b><span class="case-link"><span data-i18n="cs.read">See the project</span>{ARROW}</span></span></a>'
             for p in s["proof"])
         parts.append(f'''    <section class="section tight">
       <div class="container">
-        <h2 class="section-title center reveal">{t("svp.proof.t", "Built by us", "من أعمالنا")}</h2>
-        <div class="svp-proofs">{cards}</div>
+        <h2 class="section-title center reveal">{t("svp.proof.d", "Designed by us", "من تصميمنا") if s["id"] == "uiux" else t("svp.proof.t", "Built by us", "من أعمالنا")}</h2>
+        <div class="svp-proofs{" n3" if len(s["proof"]) == 3 else ""}">{cards}</div>
       </div>
     </section>
 ''')

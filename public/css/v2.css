@@ -853,3 +853,17 @@ html[lang="ar"] .hero-3d.is-static { background-image: url("/assets/hero/devices
 .fig-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 1px solid var(--card-line); background: var(--card, #fff); font-size: 13px; font-weight: 700; color: var(--ink, inherit); }
 .fig-badge .fig-i { width: 11px; height: 16px; flex: none; }
 .page-hero .fig-badge { margin-bottom: 14px; }
+
+/* ---------- No glowing balls anywhere: flat colour behind sections, cards and pictures ---------- */
+.hero::before, .svp-hero::before, .proj-stage::before, .cta-band::before { display: none !important; content: none; }
+.vx-glow { display: none !important; }
+.cta-band { background: #0a4fb5; }
+.rb-panel, :root[data-theme="light"] .rb-panel { box-shadow: 0 30px 70px -24px rgba(1, 25, 64, .45) !important; }
+
+/* Three projects side by side on the UI/UX service page */
+.svp-proofs.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .svp-proofs.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .svp-proofs.n3 { grid-template-columns: 1fr; } }
+.svp-proof-t b { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.svp-proof-t .fig-badge { font-size: 12px; padding: 4px 10px 4px 8px; }
+.svp-proofs.n3 .svp-proof-t { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 18px; }

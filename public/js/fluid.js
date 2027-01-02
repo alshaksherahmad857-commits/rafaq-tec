@@ -20,7 +20,7 @@ window.RafaqFluid = function (canvas, opts) {
     radius: 0.014,         // splat size (percent of screen): a thin trail, not a cloud
     force: 1800,
     bright: 0.26,          // ink brightness (kept low so text stays readable)
-    glow: 0.18,            // soft glow around the ink in dark mode; light mode has none
+    glow: 0,               // no glow around the ink (it read as glowing balls)
     bg: [1 / 255, 7 / 255, 20 / 255],        // site background (#010714)
     pageBg: [1 / 255, 7 / 255, 20 / 255],    // same solid colour: the canvas covers the whole page
     palette: [[84, 239, 228], [9, 221, 236], [1, 108, 240], [1, 95, 179]],

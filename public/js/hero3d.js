@@ -62,8 +62,8 @@ async function boot() {
   const mode = () => (root.getAttribute("data-theme") === "light" ? "light" : "dark");
   const shots = {};
   const shotsFor = (m) => (shots[m] = shots[m] || Promise.all([
-    load(`/assets/hero/laptop-${lang}${m === "light" ? "-light" : ""}.webp`),
-    load(`/assets/hero/phone-${lang}${m === "light" ? "-light" : ""}.webp`),
+    load(`/assets/hero/laptop-${lang}${m === "light" ? "-light" : ""}.webp?v=2`),
+    load(`/assets/hero/phone-${lang}${m === "light" ? "-light" : ""}.webp?v=2`),
   ]));
   const startMode = mode();
   const [logoImg, maskImg, [siteTex, appTex]] = await Promise.all([loadImg("/assets/logo-mark-600.webp"), loadImg("/assets/logo-mask.png"), shotsFor(startMode)]);
