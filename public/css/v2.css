@@ -841,3 +841,10 @@ html[lang="ar"] .hero-3d.is-static { background-image: url("/assets/hero/devices
 
 /* No coloured glow behind the 3D devices */
 .hero.has-3d::before { display: none; }
+
+/* A project with desktop screens only: the laptop on its own, centred */
+.hv.hv-solo { aspect-ratio: 16 / 10.6; }
+.hv.hv-solo .hv-laptop { right: 8%; left: auto; top: 4%; width: 84%; }
+.cs-gallery.is-laptops { grid-template-columns: 1fr 1fr; align-items: start; }
+.cs-gallery.is-laptops .cs-wide { grid-column: 1 / -1; max-width: 860px; width: 100%; margin-inline: auto !important; }
+@media (max-width: 760px) { .cs-gallery.is-laptops { grid-template-columns: 1fr; } }
