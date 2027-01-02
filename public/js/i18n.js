@@ -740,4 +740,52 @@ Object.assign(window.RAFAQ_I18N.en, {
  "meta.oil.title": "Oil Discovery project | Rafaq Technology For Website Design Co",
  "meta.oil.description": "How Rafaq Technology For Website Design Co designed Oil Discovery, an Arabic website that explains the world's crude oil fields, wells and producing countries."
 });
+Object.assign(window.RAFAQ_I18N.ar, {
+ "tag.figma": "تصميم UI/UX فقط على Figma",
+ "cs.oil.card": "تصميم UI/UX صممناه على Figma لأطلس عربي عن النفط. تصميم فقط، بدون برمجة.",
+ "pj.o1": "14 شاشة مصممة على Figma",
+ "pj.o2": "عربي من اليمين لليسار",
+ "pj.o3": "تصميم فقط، بدون برمجة",
+ "cs.oil.lead": "Oil Discovery تصميم UI/UX صممناه على Figma لموقع عربي عن النفط الخام: أكبر حقوله وآباره، والدول المنتجة له، والأرقام التي وراءها. قمنا بالتصميم فقط، ولم تتم برمجة الموقع.",
+ "cs.oil.scope": "تصميم UI/UX على Figma (بدون برمجة)",
+ "cs.oil.pt1.t": "شاشة خريطة العالم",
+ "cs.oil.pt1.d": "مصممة ليختار القارئ حقلًا على الخريطة وينتقل إلى صفحته.",
+ "cs.oil.pt2.t": "شاشة الدول المنتجة",
+ "cs.oil.pt2.d": "ترتيب سبع دول حسب إنتاجها اليومي في 2023، مع احتياطيها.",
+ "cs.oil.pt3.t": "شاشات الدول والحقول",
+ "cs.oil.pt3.d": "ملفات لدول مثل السعودية والنرويج، وشاشات لكل حقل وبئر.",
+ "cs.oil.pt4.t": "شاشة النفط في الأردن",
+ "cs.oil.pt4.d": "شاشة عن حقل حمزة في حوض الأزرق.",
+ "cs.oil.pt5.t": "دليل الآبار والحقول",
+ "cs.oil.pt5.d": "قائمة بالحقول والآبار مع نوعها ودولتها وحوضها.",
+ "cs.oil.pt6.t": "مصدر على كل شاشة",
+ "cs.oil.pt6.d": "كل رقم في التصميم يذكر مصدره، مثل أوبك أو إدارة معلومات الطاقة الأمريكية.",
+ "cs.oil.rs1": "التصميم مكتمل على Figma: 14 شاشة عربية لأجهزة الكمبيوتر تأخذ القارئ من الصفحة الرئيسية إلى بئر واحدة. قمنا بتصميم UI/UX فقط، ولم يتم بناء الموقع نفسه.",
+ "meta.oil.title": "تصميم Oil Discovery على Figma | شركة رفق التقنية لتصميم المواقع الالكترونية",
+ "meta.oil.description": "Oil Discovery تصميم UI/UX صممته شركة رفق التقنية على Figma لموقع عربي عن النفط الخام. تصميم فقط، بدون برمجة."
+});
+Object.assign(window.RAFAQ_I18N.en, {
+ "tag.figma": "UI/UX design only, in Figma",
+ "cs.oil.card": "A UI/UX design we made in Figma for an Arabic oil atlas. Design only, with no coding.",
+ "pj.o1": "14 screens designed in Figma",
+ "pj.o2": "Arabic, right to left",
+ "pj.o3": "Design only, not coded",
+ "cs.oil.lead": "Oil Discovery is a UI/UX design we made in Figma for an Arabic website about crude oil: its biggest fields and wells, the countries that produce it and the numbers behind them. We did the design only. The website has not been coded.",
+ "cs.oil.scope": "UI/UX design in Figma (no coding)",
+ "cs.oil.pt1.t": "World map screen",
+ "cs.oil.pt1.d": "Designed so a reader picks a field on the map and opens its page.",
+ "cs.oil.pt2.t": "Producing countries screen",
+ "cs.oil.pt2.d": "A ranking of seven countries by daily production in 2023, with their reserves.",
+ "cs.oil.pt3.t": "Country and field screens",
+ "cs.oil.pt3.d": "Profiles for countries such as Saudi Arabia and Norway, and screens for single fields and wells.",
+ "cs.oil.pt4.t": "Oil in Jordan screen",
+ "cs.oil.pt4.d": "A screen on the Hamzah field in the Azraq basin.",
+ "cs.oil.pt5.t": "Wells and fields directory",
+ "cs.oil.pt5.d": "A list of fields and wells with their type, country and basin.",
+ "cs.oil.pt6.t": "Sources on every screen",
+ "cs.oil.pt6.d": "Each figure in the design names its source, such as OPEC or the EIA.",
+ "cs.oil.rs1": "The design is complete in Figma: 14 Arabic desktop screens that take a reader from the home page to a single well. We did the UI/UX design only. The website itself has not been built.",
+ "meta.oil.title": "Oil Discovery UI/UX design in Figma | Rafaq Technology For Website Design Co",
+ "meta.oil.description": "Oil Discovery is a UI/UX design that Rafaq Technology For Website Design Co made in Figma for an Arabic website about crude oil. Design only, with no coding."
+});
 /* oil discovery: end */
