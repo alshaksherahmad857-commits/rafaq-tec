@@ -163,7 +163,8 @@ window.RafaqFluid = function (canvas, opts) {
         // Gentle tone curve: bright spots roll off instead of clipping
         c = c / (1.0 + c * 0.9);
         vec3 base = mix(pageBg, bg, smoothstep(0.0, 0.22, vUv.y));
-        if (light > 0.5) {
+        // Both themes use the same pigment look and colours, so the ink reads the same on a dark page
+        if (true) {
           // On a light page the ink is real pigment in water: full colour at the core, soft at the edges,
           // with the same marbled shading as dark mode, and no glow.
           float d = max(c.r, max(c.g, c.b));
@@ -409,7 +410,7 @@ window.RafaqFluid = function (canvas, opts) {
   function nextColor(stepSize = 0.07) {
     hue = (hue + stepSize) % o.palette.length;
     const i = Math.floor(hue), f = hue - i;
-    const pal = o.light ? o.lightPalette : o.palette;
+    const pal = o.lightPalette; // the same ink colours in light and dark mode
     const a = pal[i], b = pal[(i + 1) % pal.length];
     const k = o.bright / 255;
     return [0, 1, 2].map((j) => (a[j] + (b[j] - a[j]) * f) * k);

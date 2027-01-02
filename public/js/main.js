@@ -380,7 +380,7 @@
     const setThemeColors = () => {
       const light = root.getAttribute("data-theme") === "light";
       BG = light ? [245, 248, 252] : [1, 7, 20];
-      blend = light ? "source-over" : "screen";           // on a pale page ink darkens instead of glowing
+      blend = "source-over";                              // same ink look in both themes           // on a pale page ink darkens instead of glowing
     };
     setThemeColors();
     addEventListener("rafaq:theme", () => { setThemeColors(); paintBg(); });
