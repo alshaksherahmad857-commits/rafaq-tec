@@ -389,7 +389,8 @@ main > .section::before, main > .section::after { display: none; }
 .nd-col a { padding: 10px 12px; }
 /* Email: the real Gmail logo on white, like the other brand marks */
 .social-mail, :root[data-theme="light"] .social-mail { background: #fff; box-shadow: 0 0 0 1px rgba(1, 25, 64, .08); }
-.social-mail svg { width: 56%; height: 56%; fill: initial; stroke: none; }
+a.social.social-mail { display: grid; place-items: center; }
+.social-mail svg { width: 56%; height: 56%; margin: auto; fill: initial; stroke: none; }
 .social-mail:hover { box-shadow: 0 10px 24px -8px rgba(234, 67, 53, .55); }
 /* The small dashed labels above headings are gone */
 .eyebrow { display: none !important; }
