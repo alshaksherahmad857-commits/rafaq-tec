@@ -807,19 +807,20 @@ html[lang="ar"] .vx-type { direction: rtl; }
 .dock { position: fixed; inset-inline-end: 0; top: 50%; transform: translateY(-50%); z-index: 120; display: flex; flex-direction: column; align-items: flex-end; transition: opacity .3s ease, visibility .3s; }
 .dock-rows { display: flex; flex-direction: column; align-items: flex-end; border-start-start-radius: 16px; border-end-start-radius: 16px; background: var(--card, #fff); border: 1px solid var(--card-line, rgba(1, 25, 64, .1)); border-inline-end: 0; box-shadow: 0 18px 40px -18px rgba(1, 25, 64, .35); overflow: hidden; }
 :root:not([data-theme="light"]) .dock-rows { background: #0a1730; border-color: rgba(255, 255, 255, .1); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7); }
-.dock-a { position: relative; display: flex; align-items: center; justify-content: flex-end; min-height: 48px; color: var(--text, #011940); text-decoration: none; transition: background .25s ease; }
+.dock-a { position: relative; align-self: stretch; display: flex; align-items: center; justify-content: flex-start; min-height: 48px; color: var(--text, #011940); text-decoration: none; transition: background .25s ease; }
 .dock-a + .dock-a { border-top: 1px solid var(--card-line, rgba(1, 25, 64, .08)); }
 :root:not([data-theme="light"]) .dock-a + .dock-a { border-top-color: rgba(255, 255, 255, .08); }
-.dock-i { width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
+.dock-i { order: -1; width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
 .dock-i svg { width: 21px; height: 21px; fill: currentColor; }
 .dock-wa .dock-i { color: #1fae53; }
 .dock-call .dock-i, .dock-mail .dock-i { color: var(--brand, #016cf0); }
 :root:not([data-theme="light"]) .dock-call .dock-i, :root:not([data-theme="light"]) .dock-mail .dock-i { color: #4d9dff; }
-.dock-t { display: flex; flex-direction: column; align-items: flex-end; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .4s cubic-bezier(.2, .8, .2, 1), opacity .25s ease, padding .4s ease; line-height: 1.25; }
+.dock-t { display: flex; flex-direction: column; align-items: flex-start; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .4s cubic-bezier(.2, .8, .2, 1), opacity .25s ease, padding .4s ease; line-height: 1.25; }
 .dock-t b { font-size: 14px; font-weight: 700; }
 .dock-t small { font-size: 12.5px; color: var(--muted, #5b6b82); font-variant-numeric: tabular-nums; }
 .dock-a:hover, .dock-a:focus-visible { background: rgba(1, 108, 240, .07); }
-.dock-a:hover .dock-t, .dock-a:focus-visible .dock-t { max-width: 220px; opacity: 1; padding-inline-start: 18px; }
+@media (hover: hover) { .dock-rows:hover .dock-t { max-width: 220px; opacity: 1; padding-inline-end: 22px; } }
+.dock-rows:focus-within .dock-t { max-width: 220px; opacity: 1; padding-inline-end: 22px; }
 .dock-a:focus-visible { outline: 2px solid var(--brand, #016cf0); outline-offset: -2px; }
 .dock-toggle { display: none; }
 html.menu-open .dock { opacity: 0; visibility: hidden; }
@@ -831,9 +832,12 @@ html.menu-open .dock { opacity: 0; visibility: hidden; }
   .dock.is-open .dock-off { display: grid; }
   .dock-rows { position: absolute; inset-inline-end: 0; bottom: calc(100% + 8px); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s ease, transform .3s ease, visibility .3s; }
   .dock.is-open .dock-rows { opacity: 1; visibility: visible; transform: none; }
-  .dock.is-open .dock-t { max-width: 220px; opacity: 1; padding-inline-start: 16px; }
+  .dock.is-open .dock-t { max-width: 220px; opacity: 1; padding-inline-end: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .dock, .dock-t, .dock-rows { transition: none; } }
 .hero-3d.is-static { background: url("/assets/hero/devices-en.webp") 50% 50% / 124% auto no-repeat; }
 html[lang="ar"] .hero-3d.is-static { background-image: url("/assets/hero/devices-ar.webp"); }
 .hero-3d.is-static .hero-3d-canvas { display: none; }
+
+/* No coloured glow behind the 3D devices */
+.hero.has-3d::before { display: none; }

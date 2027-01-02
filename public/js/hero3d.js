@@ -58,11 +58,15 @@ async function boot() {
   const loadImg = (url) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
 
   if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 900))]);
-  const [logoImg, siteTex, appTex] = await Promise.all([
-    loadImg("/assets/logo-mark-600.webp"),
-    load(`/assets/hero/laptop-${lang}.webp`),
-    load(`/assets/hero/phone-${lang}.webp`),
-  ]);
+  // The screens follow the site's mode: light pages in light mode, dark pages in dark mode
+  const mode = () => (root.getAttribute("data-theme") === "light" ? "light" : "dark");
+  const shots = {};
+  const shotsFor = (m) => (shots[m] = shots[m] || Promise.all([
+    load(`/assets/hero/laptop-${lang}${m === "light" ? "-light" : ""}.webp`),
+    load(`/assets/hero/phone-${lang}${m === "light" ? "-light" : ""}.webp`),
+  ]));
+  const startMode = mode();
+  const [logoImg, [siteTex, appTex]] = await Promise.all([loadImg("/assets/logo-mark-600.webp"), shotsFor(startMode)]);
 
   // The logo as a white shape, used to cut the lid logo out of polished metal
   const logoMask = (() => {
@@ -81,12 +85,13 @@ async function boot() {
   })();
 
   // Start-up screen: the Rafaq logo and name on navy
-  const splash = (w, h, size) => {
+  const splash = (w, h, size, light) => {
     const c = document.createElement("canvas");
     c.width = w; c.height = h;
     const g = c.getContext("2d");
     const bg = g.createRadialGradient(w / 2, h * 0.42, 10, w / 2, h * 0.5, Math.max(w, h) * 0.75);
-    bg.addColorStop(0, "#02295e"); bg.addColorStop(0.55, "#011940"); bg.addColorStop(1, "#010714");
+    if (light) { bg.addColorStop(0, "#ffffff"); bg.addColorStop(0.6, "#f3f7fc"); bg.addColorStop(1, "#e6eef8"); }
+    else { bg.addColorStop(0, "#02295e"); bg.addColorStop(0.55, "#011940"); bg.addColorStop(1, "#010714"); }
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     const lw = size, lh = size * (logoImg.height / logoImg.width);
     g.drawImage(logoImg, (w - lw) / 2, h * 0.45 - lh / 2 - size * 0.18, lw, lh);
@@ -99,10 +104,10 @@ async function boot() {
     g.font = `500 ${fs}px "Plus Jakarta Sans", system-ui, sans-serif`;
     const wb = g.measureText(b).width;
     const x0 = (w - wa - wb) / 2, y = h * 0.45 + lh / 2 + size * 0.14;
-    g.fillStyle = "#ffffff";
+    g.fillStyle = light ? "#011940" : "#ffffff";
     g.font = `800 ${fs}px "Plus Jakarta Sans", system-ui, sans-serif`;
     g.fillText(a, x0, y);
-    g.fillStyle = "#9fd8ff";
+    g.fillStyle = light ? "#016cf0" : "#9fd8ff";
     g.font = `500 ${fs}px "Plus Jakarta Sans", system-ui, sans-serif`;
     g.fillText(b, x0 + wa, y);
     const t = new THREE.CanvasTexture(c);
@@ -110,8 +115,9 @@ async function boot() {
     t.anisotropy = 8;
     return t;
   };
-  const splashLaptop = splash(1440, 936, 250);
-  const splashPhone = splash(600, 1298, 190);
+  const splashes = {};
+  const splashFor = (m) => (splashes[m] = splashes[m] || [splash(1440, 936, 250, m === "light"), splash(600, 1298, 190, m === "light")]);
+  const [splashLaptop, splashPhone] = splashFor(startMode);
 
   /* ---------- Materials ---------- */
   const alu = new THREE.MeshPhysicalMaterial({ color: 0xd2d5da, metalness: 1, roughness: 0.34, clearcoat: 0.25, clearcoatRoughness: 0.4 });
@@ -245,6 +251,7 @@ async function boot() {
   lid.add(bezel);
 
   const SW = 29.5, SH = SW * (936 / 1440);
+  let markDirty = null;
   const lapScreen = screenMat(splashLaptop, siteTex);
   const disp = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), lapScreen);
   disp.rotation.x = Math.PI / 2; // normal down, image top toward the far edge
@@ -296,6 +303,19 @@ async function boot() {
   bump.rotation.x = Math.PI;
   bump.position.set(-PW / 2 + 2.15, 0.02, -PH / 2 + 2.15);
   body.add(bump);
+
+  let shown = startMode;
+  window.addEventListener("rafaq:theme", async () => {
+    const m = mode();
+    if (m === shown) return;
+    shown = m;
+    const [st, at] = await shotsFor(m);
+    if (m !== shown) return;
+    const [sl, sp] = splashFor(m);
+    lapScreen.uniforms.tA.value = sl; lapScreen.uniforms.tB.value = st;
+    phScreen.uniforms.tA.value = sp; phScreen.uniforms.tB.value = at;
+    if (typeof markDirty === "function") markDirty();
+  });
 
   /* ---------- Floor shadow ---------- */
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: 0.12 }));
@@ -367,6 +387,7 @@ async function boot() {
   }
 
   let dirty = true;
+  markDirty = () => { dirty = true; };
   const render = () => { place(); renderer.render(scene, camera); dirty = false; };
   const resize = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
